@@ -4,6 +4,7 @@ import { StatusBar } from "expo-status-bar";
 import { activeColors, relativeLuminance } from "@ryuunest/ui-tokens";
 
 import { galleryFontSources } from "../gallery/fontSources";
+import BrowserFetchHost from "../screens/challenge/BrowserFetchHost";
 import ChallengeHost from "../screens/challenge/ChallengeHost";
 import { useAppTheme } from "../theme/useAppTheme";
 
@@ -24,6 +25,7 @@ export default function RootLayout() {
         }}
       />
       <ChallengeHost />
+      <BrowserFetchHost />
       <StatusBar style={relativeLuminance(activeColors.bg) > 0.5 ? "dark" : "light"} />
     </>
   );
