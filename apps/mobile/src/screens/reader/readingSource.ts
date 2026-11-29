@@ -21,7 +21,7 @@ import { openAppDatabase } from "../../data/appDatabase";
 import { isNativePlatform } from "../../data/backupFilesPort";
 import { createFetchHttp } from "../../data/fetchHttp";
 import { moduleHttp } from "../../data/timedHttp";
-import { appClearances } from "../../data/appChallenge";
+import { appClearances, withAppBrowserFallback } from "../../data/appChallenge";
 import { createInstalledMounter, type ModuleMounter } from "../../data/moduleMounter";
 import { createSessionSqlDriver } from "../../data/sessionSqlDriver";
 import { createSampleMounter } from "../discover/discoverData";
@@ -205,7 +205,7 @@ export function resolveReadingSource(): Promise<ReadingSource> {
             driver,
             mounter: createInstalledMounter({
               driver,
-              http: moduleHttp(createFetchHttp()),
+              http: withAppBrowserFallback(moduleHttp(createFetchHttp())),
               loader: createFunctionScriptLoader(),
               ...(appClearances === undefined ? {} : { clearances: appClearances }),
             }),

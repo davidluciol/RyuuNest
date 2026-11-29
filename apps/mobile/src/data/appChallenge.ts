@@ -1,8 +1,13 @@
-import { ModuleRegistry, SqliteStorage } from "@ryuunest/core";
+import { ModuleRegistry, SqliteStorage, type Http } from "@ryuunest/core";
 
 import { openAppDatabase } from "./appDatabase";
 import { createAppClearanceStore } from "./clearanceStore";
 import { createChallengeController } from "./challengeController";
+import {
+  BROWSER_FETCH_ENABLED,
+  createBrowserFetchController,
+  withBrowserFallback,
+} from "./browserFetch";
 
 /**
  * F100 — instancia de la app: el almacén de verificaciones (lo comparten los
@@ -37,4 +42,12 @@ export function retryWithChallenge(
       if (ok) retry();
     });
   };
+}
+
+/** F100 parte 2 — peticiones repetidas por el WebView oculto (`BrowserFetchHost`). */
+export const appBrowserFetch = createBrowserFetchController();
+
+/** La `Http` de los módulos con el respaldo del WebView si el interruptor está activo. */
+export function withAppBrowserFallback(http: Http): Http {
+  return BROWSER_FETCH_ENABLED ? withBrowserFallback(http, appBrowserFetch) : http;
 }
