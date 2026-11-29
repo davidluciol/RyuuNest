@@ -11,8 +11,11 @@ import { MAX_MESSAGE_LENGTH, sanitizeText } from "./sanitize.js";
 
 /** Tope del texto libre del usuario: el mismo que `sanitizeText` aplica a todo. */
 export const REPORT_DETAILS_MAX = MAX_MESSAGE_LENGTH;
-/** GitHub corta las URL de `issues/new` alrededor de 8 KB. */
-export const GITHUB_URL_MAX = 8_000;
+/**
+ * Sin sesión, GitHub reenvía la URL dentro de `/login?return_to=` (se codifica otra vez):
+ * medido el 2026-11-29, 4,5 KB funciona, ~5 KB da error 500 y ~6 KB pierde el reporte.
+ */
+export const GITHUB_URL_MAX = 4_000;
 /** Algunas apps de correo no abren un `mailto:` mucho más largo. */
 export const MAILTO_URL_MAX = 2_000;
 
