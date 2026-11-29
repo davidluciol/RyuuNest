@@ -9,6 +9,7 @@ import {
   folderCardColors,
   folderCardContainer,
   folderCardStyle,
+  folderCountLabel,
 } from "./folderCardStyles";
 import { textStyle } from "./textStyle";
 
@@ -47,7 +48,7 @@ export default function FolderCard({
 }: FolderCardProps) {
   const colors = folderCardColors();
   const shape = folderCardStyle(selected);
-  const countLabel = `${count} obras`;
+  const countLabel = folderCountLabel(count);
 
   return (
     <FocusPressable
