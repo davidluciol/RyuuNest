@@ -3,10 +3,11 @@ description: "Una parte de una historia."
 title: "Tarea: "
 labels: ["tarea"]
 body:
-  - type: textarea
+  - type: input
     id: historia
     attributes:
       label: "Historia padre (#número)"
+      description: "Añade además esta tarea como sub-issue de la historia (en la historia: «Create sub-issue» → «Add existing issue»)."
     validations:
       required: true
   - type: textarea

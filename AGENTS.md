@@ -165,7 +165,8 @@ La app nativa (móvil, Android TV) se verifica con **agent-device**: CLI y servi
 - **Versión y builds (regla):** cada build lleva su versión y genera 3 APK (universal, arm64 y armv7).
   - En el PR del trabajo: `pnpm release bump fix` (solo fixes, +0.0.1), `feature` (alguna feature, +0.1.0) o `major` (varias features y fixes que cambian el núcleo, +1.0.0). Una vez por build, con el cambio mayor del lote.
   - Tras fusionar, en `master` limpio y al día: `pnpm release build` lanza los tres perfiles y se detiene en el primer fallo.
-  - La 1.0.1 ya está en `app.json`: se compila sin `bump`. Un OTA nunca sube la versión.
+  - Si la versión de `app.json` aún no se ha compilado, se compila sin `bump`. Un OTA nunca sube la versión.
+  - Si falla un build, `pnpm release build <perfil>` repite solo ese (`preview`, `preview-arm64` o `preview-armv7`), desde el mismo commit que los demás.
 - OTA: `npx -y eas-cli@27.10.0 update --channel preview --environment preview --message "<qué cambia>"` (sin `--environment` falla en modo no interactivo).
 - **El OTA solo lleva JS.** Plugins de `apps/mobile/plugins/`, dependencias con código Android o ajustes nativos de `app.json` exigen APK nuevo. Antes de un OTA revisa `git log -- apps/mobile/package.json apps/mobile/plugins apps/mobile/app.json` desde el último APK: si entró una dependencia nativa, el OTA rompería las APK viejas con la misma `runtimeVersion` → sube la versión y saca APK.
 - **Riesgo:** el Kotlin que inyectan los plugins (p. ej. `withOkHttpPing.js`) solo se compila en el build de EAS; las pruebas solo validan el texto generado. Si el build falla, empieza por ahí y por el log de Gradle.
