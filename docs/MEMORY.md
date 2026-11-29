@@ -33,6 +33,7 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
 - **Enlace `ryuunest://add-repo` (2026-11-28, G5):** la ruta `app/add-repo.tsx` solo redirige a Portales con la URL y Portales abre la hoja «Añadir repositorio» rellena (sin oyentes de `Linking`; la guarda de `deepLink.test.ts` lo vigila). ZonaTMO 30664 ya estaba resuelta en 0.3.1 (Models #35).
 - **F103 restos (2026-11-28):** «Mandar reporte» en el error por página del lector; versión del módulo instalado añadida sola al reporte (`appReport` la busca en `ModuleRegistry`); «Copiar el reporte» (portapapeles) y «¿Ya está reportado?» (búsqueda de la huella en issues, en el navegador).
 - **Release (2026-11-27):** Acerca de con artistas (móvil y web), raíz ordenada (`docs/`), licencias GPL-3.0 + CC BY-NC-ND 4.0, logo final, iconos de app/web/extensión y APK 1.0.0.
+- **Tareas Baja (2026-11-28):** «Continuar» salta al siguiente si ya está leído y F75 (#197), F74 (#198), splash F101 en código e informe iOS F102 (`docs/ios-distribucion.md`).
 
 ## 3. Decisiones vigentes (resumen; detalle en el archivo)
 
@@ -74,8 +75,14 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
 - P-202 T45: se hacen **ambas** cosas: pista de sintaxis en el buscador ya y búsqueda por el índice B-tree de Hitomi (Models issue #31).
 - P-204 Dependencia nueva `@shopify/flash-list` 2.0.2 (permiso del humano, 2026-11-28) para el lag de Aventuras (#182).
 - P-203 Marcar anteriores (#181): se **pregunta** con una hoja al terminar un capítulo, solo si quedan anteriores sin terminar; una vez por capítulo.
+- P-205 Ficha: si el capítulo con progreso ya está leído y hay siguiente, «Continuar» ofrece el siguiente, sin porcentaje; en el último se queda.
+- P-206 F71 (ilustraciones de error y carga) espera al artista y G3/T05 (tope de imágenes) a una sesión con APK de medición. Los módulos +18 los prueba el humano. Autorizada la dependencia `expo-splash-screen`.
 
 ## 4. Pendientes y preguntas abiertas
+
+- ▶️ **Retomar:** sección «Retomar aquí» de `tasks/todo.md` (falta el QA con la APK; PR #197, #198 y el de F101 sin fusionar).
+- 🧍 F102: elegir opción de iOS (`docs/ios-distribucion.md`). 🧍 F101: verlo en la próxima APK y decidir si sube la versión.
+- 🐞 `series.cjs` y `library.cjs` fallan en `master` (detalle en `tasks/todo.md`).
 
 - 🧍 **Verificar con el APK 1.0.0** todo lo hecho sin prueba en el teléfono (lista en `tasks/todo.md`).
 - **Tanda del 2026-11-28 (P-201), estado para retomar:**
@@ -86,12 +93,11 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
 - **Release v1.0.0 (2026-11-28):** APK de EAS (build `88bc7dd8`) publicada en GitHub con su SHA-256 e instalada en el POCO; pruebas de la tanda verificadas (detalle en `tasks/todo.archive.md`). FanFox +18 resuelto.
 - ✅ **Hitomi no montaba** («Code point out of bounds», 2026-11-28): resuelto en los dos lados. Models#36: hitomi 0.2.1 sin pruebas ni fixtures, y regla «nada binario en el `.zip`». #195: `utf8Decode` da U+FFFD por encima de U+10FFFF. Primer OTA publicado (`ac57c8cd`); verificado en el POCO junto con T45 (búsqueda y `Range`). Los OTA en modo no interactivo exigen `--environment preview`.
 - 🐞 **ZonaTMO:** el lector se traba al bajar rápido tras cargar el capítulo (posible rendimiento; más visible en «Es hora de entrenar a las chicas malas» y «¡Nunca me doblegaré!», capítulos largos).
-- **F102 iOS:** investigar la instalación lateral y la extensión de iOS (P-199).
 - 🧍 **FA3:** quizá entre el primer artista el 2026-11-28.
 - 🧍 **Extensión:** probarla en Chrome y Firefox reales, AC-10, origen de producción de la PWA (P-116) y textos `extension.*` (P-120).
 - 🧍 **MiBox 4:** F23, F22 (preguntas del PR #165), F37, AC-6, AC-12.
 - 🧍 **Checkpoints** G, H, P-A, I, P-C, P-D y J sin revisar.
-- 🧍 Tope de imágenes (P-45) y cierre de T05; proceso Scrum; org npm `@ryuunest`; ramas fusionadas; bitácora de P-15.
+- 🧍 Tope de imágenes (P-45) y cierre de T05; proceso Scrum; org npm `@ryuunest`; ramas fusionadas.
 - VisorManga: republicarlo cuando vuelva `imgvtmo.com`.
 
 ## 5. Avisos operativos
