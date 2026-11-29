@@ -1,0 +1,17 @@
+name: Historia
+description: "Una funcionalidad nueva; se divide en sub-issues «Tarea» si hace falta."
+title: "Historia: "
+labels: ["historia"]
+body:
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: "Objetivo (quién lo usa y para qué)"
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: "Criterios de aceptación"
+    validations:
+      required: true

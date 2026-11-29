@@ -162,6 +162,10 @@ La app nativa (móvil, Android TV) se verifica con **agent-device**: CLI y servi
 
 - APK: `npx -y eas-cli@27.10.0 build -p android --profile preview` (en la nube, ~15–20 min).
 - APK por arquitectura (más ligero): `--profile preview-arm64` (64 bits) o `--profile preview-armv7` (32 bits); `preview` es el universal. Comparten canal y `runtimeVersion`.
+- **Versión y builds (regla):** cada build lleva su versión y genera 3 APK (universal, arm64 y armv7).
+  - En el PR del trabajo: `pnpm release bump fix` (solo fixes, +0.0.1), `feature` (alguna feature, +0.1.0) o `major` (varias features y fixes que cambian el núcleo, +1.0.0). Una vez por build, con el cambio mayor del lote.
+  - Tras fusionar, en `master` limpio y al día: `pnpm release build` lanza los tres perfiles y se detiene en el primer fallo.
+  - La 1.0.1 ya está en `app.json`: se compila sin `bump`. Un OTA nunca sube la versión.
 - OTA: `npx -y eas-cli@27.10.0 update --channel preview --environment preview --message "<qué cambia>"` (sin `--environment` falla en modo no interactivo).
 - **El OTA solo lleva JS.** Plugins de `apps/mobile/plugins/`, dependencias con código Android o ajustes nativos de `app.json` exigen APK nuevo. Antes de un OTA revisa `git log -- apps/mobile/package.json apps/mobile/plugins apps/mobile/app.json` desde el último APK: si entró una dependencia nativa, el OTA rompería las APK viejas con la misma `runtimeVersion` → sube la versión y saca APK.
 - **Riesgo:** el Kotlin que inyectan los plugins (p. ej. `withOkHttpPing.js`) solo se compila en el build de EAS; las pruebas solo validan el texto generado. Si el build falla, empieza por ahí y por el log de Gradle.
@@ -263,3 +267,14 @@ Una tarea está terminada solo si:
 - **Cada problema abierto es una tarea propia** con etiqueta `[tipo · complejidad · nivel]` (Baja/Intermedia/Alta; N1–N5 de `tasks/complexity.md`). Las preguntas al humano se escriben en la tarea («Pregunta abierta»).
 - `todo.md` solo contiene **pendientes**: una tarea con todos sus `- [x]` pasa a `tasks/todo.archive.md`; si queda un `- [ ]`, se queda en su sección (se puede podar lo ya hecho, nunca el pendiente). Los identificadores no se renumeran; las tareas nuevas siguen la numeración (hoy, hasta F91/G4).
 - Al crear una tarea, ponla en su sección, añade su ID al lote y actualiza `docs/MEMORY.md` si implica una decisión.
+
+## 16. Tareas y tablero (Regla 16)
+
+Scrum se aplica **solo a cómo se crean las tareas**.
+
+- **Feature:** una issue **Historia**; si hace falta, se divide en sub-issues **Tarea**.
+- **Fix:** una sola issue **Fix** (tarea sencilla, sin subdividir).
+- Formularios en `.github/ISSUE_TEMPLATE/` (etiquetas `historia`, `tarea`, `fix`).
+- Tablero: [GitHub Projects](https://github.com/users/davidluciol/projects/1), estados *Por hacer / En curso / Hecho*, con sus automatizaciones integradas (sin workflows de Actions). Los PR enlazan su issue con `Closes #n`.
+- `gh` sobre el tablero usa `GH_TOKEN` del `.env` local (plantilla `.env.example`): `set -a; . ./.env; set +a`. Nunca se imprime ni se versiona.
+- `tasks/todo.md` no se migra: las issues son para las tareas nuevas.

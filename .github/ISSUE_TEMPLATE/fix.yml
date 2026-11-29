@@ -1,0 +1,23 @@
+name: Fix
+description: "Corrección de un fallo; es una tarea sencilla, sin subdivisión."
+title: "Fix: "
+labels: ["fix"]
+body:
+  - type: textarea
+    id: falla
+    attributes:
+      label: "Qué falla"
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: "Pasos para reproducirlo"
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: "Resultado esperado"
+    validations:
+      required: true
