@@ -158,6 +158,13 @@ La app nativa (móvil, Android TV) se verifica con **agent-device**: CLI y servi
 - Los refs `@eN` solo valen en la última salida: haz snapshot de nuevo si el diff no trae lo que necesitas.
 - Estado y logs de sesión viven en `~/.agent-device/sessions/`, acotados a la sesión y al workspace (worktree) que reclama el dispositivo.
 
+**APK (EAS Build) y actualización OTA (EAS Update):** cuenta `poti7652`, canal `preview`, `runtimeVersion` = versión de `app.json`. Se lanzan solo cuando el humano lo pide en la sesión (gastan cuota y llegan a teléfonos reales). Desde `apps/mobile`, con la versión fijada:
+
+- APK: `npx -y eas-cli@27.10.0 build -p android --profile preview` (en la nube, ~15–20 min).
+- OTA: `npx -y eas-cli@27.10.0 update --channel preview --message "<qué cambia>"`.
+- **El OTA solo lleva JS.** Plugins de `apps/mobile/plugins/`, dependencias con código Android o ajustes nativos de `app.json` exigen APK nuevo. Antes de un OTA revisa `git log -- apps/mobile/package.json apps/mobile/plugins apps/mobile/app.json` desde el último APK: si entró una dependencia nativa, el OTA rompería las APK viejas con la misma `runtimeVersion` → sube la versión y saca APK.
+- **Riesgo:** el Kotlin que inyectan los plugins (p. ej. `withOkHttpPing.js`) solo se compila en el build de EAS; las pruebas solo validan el texto generado. Si el build falla, empieza por ahí y por el log de Gradle.
+
 ## 9. Skills por categoría (Regla 9)
 
 Carga **solo** las skills de la categoría de la tarea. Empieza por el `*-category-pointer` y luego la skill concreta que indique; si no existe o no basta, pide permiso antes de instalar. Máximo 2–3 skills por tarea y no cargues skills de diseño/marketing para tests, tokens o backend.
