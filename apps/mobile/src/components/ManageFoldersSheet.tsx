@@ -3,6 +3,7 @@ import { activeColors, spacing, typography } from "@ryuunest/ui-tokens";
 
 import { Zap } from "../icons";
 import { t } from "../i18n";
+import { folderCountLabel } from "./folderCardStyles";
 import type { LibraryFolder } from "../screens/library/libraryFixtures";
 import Button from "./Button";
 import SheetModal from "./SheetModal";
@@ -63,9 +64,7 @@ export default function ManageFoldersSheet({
                 ) : null}
               </View>
               <Text style={styles.meta}>
-                {system
-                  ? t("library.folder.manage.system")
-                  : t("library.folder.manage.count", { count: folder.count })}
+                {system ? t("library.folder.manage.system") : folderCountLabel(folder.count)}
               </Text>
             </View>
             {system ? null : (

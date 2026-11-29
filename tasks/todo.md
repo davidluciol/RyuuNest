@@ -15,8 +15,8 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 |---|---|
 | Recursos | F101 → F75 → F74 → F70 → F71 (FA3 y F102 son 🧍) |
 | Portales | bug FanFox → hallazgo ZonaTMO → T45 (decidir) → F100 (cuando Cloudflare bloquee) |
-| Ajustes | AB4 → cookies |
-| Lector | plural de carpetas → R2 (APK) → F17 (grupo) |
+| Ajustes | cookies |
+| Lector | R2 (APK) → F17 (grupo) |
 | General | F103 (restos) → G5 → G3/T05 |
 
 ---
@@ -28,6 +28,7 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 - [ ] Cajón de apps (icono adaptativo y monocromo) y arranque en frío (F73)
 - [ ] Tesoros: carpetas por defecto en el primer arranque (F52), «+» y «Nueva carpeta» (F53), pulsación larga (F54), búsqueda y filtros (F55, F57, F58), vacío de búsqueda (F56, y que el humano revise el texto, P-165), chips en una fila (F92), «Gestionar» (F93), borde NSFW (F94)
 - [ ] Portadas de ZonaTMO, M440 y YupManga en Guarida y Tesoros (F47)
+- [ ] Tesoros: «1 obra» en singular en la tarjeta y en «Gestionar»; Acerca de: enlace «Documentación» abre el README
 - [ ] Ficha: corazón → Favoritos/Gemas (F95) y «Guardar» con carpeta (F96); borde NSFW en Aventuras (F97) y en Portales/Recomendados (F98)
 - [ ] Banner y punto de actualizaciones de módulo (F99), aviso neutro de éxito (F42), primer uso sin datos: barra oculta e «Ir a leer» deshabilitado (F45)
 - [ ] Módulos: repasar FanFox, E-Hentai e Hitomi de punta a punta; Luscious pasa Cloudflare; el primer toque tras instalar un módulo no se pierde; una instalación no se cuelga (hallazgos de P-192)
@@ -106,10 +107,6 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 ## ⚙️ Ajustes (incluye Respaldo y Diagnóstico)
 
-### AB4 «Documentación» en Acerca de `[FE · Baja · N1]`
-
-- [ ] Enlace «Documentación» (→ `README.md` del repo) en `about/appInfo.ts`, con su clave i18n, en móvil y web
-
 ### Reemplazar `@react-native-cookies/cookies` `[Ops · Intermedia · N3]` 🧍
 
 > Deprecado; solo compila gracias al parche de pnpm (`jcenter()` → `mavenCentral()`).
@@ -138,10 +135,6 @@ Dep: F22 · `apps/mobile/src/screens/reader/tv/*`
 - [ ] 🧍 Medir cuadros y memoria con APK y en un capítulo de ~100 páginas
 - [ ] «Vaciar caché de imágenes» no vació la caché de disco en Expo Go: comprobar con APK
 - [ ] (upstream) `Image.prefetch` de expo-image decodifica cada página a tamaño original solo para dejarla en disco; no hay opción «solo descargar»
-
-### Hallazgo · plural en carpetas de Tesoros `[FE · Baja · N1]`
-
-- [ ] La tarjeta de carpeta dice «1 obras»; falta el singular
 
 ---
 

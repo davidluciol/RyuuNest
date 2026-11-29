@@ -3264,6 +3264,8 @@ Plan aprobado el 2026-11-27. Logos de redes de Tabler (MIT, solo trazos copiados
 - [x] AB2 Pantalla móvil/TV: `AboutScreen` (versión, GPL-3.0, sin telemetría, enlaces; «Artistas» oculta si no hay; recursos de terceros), ruta `/about` y fila en Ajustes
 - [x] AB3 Web: `AboutScreen` web, `SocialIcon` web, ruta y fila en Ajustes web
 - Verif: Playwright 426/1440 (sin desbordes, ≥48×48, cero peticiones al cargar) + agent-device en el teléfono
+- [x] AB4 Enlace «Documentación» (→ `README.md`) en `about/appInfo.ts`, móvil y web (2026-11-28)
+- [x] Hallazgo: plural de carpetas en Tesoros («1 obra»), tarjeta y «Gestionar» (2026-11-28)
 
 ---
 
