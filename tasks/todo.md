@@ -247,23 +247,18 @@ Dep: F22 · `apps/mobile/src/screens/reader/tv/*`
 - [ ] Memoria del lector con `dumpsys meminfo` en precarga (fija `READER_IMAGE_BUDGET_MB`, P-90) y AC-6 (60 páginas verticales sin cierres)
 - [ ] Capturas para AC-12 (no se cierra sin ella)
 
-### G2 Plataforma (condicional) `[BE · Intermedia · N3]`
-
-- [ ] Migrar a *project references* de TypeScript si los `paths` entre paquetes se complican
-- [ ] `react-native-tvos` sin confirmar contra SDK 57 (pospuesto con P-43)
-
 ### G4 Proceso `[Ops · Baja · N1]` 🧍
 
-- [ ] 🧍 Definir el proceso Scrum en una sesión aparte (AGENTS.md §16)
-- [ ] 🧍 Reservar el org npm `@ryuunest`
-- [ ] 🧍 Decidir qué hacer con las ramas ya fusionadas (2026-11-28: locales y remotas `docs/builds-eas-ota`, `docs/hitomi-verificado`; solo remota `fix/utf8-fuera-de-rango`; más las de #197, #198 y F101 al fusionarse). No se borró ninguna
-- [x] Bitácora P-15: `AGENTS.md` ya no tiene la regla (comprobado el 2026-11-28); nada que cambiar
+- [x] Scrum definido: solo cómo se crean las tareas (`AGENTS.md` §16), formularios, etiquetas y tablero de GitHub Projects (2026-11-29)
+- [x] Ramas fusionadas: borradas las 2 locales que quedaban (2026-11-29)
+- [ ] 🧍 Reservar el org npm `@ryuunest` en https://www.npmjs.com/org/create (solo se puede desde la web)
 
 ### V2 · Dependencias obsoletas de `eas-cli` `[Ops · Baja · N1]` (v2)
 
 > Avisos de npm al usar `npx eas-cli`: son de `eas-cli`, no de RyuuNest (ninguno está en `pnpm-lock.yaml`). Revisar cuando Expo publique una versión que las actualice.
 
 - [ ] `inflight@1.0.6`, `rimraf@2.4.5`, `glob@6/10`, `http-call@5.3.0`, `uuid@7/8`
+- 2026-11-29: `eas-cli@27.11.0` (la última) aún trae `inflight`, `rimraf@2`, `glob@6/10`, `http-call` y `uuid@7/8`. Sigue abierta.
 
 ### 🚩 Checkpoints `[Ops · Baja · N1]` 🧍
 
