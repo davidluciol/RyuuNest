@@ -84,6 +84,12 @@ export function folderCardColors(): FolderCardColors {
   };
 }
 
+/** F75: «Favoritos» = estrella, «Gemas» = gema, las del usuario = carpeta (V4, mismo color). */
+export function folderCardIcon(kind: "gems" | "favorites" | undefined): "gem" | "star" | "folder" {
+  if (kind === "gems") return "gem";
+  return kind === "favorites" ? "star" : "folder";
+}
+
 /** Contador de la carpeta: «1 obra» / «N obras» (también en «Gestionar»). */
 export function folderCountLabel(count: number): string {
   return count === 1 ? t("library.folder.count.one") : t("library.folder.count.other", { count });
