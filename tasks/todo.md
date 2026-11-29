@@ -32,7 +32,7 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 - [ ] Ficha: «Continuar cap. N · 92 %» aunque el capítulo ya está «Leído»: ¿debería ofrecer el siguiente? (visto en FanFox 2026-11-28)
 - [ ] Ficha: corazón → Favoritos/Gemas (F95) y «Guardar» con carpeta (F96); borde NSFW en Aventuras (F97) y en Portales/Recomendados (F98)
 - [ ] Banner y punto de actualizaciones de módulo (F99), aviso neutro de éxito (F42), primer uso sin datos: barra oculta e «Ir a leer» deshabilitado (F45)
-- [ ] Módulos: repasar FanFox, E-Hentai e Hitomi de punta a punta; Luscious pasa Cloudflare; el primer toque tras instalar un módulo no se pierde; una instalación no se cuelga (hallazgos de P-192)
+- [ ] Módulos: repasar FanFox y E-Hentai de punta a punta (Hitomi hecho el 2026-11-28: inicio, búsqueda, ficha y lector); Luscious pasa Cloudflare; el primer toque tras instalar un módulo no se pierde; una instalación no se cuelga (hallazgos de P-192)
 - [ ] El error «cannot start a transaction within a transaction» no vuelve (P-186)
 - [ ] Quitar del S25 el repo de prueba `…/audit-release/index.json` si sigue y reinstalar desde `main`
 
@@ -52,7 +52,8 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 - [x] Decidido (P-202): ambas. Pista `searchHint` en el buscador y búsqueda por el índice B-tree (título y varias palabras, cruzada con el idioma), Models issue #31
 - [ ] Coste de listas: una petición a `galleries/<id>.js` por tarjeta (24 por página); valorar `galleryblock` o tarjetas perezosas
-- [ ] 🧍 Comprobar en el teléfono que el adaptador HTTP pasa `Range` (206/416)
+- [x] 🧍 Comprobado en el POCO (2026-11-28, hitomi 0.2.1 + OTA): «ceniza» → «Hai no Yuki | Nieve Color Ceniza» en 1,6 s y ~300 KB por Wi-Fi; «sensei maid» → resultados en ~10 s y ~2,1 MB, portadas incluidas. Sin `Range` se bajaría el índice entero (cientos de MB), así que el adaptador lo respeta. La ficha y el lector abren
+- [ ] 416 (página fuera de rango en listas `.nozomi`) sin probar a mano: lo cubren las pruebas del módulo
 
 ### F100 Anti-bot con navegador nativo: medición `[BE/FE · Alta · N4]` 🧍
 
@@ -68,9 +69,14 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 > Visto en el POCO el 2026-11-28 con la APK 1.0.0 nueva: Aventuras → Hitomi falla siempre, antes de pedir nada a la red.
 
-- [ ] App: `utf8Decode` (`packages/core/src/bytes.ts`) acepta secuencias de 4 bytes > U+10FFFF y `String.fromCodePoint` lanza; debe dar U+FFFD. Llega por `installedMounter.ts`, que decodifica todos los archivos del paquete como texto. Test rojo con `[0xF4, 0x90, 0x80, 0x80]`; sale por OTA
-- [ ] Models: `hitomi-0.2.0.zip` trae `bin/hitomi.test.js` y fixtures binarios (`bin/fixtures/search/*.bin`); excluir pruebas y fixtures del paquete (hitomi 0.2.1). Arregla también las APK ya instaladas sin esperar al OTA
-- [ ] Después: repetir T45 en el teléfono (búsqueda por título y `Range` 206/416)
+> ✅ Cerrado el 2026-11-28: fusionado, publicado y verificado en el POCO. Archivar en la próxima limpieza.
+
+- [x] Models: hitomi 0.2.1 sin `bin/hitomi.test.js` ni `bin/fixtures/` (12 archivos, 12003 B) y regla «nada binario en el `.zip`» en su AGENTS.md §2.1 → Models#36, fusionado
+- [x] App: `utf8Decode` (`packages/core/src/bytes.ts`) da U+FFFD por encima de U+10FFFF en vez de lanzar; rojo → verde con `[0xF4, 0x90, 0x80, 0x80, 0x61]` → #195, fusionado
+- [x] OTA publicado (EAS Update, canal `preview`, grupo `ac57c8cd`, commit `66208d2`); el POCO lo descargó y lo aplicó al reiniciar
+- [x] 🧍 Con el OTA y **hitomi 0.2.0 aún instalado**, Aventuras → Hitomi monta («Más recientes», «Popular: semana»)
+- [x] 🧍 Portales → «Sincronizar» → «Actualización» → «Actualizar a v0.2.1» → instalado; Hitomi sigue montando
+- [x] 🧍 T45 repetido: ver la sección T45
 
 ### Posible bug · ZonaTMO: el lector se traba al bajar rápido `[FE · Alta · N4]` 🧍
 

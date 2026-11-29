@@ -22,7 +22,7 @@
 
 - The Android emulator doesn't start on this PC (no hypervisor); use the physical phone.
 - The pnpm workspace uses `minimumReleaseAgeExclude` for specific Expo pins.
-- APK/OTA (only when the human asks): `npx -y eas-cli@27.10.0 build -p android --profile preview` / `update --channel preview`, from `apps/mobile`. OTA ships JS only; native changes need an APK. Kotlin in `apps/mobile/plugins/` only compiles in the EAS build: if it fails, start there. Details in `AGENTS.md` §8.
+- APK/OTA (only when the human asks): `npx -y eas-cli@27.10.0 build -p android --profile preview` / `update --channel preview --environment preview`, from `apps/mobile`. OTA ships JS only; native changes need an APK. Kotlin in `apps/mobile/plugins/` only compiles in the EAS build: if it fails, start there. Details in `AGENTS.md` §8.
 
 ## 0. Autoridad, alcance y dudas
 

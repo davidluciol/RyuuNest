@@ -3442,3 +3442,5 @@ Dep: F32 · S · dispositivos
 - [x] F103 restos: error por página («No se pudo cargar la página 64») con «Mandar reporte»; versión `zonatmo 0.3.1` rellena, dominio oculto, «Copiar el reporte» → «Copiado»
 - [x] #182: catálogo de ZonaTMO, 30 deslizamientos rápidos: 0,9 % de cuadros con tirón (p50 17 ms, p99 23 ms), PSS 439 → 416 MB
 - [x] Tarea 9: logcat `RyuuNestCookie` funciona (el Kotlin compiló en EAS)
+- [x] Bug Hitomi «Code point out of bounds: 1117921» (Models#36 hitomi 0.2.1 + #195 `utf8Decode` por OTA `ac57c8cd`): con el OTA monta incluso 0.2.0; actualizado a 0.2.1 desde Portales
+- [x] T45 en el teléfono: «ceniza» → 1 resultado en 1,6 s (~300 KB); «sensei maid» → resultados en ~10 s (~2,1 MB con portadas); `Range` respetado; ficha y lector abren

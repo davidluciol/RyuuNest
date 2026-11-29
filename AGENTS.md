@@ -161,7 +161,7 @@ La app nativa (móvil, Android TV) se verifica con **agent-device**: CLI y servi
 **APK (EAS Build) y actualización OTA (EAS Update):** cuenta `poti7652`, canal `preview`, `runtimeVersion` = versión de `app.json`. Se lanzan solo cuando el humano lo pide en la sesión (gastan cuota y llegan a teléfonos reales). Desde `apps/mobile`, con la versión fijada:
 
 - APK: `npx -y eas-cli@27.10.0 build -p android --profile preview` (en la nube, ~15–20 min).
-- OTA: `npx -y eas-cli@27.10.0 update --channel preview --message "<qué cambia>"`.
+- OTA: `npx -y eas-cli@27.10.0 update --channel preview --environment preview --message "<qué cambia>"` (sin `--environment` falla en modo no interactivo).
 - **El OTA solo lleva JS.** Plugins de `apps/mobile/plugins/`, dependencias con código Android o ajustes nativos de `app.json` exigen APK nuevo. Antes de un OTA revisa `git log -- apps/mobile/package.json apps/mobile/plugins apps/mobile/app.json` desde el último APK: si entró una dependencia nativa, el OTA rompería las APK viejas con la misma `runtimeVersion` → sube la versión y saca APK.
 - **Riesgo:** el Kotlin que inyectan los plugins (p. ej. `withOkHttpPing.js`) solo se compila en el build de EAS; las pruebas solo validan el texto generado. Si el build falla, empieza por ahí y por el log de Gradle.
 
