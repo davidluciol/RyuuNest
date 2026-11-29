@@ -12,6 +12,8 @@ const MARKER = "OkHttpClientProvider.setOkHttpClientFactory";
 // Cookie por la del tarro (WebView) en cuanto este tiene cookies del dominio, y se perdía
 // p. ej. el `isAdult=1` de FanFox. Un interceptor de aplicación la aparta antes y uno de red
 // la vuelve a unir, primero la del módulo (la que manda si hay nombres repetidos).
+// Medición (quitar @react-native-cookies): `adb logcat -s RyuuNestCookie` dice por host si
+// cf_clearance llega del tarro (jar) o del módulo; solo booleanos, nunca el valor.
 const FACTORY = `
     com.facebook.react.modules.network.${MARKER} {
       com.facebook.react.modules.network.OkHttpClientProvider.createClientBuilder(this)
@@ -27,10 +29,11 @@ const FACTORY = `
         .addNetworkInterceptor(okhttp3.Interceptor { chain ->
           val request = chain.request()
           val own = request.header("X-RyuuNest-Cookie")
+          val jar = request.header("Cookie")
+          if (own != null || jar != null) android.util.Log.i("RyuuNestCookie", request.url.host + " jar=" + (jar?.contains("cf_clearance=") == true) + " module=" + (own?.contains("cf_clearance=") == true))
           if (own == null) {
             chain.proceed(request)
           } else {
-            val jar = request.header("Cookie")
             val cookie = if (jar.isNullOrEmpty()) own else "$own; $jar"
             chain.proceed(request.newBuilder().removeHeader("X-RyuuNest-Cookie").header("Cookie", cookie).build())
           }

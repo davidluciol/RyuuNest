@@ -48,6 +48,19 @@ describe("withOkHttpPing (G6)", () => {
     expect(out).toContain('"$own; $jar"');
   });
 
+  it("registra en logcat de dónde llega cf_clearance, sin el valor (medición de cookies)", () => {
+    // ¿Comparte el fetch de RN el CookieManager del WebView? Si `jar=true` tras el reto en
+    // «modo tarro», la librería de cookies sobra. Solo booleanos y host: la cookie es una credencial.
+    const out = addOkHttpFactory(MAIN_APPLICATION);
+    const log = out.split("\n").find((line) => line.includes('Log.i("RyuuNestCookie"'));
+
+    expect(log).toBeDefined();
+    expect(log).toContain("request.url.host");
+    expect(log).toMatch(/jar\?\.contains\("cf_clearance="\)/);
+    expect(log).toMatch(/own\?\.contains\("cf_clearance="\)/);
+    expect(log).not.toMatch(/\+ (jar|own)|\$(jar|own)/);
+  });
+
   it("es idempotente", () => {
     const once = addOkHttpFactory(MAIN_APPLICATION);
 
