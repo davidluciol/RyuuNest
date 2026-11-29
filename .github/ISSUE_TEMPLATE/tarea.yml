@@ -1,0 +1,17 @@
+name: Tarea
+description: "Una parte de una historia."
+title: "Tarea: "
+labels: ["tarea"]
+body:
+  - type: textarea
+    id: historia
+    attributes:
+      label: "Historia padre (#número)"
+    validations:
+      required: true
+  - type: textarea
+    id: criterio
+    attributes:
+      label: "Criterio de terminado"
+    validations:
+      required: true

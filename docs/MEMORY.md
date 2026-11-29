@@ -80,6 +80,7 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
 - P-208 APK **1.0.1** (2026-11-29, pedido del humano): además del universal (`preview`), `preview-arm64` y `preview-armv7` en `eas.json`. Sube la versión porque la pantalla de arranque es un cambio nativo; las APK 1.0.0 no recibirán OTA de 1.0.1.
 - P-207 QA APK 1.0.0 en POCO F5 (2026-11-29). (1) El enlace de «Enviar por GitHub» se topa en **4000** (sin sesión, `/login?return_to=` da 500 desde ~5 KB y a ~6 KB pierde el reporte); «Copiar el reporte» conserva el texto completo. (2) El teclado tapaba «Nueva carpeta» en la APK: `SheetModal` usa `KeyboardAvoidingView`; en Expo Go no se reproduce (se ve igual con y sin el cambio), falta verlo en APK. El error «transaction» (P-186) no salió en los 65 eventos del registro.
 - P-206 F71 (ilustraciones de error y carga) espera al artista y G3/T05 (tope de imágenes) a una sesión con APK de medición. Los módulos +18 los prueba el humano. Autorizada la dependencia `expo-splash-screen`.
+- P-210 Proceso y builds (humano, 2026-11-29): Scrum solo en la creación de tareas (`AGENTS.md` §16) sobre el proyecto de GitHub #1 existente, sin workflows de Actions y con `GH_TOKEN` en `.env`. Versión por build con `pnpm release bump` y las 3 APK con `pnpm release build` (script local, opción B; `AGENTS.md` §8). G2 cerrada.
 
 ## 4. Pendientes y preguntas abiertas
 
@@ -100,7 +101,7 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
 - 🧍 **Extensión:** probarla en Chrome y Firefox reales, AC-10, origen de producción de la PWA (P-116) y textos `extension.*` (P-120).
 - 🧍 **MiBox 4:** F23, F22 (preguntas del PR #165), F37, AC-6, AC-12.
 - 🧍 **Checkpoints** G, H, P-A, I, P-C, P-D y J sin revisar.
-- 🧍 Tope de imágenes (P-45) y cierre de T05; proceso Scrum; org npm `@ryuunest`; ramas fusionadas.
+- 🧍 Tope de imágenes (P-45) y cierre de T05; org npm `@ryuunest` (se crea en la web de npm).
 - VisorManga: republicarlo cuando vuelva `imgvtmo.com`.
 
 ## 5. Avisos operativos

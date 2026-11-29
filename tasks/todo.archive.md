@@ -3444,3 +3444,8 @@ Dep: F32 · S · dispositivos
 - [x] Tarea 9: logcat `RyuuNestCookie` funciona (el Kotlin compiló en EAS)
 - [x] Bug Hitomi «Code point out of bounds: 1117921» (Models#36 hitomi 0.2.1 + #195 `utf8Decode` por OTA `ac57c8cd`): con el OTA monta incluso 0.2.0; actualizado a 0.2.1 desde Portales
 - [x] T45 en el teléfono: «ceniza» → 1 resultado en 1,6 s (~300 KB); «sensei maid» → resultados en ~10 s (~2,1 MB con portadas); `Range` respetado; ficha y lector abren
+
+## G2 Plataforma (condicional): cerrada (2026-11-29, decisión del humano)
+
+- [-] *Project references* de TypeScript: no aplica, ningún `tsconfig` usa `paths`
+- [-] `react-native-tvos` contra SDK 57: no se hace; sigue cubierto por P-43
