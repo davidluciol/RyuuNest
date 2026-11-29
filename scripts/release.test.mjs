@@ -1,5 +1,10 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync, symlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { build, bumpAppJson, nextVersion } from "./release.mjs";
 
 test("nextVersion sube según el tipo", () => {
@@ -18,6 +23,29 @@ test("nextVersion rechaza tipo o versión no válidos", () => {
 test("bumpAppJson solo cambia la versión", () => {
   const text = '{\r\n  "expo": { "name": "R",\r\n    "version": "1.0.1", "x": ["a"] }\r\n}\r\n';
   assert.equal(bumpAppJson(text, "fix"), text.replace("1.0.1", "1.0.2"));
+});
+
+test("bumpAppJson falla si no puede cambiar expo.version", () => {
+  assert.throws(() => bumpAppJson('{"expo":{"version":"1.0.1"}}', "fix"));
+  assert.throws(() =>
+    bumpAppJson('{"a": {"version": "1.0.1"}, "expo": {"version": "1.0.1"}}', "fix"),
+  );
+});
+
+test("funciona al abrirlo por un enlace al repo", () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "release-"));
+  const link = path.join(dir, "scripts");
+  try {
+    symlinkSync(path.dirname(fileURLToPath(import.meta.url)), link, "junction");
+    const result = spawnSync(process.execPath, [path.join(link, "release.mjs")], {
+      encoding: "utf8",
+    });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /Uso:/);
+  } finally {
+    rmSync(link, { force: true, recursive: false });
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 function fakeRun({ dirty = "", branch = "master", head = "a", remote = "a", failAt = 0 } = {}) {
@@ -54,6 +82,19 @@ test("build lanza las tres APK en orden", () => {
       (p) => `npx -y eas-cli@27.10.0 build -p android --profile ${p}`,
     ),
   );
+});
+
+test("build puede compilar un solo perfil", () => {
+  const { run, builds } = fakeRun();
+  build(run, "preview-armv7");
+  assert.deepEqual(builds, ["npx -y eas-cli@27.10.0 build -p android --profile preview-armv7"]);
+});
+
+test("build rechaza un perfil desconocido sin lanzar nada", () => {
+  const { run, builds } = fakeRun();
+  assert.throws(() => build(run, "production"));
+  assert.throws(() => build(run, ""));
+  assert.deepEqual(builds, []);
 });
 
 test("build se detiene en el primer fallo", () => {

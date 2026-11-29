@@ -81,6 +81,7 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
 - P-207 QA APK 1.0.0 en POCO F5 (2026-11-29). (1) El enlace de «Enviar por GitHub» se topa en **4000** (sin sesión, `/login?return_to=` da 500 desde ~5 KB y a ~6 KB pierde el reporte); «Copiar el reporte» conserva el texto completo. (2) El teclado tapaba «Nueva carpeta» en la APK: `SheetModal` usa `KeyboardAvoidingView`; en Expo Go no se reproduce (se ve igual con y sin el cambio), falta verlo en APK. El error «transaction» (P-186) no salió en los 65 eventos del registro.
 - P-206 F71 (ilustraciones de error y carga) espera al artista y G3/T05 (tope de imágenes) a una sesión con APK de medición. Los módulos +18 los prueba el humano. Autorizada la dependencia `expo-splash-screen`.
 - P-210 Proceso y builds (humano, 2026-11-29): Scrum solo en la creación de tareas (`AGENTS.md` §16) sobre el proyecto de GitHub #1 existente, sin workflows de Actions y con `GH_TOKEN` en `.env`. Versión por build con `pnpm release bump` y las 3 APK con `pnpm release build` (script local, opción B; `AGENTS.md` §8). G2 cerrada.
+- P-211 `versionCode` (consulta a EAS, 2026-11-29): vale **1** y los builds 0.2.0 y 1.0.0 revisados salieron con 1 (`appVersionSource: remote` sin `autoIncrement`). Se deja así: con códigos distintos por perfil, cambiar entre las 3 APK de una versión podría contar como bajar de versión.
 
 ## 4. Pendientes y preguntas abiertas
 

@@ -1,6 +1,6 @@
 // Versión y builds (AGENTS.md §8): `pnpm release bump fix|feature|major` y `pnpm release build`.
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, realpathSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -23,7 +23,11 @@ export function nextVersion(version, type) {
 export function bumpAppJson(text, type) {
   const { version } = JSON.parse(text).expo;
   const next = nextVersion(version, type);
-  return text.replace(`"version": "${version}"`, `"version": "${next}"`);
+  const result = text.replace(`"version": "${version}"`, `"version": "${next}"`);
+  if (JSON.parse(result).expo.version !== next) {
+    throw new Error("No se pudo cambiar expo.version: revisa el formato de app.json.");
+  }
+  return result;
 }
 
 function exec(command, args) {
@@ -39,7 +43,10 @@ function exec(command, args) {
   return (output ?? "").trim();
 }
 
-export function build(run = exec) {
+export function build(run = exec, only) {
+  if (only !== undefined && !PROFILES.includes(only)) {
+    throw new Error(`Perfil no válido: usa ${PROFILES.join(", ")}.`);
+  }
   if (run("git", ["status", "--porcelain"])) throw new Error("Hay cambios sin commit.");
   if (run("git", ["rev-parse", "--abbrev-ref", "HEAD"]) !== "master") {
     throw new Error("Los builds salen de master.");
@@ -48,12 +55,14 @@ export function build(run = exec) {
   if (run("git", ["rev-parse", "HEAD"]) !== run("git", ["rev-parse", "origin/master"])) {
     throw new Error("master no coincide con origin/master.");
   }
-  for (const profile of PROFILES) {
+  for (const profile of only === undefined ? PROFILES : [only]) {
     run("npx", ["-y", "eas-cli@27.10.0", "build", "-p", "android", "--profile", profile]);
   }
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// Rutas reales: por un enlace o unidad virtual argv[1] difiere y el script no haría nada.
+const real = (file) => realpathSync.native(file);
+if (process.argv[1] && real(process.argv[1]) === real(fileURLToPath(import.meta.url))) {
   const [command, type] = process.argv.slice(2);
   try {
     if (command === "bump") {
@@ -61,9 +70,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       writeFileSync(APP_JSON, text);
       console.log(`Versión: ${JSON.parse(text).expo.version}`);
     } else if (command === "build") {
-      build();
+      build(exec, type);
     } else {
-      throw new Error("Uso: pnpm release bump fix|feature|major | pnpm release build");
+      throw new Error("Uso: pnpm release bump fix|feature|major | pnpm release build [perfil]");
     }
   } catch (error) {
     console.error(error.message);
