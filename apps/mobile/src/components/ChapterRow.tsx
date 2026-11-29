@@ -1,6 +1,6 @@
 import FocusPressable from "./FocusPressable";
 import { Text, View } from "react-native";
-import { Check } from "lucide-react-native";
+import { Check } from "../icons";
 import { spacing, typography, activeColors } from "@ryuunest/ui-tokens";
 
 import { type ChapterState, chapterRowColors, chapterRowStyle } from "./chapterRowStyles";

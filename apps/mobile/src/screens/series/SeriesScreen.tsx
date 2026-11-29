@@ -100,7 +100,7 @@ export default function SeriesScreen({
           accessibilityRole="button"
           accessibilityLabel={t("actions.back")}
         >
-          <ChevronLeft size={24} color={colors.textPrimary} />
+          <ChevronLeft size={spacing.lg} color={colors.textPrimary} />
         </FocusPressable>
         <Text accessibilityRole="header" style={styles.headerTitle}>
           {t("series.title")}
