@@ -5,6 +5,14 @@
       "channel": "preview",
       "distribution": "internal",
       "android": { "buildType": "apk" }
+    },
+    "preview-arm64": {
+      "extends": "preview",
+      "android": { "gradleCommand": ":app:assembleRelease -PreactNativeArchitectures=arm64-v8a" }
+    },
+    "preview-armv7": {
+      "extends": "preview",
+      "android": { "gradleCommand": ":app:assembleRelease -PreactNativeArchitectures=armeabi-v7a" }
     }
   }
 }
