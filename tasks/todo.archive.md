@@ -3429,3 +3429,16 @@ Dep: F32 · S · dispositivos
 - [ ] **J — Fin de la Parte 1:** suite y CI en verde · cobertura del contrato completa · 🧍 Revisión → cierre formal
 
 ---
+
+## Verificado en el POCO con la APK 1.0.0 nueva (2026-11-28, release v1.0.0)
+
+- [x] G5: `adb shell am start -d ryuunest://add-repo?url=…` abre Portales con la hoja y la URL rellena; «Añadir» añade el repo
+- [x] FanFox +18 (#188, Models #30): «Isekai Meikyuu de Harem o» muestra 119 capítulos y el lector abre el Ch.113
+- [x] #181: terminar el capítulo en vertical lo marca «Leído» y sale «¿Marcar los anteriores…? Hay 118…»
+- [x] Tarea 10: tarjetas «Gemas · 1 obra» y «Favoritos · 1 obra»; «Documentación» abre el README en Chrome
+- [x] #183: nota de Cloudflare en la hoja de instalar Luscious y en el aviso +18 al abrirlo
+- [x] F42: hoja «Instalar módulo» con el botón verde «Mantén pulsado para instalar»
+- [x] ZonaTMO 30664 («El Mejor Ingeniero del Mundo»): la ficha abre con 230 capítulos
+- [x] F103 restos: error por página («No se pudo cargar la página 64») con «Mandar reporte»; versión `zonatmo 0.3.1` rellena, dominio oculto, «Copiar el reporte» → «Copiado»
+- [x] #182: catálogo de ZonaTMO, 30 deslizamientos rápidos: 0,9 % de cuadros con tirón (p50 17 ms, p99 23 ms), PSS 439 → 416 MB
+- [x] Tarea 9: logcat `RyuuNestCookie` funciona (el Kotlin compiló en EAS)
