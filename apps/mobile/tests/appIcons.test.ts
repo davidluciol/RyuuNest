@@ -35,8 +35,8 @@ interface AppJson {
 const appJson = JSON.parse(readFileSync(path.join(MOBILE, "app.json"), "utf8")) as AppJson;
 
 describe("iconos de la app (app.json)", () => {
-  it("es la versión 1.0.0 del primer release", () => {
-    expect(appJson.expo.version).toBe("1.0.0");
+  it("es la versión 1.0.1 (cambio nativo: pantalla de arranque)", () => {
+    expect(appJson.expo.version).toBe("1.0.1");
   });
 
   it("el icono principal es 1024 px y opaco (iPhone no admite transparencia)", () => {
