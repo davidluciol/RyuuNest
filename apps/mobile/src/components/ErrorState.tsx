@@ -3,7 +3,7 @@ import FocusPressable from "./FocusPressable";
 import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { spacing, touchTarget, typography } from "@ryuunest/ui-tokens";
-import { ChevronDown, ChevronUp } from "lucide-react-native";
+import { ChevronDown, ChevronUp } from "../icons";
 
 import Button from "./Button";
 import DragonMarker from "./DragonMarker";
