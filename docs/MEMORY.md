@@ -83,7 +83,8 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
   - **Tanda cerrada en código:** tarea 9 hecha (logcat `RyuuNestCookie` en el plugin OkHttp: por host, `jar`/`module` = de dónde llega `cf_clearance`; sin valores; la librería sigue); tarea 10 hecha (plural `library.folder.count.one/other` en la tarjeta y en «Gestionar»; AB4 «Documentación» → README, móvil y web).
   - **Prueba en el teléfono (al final, con APK nuevo):** ver la sección «Verificar con el APK» de `tasks/todo.md` (#181, #182, #183, T45/Hitomi `Range`, FanFox +18, G5 con `adb shell am start -d`, ZonaTMO 30664, reporte por página y «Copiar»). El Kotlin del plugin OkHttp (#188) solo se compila en el APK: si el build falla, empezar por ahí.
   - Issues cerrados por los PR: #181, #182, #183 (RyuuNest); #30, #31 (Models).
-- 🐞 **FanFox +18:** causa en la app (cookie del módulo pisada por el tarro de OkHttp); arreglado en código, falta el APK (Models #30).
+- **Release v1.0.0 (2026-11-28):** APK de EAS (build `88bc7dd8`) publicada en GitHub con su SHA-256 e instalada en el POCO; pruebas de la tanda verificadas (detalle en `tasks/todo.archive.md`). FanFox +18 resuelto.
+- 🐞 **Hitomi no monta** («Code point out of bounds»): `utf8Decode` del núcleo no acota a U+10FFFF y el paquete hitomi 0.2.0 trae fixtures binarios. Arreglo propuesto en `tasks/todo.md`.
 - 🐞 **ZonaTMO:** el lector se traba al bajar rápido tras cargar el capítulo (posible rendimiento; más visible en «Es hora de entrenar a las chicas malas» y «¡Nunca me doblegaré!», capítulos largos).
 - **F102 iOS:** investigar la instalación lateral y la extensión de iOS (P-199).
 - 🧍 **FA3:** quizá entre el primer artista el 2026-11-28.
