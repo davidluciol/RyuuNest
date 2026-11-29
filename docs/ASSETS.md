@@ -55,6 +55,8 @@ texto (`docs/DESIGN_RULES.md` V4). La puerta `apps/mobile/tests/icons.test.ts` p
 | Portadas, avatar y dragón de `design/` | Marcadores de ejemplo (nunca se enlazan por URL) | `assets/placeholder/` | Temporal |
 | Iconos de la app, web y extensión (F72, F73) · derivados del logo de **David Lucio** | **Artista** · CC BY-NC-ND 4.0 (`LICENSE-ART.md`); renderizados el 2026-11-27 desde `design/RyuuNest-Logo-Pack*/` (verde `#35C98A`, fondo `#0B0E14`, monocromo blanco) | `apps/mobile/assets/{icon,android-icon-foreground,android-icon-monochrome,favicon}.png`; `apps/web/public/{favicon.svg,favicon.png,apple-touch-icon.png}`; `apps/extension/icons/icon-{16,32,48,128}.png` | **Artista** (favicon y ≤32 px con el logo sin pupila) |
 
+| Ilustración de perfil · **Sweetkllrvane** ([perfil oficial](https://sweetkllrvane.carrd.co/)) | Licencia específica y aceptación escrita pendientes de confirmar; no se presume cesión bajo GPL | `docs/artists/sweetkllrvane.PNG` | Crédito en README; no empaquetada en la app |
+
 Reglas de los marcadores (`docs/SPEC.md` §12):
 
 - Viven solo en `assets/placeholder/`, con un `README` que registra herramienta, fecha e

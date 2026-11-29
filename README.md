@@ -22,27 +22,22 @@ Un lector libre, modular y pensado para que tu biblioteca siga siendo tuya.
 
 RyuuNest también es un espacio para reconocer a quienes aportan ilustraciones, identidad visual y creatividad. **Cada colaboración artística merece un lugar visible, con crédito y enlace directo a su creador.**
 
-<!-- ARTISTAS: duplica esta tarjeta por artista confirmado y sustituye los campos.
-     Sube la imagen autorizada al repositorio (por ejemplo, docs/artists/nombre.webp),
-     registra autor, origen y licencia en docs/ASSETS.md, y respeta LICENSE-ART.md.
-     No publiques nombres, redes ni aportes sin confirmación del artista. -->
+<!-- ARTISTAS: duplica la fila por artista confirmado. Registra la imagen y sus permisos en docs/ASSETS.md. -->
 <table>
   <tr>
     <td align="center" width="240">
-      <img src="design/RyuuNest-Logo-Pack-Con-Pupila/ryuunest-dragon-night.png" alt="Imagen temporal: logotipo de RyuuNest, sustituir por la obra o avatar autorizado del artista" width="180" />
-      <br />
-      <sub>Imagen de muestra · sustituir al registrar un artista</sub>
+      <a href="https://sweetkllrvane.carrd.co/"><img src="docs/artists/sweetkllrvane.PNG" alt="Ilustración de Sweetkllrvane" width="220" /></a>
     </td>
     <td valign="middle">
-      <h3>✨ Próximo artista destacado</h3>
-      <p><strong>Colaboración:</strong> pendiente de presentar su obra y el crédito correspondiente.</p>
-      <p><strong>Redes:</strong> se añadirán Instagram, Bluesky, DeviantArt, ArtStation u otras plataformas que el artista autorice.</p>
-      <p>¿Has colaborado con el arte de RyuuNest? Esta tarjeta está reservada para mostrar tu imagen, nombre artístico, redes y una descripción de tu aportación.</p>
+      <h3>✨ Sweetkllrvane</h3>
+      <p>Colaboradora artística de RyuuNest, contribuyendo con recursos visuales e ilustraciones que ayudan a dar personalidad e identidad al proyecto.</p>
+      <p><a href="https://sweetkllrvane.carrd.co/"><strong>Perfil oficial</strong></a></p>
+      <p><a href="https://www.instagram.com/sweetkllrvane/">Instagram</a> · <a href="https://www.tiktok.com/@sweetkllrvane">TikTok</a> · <a href="https://x.com/SweetKllrVane">X</a> · <a href="https://www.threads.net/@sweetkllrvane">Threads</a> · <a href="https://t.me/SweetKillerVane_Arts">Telegram</a> · <a href="https://www.twitch.tv/sweetkllrvane">Twitch</a></p>
     </td>
   </tr>
 </table>
 
-> **¿Cómo añadir artistas?** Sustituye la imagen y los textos de la tarjeta anterior por los datos aprobados; duplica el bloque `<tr>…</tr>` para añadir más artistas. Conserva el crédito, registra la obra en [el inventario de recursos](docs/ASSETS.md) y revisa la [licencia del arte](LICENSE-ART.md). El [registro de artistas de la app](apps/mobile/src/about/artists.ts) se configura por separado para mostrar los mismos créditos en «Acerca de».
+<!-- Para añadir más artistas, duplica la fila, utiliza sus datos aprobados y revisa LICENSE-ART.md y docs/ASSETS.md. -->
 
 ---
 
