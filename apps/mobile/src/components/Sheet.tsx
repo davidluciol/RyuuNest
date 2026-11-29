@@ -18,5 +18,5 @@ export default function Sheet({ children }: SheetProps) {
 }
 
 const styles = StyleSheet.create({
-  content: { padding: spacing.md },
+  content: { padding: spacing.md, flexShrink: 1 },
 });

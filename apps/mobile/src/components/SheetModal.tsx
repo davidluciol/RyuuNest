@@ -1,5 +1,12 @@
 import FocusPressable from "./FocusPressable";
-import { Modal, ScrollView, Text, View, useWindowDimensions } from "react-native";
+import {
+  KeyboardAvoidingView,
+  Modal,
+  ScrollView,
+  Text,
+  View,
+  useWindowDimensions,
+} from "react-native";
 import { activeColors, spacing, typography } from "@ryuunest/ui-tokens";
 
 import { X } from "../icons";
@@ -55,40 +62,43 @@ export default function SheetModal({
       animationType={sheetAnimation(animated)}
       onRequestClose={close}
     >
-      <FocusPressable
-        style={sheetBackdropStyle()}
-        accessibilityLabel={t("sources.sheet.close")}
-        onPress={close}
-      >
-        {/* Pressable vacío: traga el toque del contenido y no cierra la hoja. */}
-        <FocusPressable testID={testID} focusable={false}>
-          <Sheet>
-            <View style={styles.header}>
-              <Text accessibilityRole="header" style={styles.title}>
-                {title}
-              </Text>
-              <FocusPressable
-                accessibilityRole="button"
-                accessibilityLabel={t("sources.sheet.close")}
-                accessibilityState={{ disabled: busy }}
-                disabled={busy}
-                onPress={close}
-                style={styles.close}
+      {/* Android no recoloca un Modal al abrirse el teclado: lo hace esta vista. */}
+      <KeyboardAvoidingView style={styles.keyboard} behavior="padding">
+        <FocusPressable
+          style={sheetBackdropStyle()}
+          accessibilityLabel={t("sources.sheet.close")}
+          onPress={close}
+        >
+          {/* Pressable vacío: traga el toque del contenido y no cierra la hoja. */}
+          <FocusPressable testID={testID} focusable={false} style={styles.shrink}>
+            <Sheet>
+              <View style={styles.header}>
+                <Text accessibilityRole="header" style={styles.title}>
+                  {title}
+                </Text>
+                <FocusPressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t("sources.sheet.close")}
+                  accessibilityState={{ disabled: busy }}
+                  disabled={busy}
+                  onPress={close}
+                  style={styles.close}
+                >
+                  <X size={spacing.md} color={colors.textSecondary} />
+                </FocusPressable>
+              </View>
+              <ScrollView
+                // Con pie fijo, el contenido cede altura para que las acciones quepan en pantalla (S25).
+                style={[styles.body, footer ? { maxHeight: Math.min(BODY_MAX, height / 2) } : null]}
+                contentContainerStyle={styles.bodyContent}
               >
-                <X size={spacing.md} color={colors.textSecondary} />
-              </FocusPressable>
-            </View>
-            <ScrollView
-              // Con pie fijo, el contenido cede altura para que las acciones quepan en pantalla (S25).
-              style={[styles.body, footer ? { maxHeight: Math.min(BODY_MAX, height / 2) } : null]}
-              contentContainerStyle={styles.bodyContent}
-            >
-              {children}
-            </ScrollView>
-            {footer}
-          </Sheet>
+                {children}
+              </ScrollView>
+              {footer}
+            </Sheet>
+          </FocusPressable>
         </FocusPressable>
-      </FocusPressable>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
@@ -113,6 +123,8 @@ const styles = themedStyles(() => ({
     alignItems: "center",
     justifyContent: "center",
   },
-  body: { maxHeight: BODY_MAX },
+  keyboard: { flex: 1 },
+  shrink: { flexShrink: 1 },
+  body: { maxHeight: BODY_MAX, flexShrink: 1 },
   bodyContent: { gap: spacing.sm, paddingBottom: spacing.xs },
 }));

@@ -139,6 +139,10 @@ describe("enlaces de envío", () => {
     expect(params.get("body")).toBe(report.body);
   });
 
+  it("el tope de GitHub aguanta el paso por el inicio de sesión (sin sesión, ~5 KB ya da error 500)", () => {
+    expect(GITHUB_URL_MAX).toBeLessThanOrEqual(4_000);
+  });
+
   it("correo: mailto con asunto y cuerpo", () => {
     const report = buildErrorReport(base);
     const url = mailtoUrl("potigameplays@gmail.com", report);

@@ -7,15 +7,14 @@
 
 **Estado:** v1 completa en código (núcleo, móvil, web, extensión, temas, lector progresivo, Acerca de, logo e iconos). **1.0.0** compilada con EAS `preview` e instalada en el POCO. Queda: verificaciones en dispositivo, TV (MiBox 4), extensión en navegador, arte de artistas y las tareas de abajo.
 
-## ▶️ Retomar aquí (cierre del 2026-11-28)
+## ▶️ Retomar aquí (cierre del 2026-11-29)
 
-Sesión de tareas **Baja**. Reglas acordadas: máx. **10 archivos por rama** (cuentan tests y docs; `graphify-out/` no); probar con Expo Go sin compilar; agent-device en el POCO sin enviar reportes ni borrar datos; los módulos +18 los prueba el humano; hallazgos nuevos: arreglar los de nivel Baja y documentar los complejos.
+PR #197–#199 fusionados. QA con la APK 1.0.0 en el POCO F5 hecho en parte (P-207); dos fallos corregidos en `fix/qa-apk-reporte-y-teclado`.
 
-**PR abiertos, sin fusionar (revisa el humano):** #197 (ficha «Continuar» + F75), #198 (F74) y el de la rama `feature/F101-splash-y-cierre` (F101, F102, esta documentación). #197 y #198 tocan líneas distintas de `SeriesScreen.tsx` (la unión local fue automática y sin conflicto).
-
-**Falta de esta sesión:**
-1. QA con la **APK 1.0.0 instalada** (lista de abajo): no se empezó; el arranque por adb (`am force-stop` + `monkey` + captura) se quedó colgado más de 6 min y se detuvo. Reintentar con comandos separados y `timeout`. La APK no trae las ramas nuevas (solo el OTA publicado).
-2. F103: abrir los dos canales y «Copiar» **sin enviar**. F17: buscar un capítulo con ≥ 2 grupos (Blue Lock de M440 muestra un grupo por fila).
+**Falta:**
+1. 🧍 Con la próxima APK u OTA: «Nueva carpeta» con el teclado abierto (en Expo Go el fallo no se reproduce, así que el arreglo **no está probado en APK**) y «Enviar por GitHub» con el enlace corto.
+2. QA sin ver: F52 y F45 (primer arranque sin datos), F73, F47, F94/F97/F98 (borde NSFW), F99, F42, F103 desde una página rota, F17.
+3. 🧍 M440 muestra aviso NSFW y no se aceptó: F47 y F17 con ese módulo, y los módulos +18, los prueba el humano.
 
 ## Cómo está organizado (Regla 15 de `AGENTS.md`)
 
@@ -37,8 +36,10 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 - [ ] Cajón de apps (icono adaptativo y monocromo) y arranque en frío (F73)
 - [ ] Tesoros: carpetas por defecto en el primer arranque (F52), «+» y «Nueva carpeta» (F53), pulsación larga (F54), búsqueda y filtros (F55, F57, F58), vacío de búsqueda (F56, y que el humano revise el texto, P-165), chips en una fila (F92), «Gestionar» (F93), borde NSFW (F94)
+- [x] APK, Tesoros (2026-11-29): crear y editar carpeta (F53), pulsación larga abre el menú (F54), búsqueda y su vacío (F55, F56; el texto lo revisa el humano), filtro sin resultados y orden (F57, F58), chips en una fila (F92), «Gestionar» (F93)
+- [x] APK, ficha (2026-11-29): corazón Favoritos ↔ Gemas (F95) y hoja «Guardar en…» (F96)
 - [ ] Portadas de ZonaTMO, M440 y YupManga en Guarida y Tesoros (F47)
-- [ ] «Gestionar» con una carpeta propia de 1 obra (la tarjeta ya dice «1 obra»)
+- [x] «Gestionar» con una carpeta propia de 1 obra: dice «1 obra» (2026-11-29, carpeta temporal «QA», ya borrada)
 - [x] Ficha: «Continuar» ofrece el siguiente si el capítulo ya está leído (P-205, #197; verificado en Expo Go con Blue Lock: «cap. 2 · 16 %» → leído → «cap. 3», y abre el 3)
 - [ ] Ficha: corazón → Favoritos/Gemas (F95) y «Guardar» con carpeta (F96); borde NSFW en Aventuras (F97) y en Portales/Recomendados (F98)
 - [ ] Banner y punto de actualizaciones de módulo (F99), aviso neutro de éxito (F42), primer uso sin datos: barra oculta e «Ir a leer» deshabilitado (F45)
@@ -215,6 +216,7 @@ Dep: F22 · `apps/mobile/src/screens/reader/tv/*`
 
 > Hecho en el PR #180 (P-198): núcleo (limpieza, huella, enlaces con tope), hoja con dos canales (GitHub prioritario, correo más lento), botón en `ErrorBanner`/`ErrorDialog` (lector y respaldo) y en Diagnóstico, galería, Playwright 426/1440 y Action `reportes.yml` que agrupa duplicados por huella.
 
+- [x] APK (2026-11-29): «Copiar el reporte» desde Diagnóstico y los dos canales abiertos sin enviar; Gmail recibe el texto sin dominios (borrador descartado). GitHub daba error 500: tope del enlace bajado de 8000 a 4000
 - [ ] 🧍 En el teléfono: mandar un reporte de prueba por cada canal (GitHub abre `issues/new` relleno; correo abre la app con asunto y cuerpo); comprobar que la Action etiqueta o cierra el duplicado
 - [x] Botón en el error por página del lector y versión del módulo en el reporte (2026-11-28)
 - [x] «Copiar el reporte» y «¿Ya está reportado?» (búsqueda de la huella) (2026-11-28)
