@@ -34,6 +34,9 @@ jobs:
       - name: "Contrato (ambos runtimes)"
         run: pnpm --filter @ryuunest/core test -- contract
 
+      - name: Prueba del script de versión y build
+        run: node --test scripts/release.test.mjs
+
       - name: Build (paquetes del monorepo)
         run: pnpm build
 
