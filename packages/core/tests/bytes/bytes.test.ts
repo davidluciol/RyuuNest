@@ -30,4 +30,9 @@ describe("bytes · UTF-8", () => {
   it("sustituye bytes inválidos por U+FFFD", () => {
     expect(utf8Decode(new Uint8Array([0xff, 0x61]))).toBe("\uFFFDa");
   });
+
+  it("sustituye por U+FFFD un punto de c\u00F3digo por encima de U+10FFFF, sin lanzar (Hitomi 0.2.0)", () => {
+    // F4 90 80 80 = 0x110000: String.fromCodePoint lanzaba RangeError y el m\u00F3dulo no montaba.
+    expect(utf8Decode(new Uint8Array([0xf4, 0x90, 0x80, 0x80, 0x61]))).toBe("\uFFFDa");
+  });
 });
