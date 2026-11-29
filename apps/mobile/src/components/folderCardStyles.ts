@@ -1,5 +1,7 @@
 import { radii, spacing, touchTarget, activeColors } from "@ryuunest/ui-tokens";
 
+import { t } from "../i18n";
+
 /**
  * F13 — reglas de la tarjeta de carpeta ("Tesoros Guardados", SPEC §11.10,
  * V1/V4/V6): fondo `surface`, radio 12, borde `border`, icono monocromo
@@ -80,4 +82,9 @@ export function folderCardColors(): FolderCardColors {
     countBackground: colors.elevated,
     countText: colors.textSecondary,
   };
+}
+
+/** Contador de la carpeta: «1 obra» / «N obras» (también en «Gestionar»). */
+export function folderCountLabel(count: number): string {
+  return count === 1 ? t("library.folder.count.one") : t("library.folder.count.other", { count });
 }

@@ -10,13 +10,18 @@ import appJson from "../../app.json";
 export const APP_VERSION: string = appJson.expo.version;
 
 export interface AppLink {
-  readonly id: "source" | "license";
+  readonly id: "source" | "docs" | "license";
   readonly labelKey: string;
   readonly url: string;
 }
 
 export const APP_LINKS: readonly AppLink[] = [
   { id: "source", labelKey: "about.links.source", url: "https://github.com/davidluciol/RyuuNest" },
+  {
+    id: "docs",
+    labelKey: "about.links.docs",
+    url: "https://github.com/davidluciol/RyuuNest/blob/master/README.md",
+  },
   // shortcut: el repo aún no tiene LICENSE; cuando lo tenga, enlazar a `…/blob/master/LICENSE`.
   {
     id: "license",

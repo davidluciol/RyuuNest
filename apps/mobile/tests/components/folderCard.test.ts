@@ -6,6 +6,7 @@ import {
   folderCardColors,
   folderCardContainer,
   folderCardStyle,
+  folderCountLabel,
 } from "../../src/components/folderCardStyles";
 
 /**
@@ -85,5 +86,13 @@ describe("folderCardContainer (alto según el contenido)", () => {
     expect(container.flexGrow).toBe(1);
     expect(container.flexShrink).toBe(0);
     expect("flex" in container).toBe(false);
+  });
+});
+
+describe("folderCountLabel (contador de obras)", () => {
+  it("singular con 1 y plural con el resto", () => {
+    expect(folderCountLabel(1)).toBe("1 obra");
+    expect(folderCountLabel(0)).toBe("0 obras");
+    expect(folderCountLabel(24)).toBe("24 obras");
   });
 });
