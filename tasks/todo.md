@@ -7,6 +7,16 @@
 
 **Estado:** v1 completa en código (núcleo, móvil, web, extensión, temas, lector progresivo, Acerca de, logo e iconos). **1.0.0** compilada con EAS `preview` e instalada en el POCO. Queda: verificaciones en dispositivo, TV (MiBox 4), extensión en navegador, arte de artistas y las tareas de abajo.
 
+## ▶️ Retomar aquí (cierre del 2026-11-28)
+
+Sesión de tareas **Baja**. Reglas acordadas: máx. **10 archivos por rama** (cuentan tests y docs; `graphify-out/` no); probar con Expo Go sin compilar; agent-device en el POCO sin enviar reportes ni borrar datos; los módulos +18 los prueba el humano; hallazgos nuevos: arreglar los de nivel Baja y documentar los complejos.
+
+**PR abiertos, sin fusionar (revisa el humano):** #197 (ficha «Continuar» + F75), #198 (F74) y el de la rama `feature/F101-splash-y-cierre` (F101, F102, esta documentación). #197 y #198 tocan líneas distintas de `SeriesScreen.tsx` (la unión local fue automática y sin conflicto).
+
+**Falta de esta sesión:**
+1. QA con la **APK 1.0.0 instalada** (lista de abajo): no se empezó; el arranque por adb (`am force-stop` + `monkey` + captura) se quedó colgado más de 6 min y se detuvo. Reintentar con comandos separados y `timeout`. La APK no trae las ramas nuevas (solo el OTA publicado).
+2. F103: abrir los dos canales y «Copiar» **sin enviar**. F17: buscar un capítulo con ≥ 2 grupos (Blue Lock de M440 muestra un grupo por fila).
+
 ## Cómo está organizado (Regla 15 de `AGENTS.md`)
 
 Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, **Ajustes**, más **Lector y ficha**, **Web y extensión**, **Recursos** y **General**. Solo tareas con algún `- [ ]`; al terminar, se archivan en `todo.archive.md`.
@@ -29,7 +39,7 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 - [ ] Tesoros: carpetas por defecto en el primer arranque (F52), «+» y «Nueva carpeta» (F53), pulsación larga (F54), búsqueda y filtros (F55, F57, F58), vacío de búsqueda (F56, y que el humano revise el texto, P-165), chips en una fila (F92), «Gestionar» (F93), borde NSFW (F94)
 - [ ] Portadas de ZonaTMO, M440 y YupManga en Guarida y Tesoros (F47)
 - [ ] «Gestionar» con una carpeta propia de 1 obra (la tarjeta ya dice «1 obra»)
-- [ ] Ficha: «Continuar cap. N · 92 %» aunque el capítulo ya está «Leído»: ¿debería ofrecer el siguiente? (visto en FanFox 2026-11-28)
+- [x] Ficha: «Continuar» ofrece el siguiente si el capítulo ya está leído (P-205, #197; verificado en Expo Go con Blue Lock: «cap. 2 · 16 %» → leído → «cap. 3», y abre el 3)
 - [ ] Ficha: corazón → Favoritos/Gemas (F95) y «Guardar» con carpeta (F96); borde NSFW en Aventuras (F97) y en Portales/Recomendados (F98)
 - [ ] Banner y punto de actualizaciones de módulo (F99), aviso neutro de éxito (F42), primer uso sin datos: barra oculta e «Ir a leer» deshabilitado (F45)
 - [ ] Módulos: repasar FanFox y E-Hentai de punta a punta (Hitomi hecho el 2026-11-28: inicio, búsqueda, ficha y lector); Luscious pasa Cloudflare; el primer toque tras instalar un módulo no se pierde; una instalación no se cuelga (hallazgos de P-192)
@@ -81,6 +91,10 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 ### Posible bug · ZonaTMO: el lector se traba al bajar rápido `[FE · Alta · N4]` 🧍
 
 - [ ] Al deslizar rápido hacia abajo justo cuando el capítulo termina de cargar, el lector vertical se vuelve lento y se «traba» (visto en 3 mangas; más en dos largos: «Es hora de entrenar a las chicas malas» y «¡Nunca me doblegaré!»). Medir antes de tocar: cuadros (`dumpsys gfxinfo`), memoria y descargas con APK; comparar con otro módulo para saber si es del lector o de ZonaTMO (tamaño de las imágenes)
+
+### 🐞 E2E web rotos en `master` `[QA · Intermedia · N3]`
+
+- [ ] `apps/mobile/tests/e2e/series.cjs` (no aparece «Capítulo 1: Capítulo 1», línea 34) y `library.cjs` (no encuentra la carpeta «Lectura Nocturna», línea 57) fallan igual en `master` sin los cambios del 2026-11-28, con export web y con Metro. Probable guion desfasado; sin diagnosticar. (`gallery-shell.cjs` solo pasa contra Metro, como dice su cabecera.)
 
 ### VisorManga fuera del índice `[Ops · Baja · N1]` 🧍
 
@@ -168,25 +182,28 @@ Dep: F22 · `apps/mobile/src/screens/reader/tv/*`
 
 ### F74 Auditoría de iconos `[FE · Baja · N2]`
 
-- [ ] Barra inferior y cabecera: un solo juego (`lucide`), tamaños y colores por estado (activo/inactivo/foco) de `ui-tokens`; sustituir por el arte del artista cuando llegue
+- [x] (#198) Barra inferior y cabecera: un solo juego (`lucide`), tamaños y colores por estado (activo/inactivo/foco) de `ui-tokens`; sustituir por el arte del artista cuando llegue
+- [ ] Resto fuera de barra/cabecera: tamaños literales de iconos (14/16/20) en filas, chips, banners y la ficha; falta decidir si van a un token en `ui-tokens`
 - Verif: Playwright + galería
 
 ### F75 Iconos de las carpetas por defecto y del botón «+» `[FE/Arte · Baja · N2]`
 
-- [ ] «Favoritos» (estrella) y «Gemas» (gema) en `FolderCard`, y el «+» verde del botón flotante, con tokens
+- [x] (#197; galería 426/1440 px y Expo Go en el POCO) «Favoritos» (estrella) y «Gemas» (gema) en `FolderCard`, y el «+» verde del botón flotante, con tokens
 - Verif: galería + Playwright
 
 ### F101 Pantalla de bienvenida (splash) con el logo `[FE/Arte · Baja · N2]` 🧍
 
-- [ ] La app no configura `expo-splash-screen` (posible destello blanco en Android 12+). Splash con el logo con pupila sobre `#0B0E14` (`dragonNightColors.bg`), Android e iPhone; Context7 para el plugin de SDK 57 y **pedir permiso** si hay que instalar el paquete
+- [x] Código hecho (rama `feature/F101-splash-y-cierre`; `expo-splash-screen` ~57.0.12, logo adaptativo, fondo `dragonNightColors.bg`). La app no configuraba `expo-splash-screen` (posible destello blanco en Android 12+). Splash con el logo con pupila sobre `#0B0E14` (`dragonNightColors.bg`), Android e iPhone; Context7 para el plugin de SDK 57 y **pedir permiso** si hay que instalar el paquete
 - [ ] Sin animación ni texto; el color sale del tema
+- [ ] 🧍 Verlo en la próxima APK (Expo Go no muestra el splash propio). Es cambio **nativo**: no llega por OTA; al compilar, decidir si se sube la versión (`runtimeVersion` = `appVersion`)
 - Verif: test de `app.json` + 🧍 APK (arranque en frío sin destello blanco)
 
 ### F102 Configuración para iPhone (iOS) `[Ops · Baja · N2]` 🧍
 
 > **Decidido (P-199, humano 2026-11-27):** sí habrá iOS, **solo** si se puede instalar fuera de la App Store como un APK (instalación lateral) o como extensión para iOS. Sin App Store.
 
-- [ ] Investigar (con fuentes, sin suponer) las vías de instalación lateral de un `.ipa` y de una extensión de Safari en iOS fuera de la App Store: requisitos, coste (cuenta de Apple Developer), caducidad de la firma y países donde aplica. Presentar 2–3 opciones al humano
+- [x] (2026-11-28, `docs/ios-distribucion.md`) Investigar (con fuentes, sin suponer) las vías de instalación lateral de un `.ipa` y de una extensión de Safari en iOS fuera de la App Store: requisitos, coste (cuenta de Apple Developer), caducidad de la firma y países donde aplica. Presentar 2–3 opciones al humano
+- [ ] 🧍 Elegir una de las 3 opciones del informe
 - [ ] Si alguna es viable: actualizar SPEC P-3, luego `ios.bundleIdentifier` (propuesta: `io.github.davidluciol.ryuunest`), `supportsTablet` y perfil de EAS para iOS
 - Verif: `eas build -p ios --profile preview` (o `expo prebuild -p ios`) sin errores de configuración
 
@@ -235,8 +252,8 @@ Dep: F22 · `apps/mobile/src/screens/reader/tv/*`
 
 - [ ] 🧍 Definir el proceso Scrum en una sesión aparte (AGENTS.md §16)
 - [ ] 🧍 Reservar el org npm `@ryuunest`
-- [ ] 🧍 Decidir qué hacer con las ramas ya fusionadas (locales y remotas)
-- [ ] `AGENTS.md` pide una bitácora por sesión (P-15) que ya no se lleva: decidir dónde va o quitar la regla
+- [ ] 🧍 Decidir qué hacer con las ramas ya fusionadas (2026-11-28: locales y remotas `docs/builds-eas-ota`, `docs/hitomi-verificado`; solo remota `fix/utf8-fuera-de-rango`; más las de #197, #198 y F101 al fusionarse). No se borró ninguna
+- [x] Bitácora P-15: `AGENTS.md` ya no tiene la regla (comprobado el 2026-11-28); nada que cambiar
 
 ### V2 · Dependencias obsoletas de `eas-cli` `[Ops · Baja · N1]` (v2)
 

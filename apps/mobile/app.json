@@ -26,7 +26,15 @@
       "expo-image",
       "expo-sharing",
       "expo-secure-store",
-      "./plugins/withOkHttpPing.js"
+      "./plugins/withOkHttpPing.js",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/android-icon-foreground.png",
+          "imageWidth": 288,
+          "backgroundColor": "#0B0E14"
+        }
+      ]
     ],
     "extra": {
       "router": {},

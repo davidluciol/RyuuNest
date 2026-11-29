@@ -84,3 +84,22 @@ describe("iconos del cliente web", () => {
     expect(touch.colorType).toBe(2);
   });
 });
+
+describe("pantalla de bienvenida (F101)", () => {
+  const plugins = (appJson.expo as unknown as { plugins: unknown[] }).plugins;
+  const splash = plugins.find(
+    (p): p is [string, Record<string, unknown>] => Array.isArray(p) && p[0] === "expo-splash-screen",
+  )?.[1];
+
+  it("usa el logo con pupila sobre el fondo del tema (sin destello blanco)", () => {
+    expect(splash?.backgroundColor).toBe(dragonNightColors.bg);
+    expect(splash?.image).toBe(appJson.expo.android.adaptiveIcon.foregroundImage);
+  });
+
+  it("el paquete del plugin está declarado", () => {
+    const pkg = JSON.parse(readFileSync(path.join(MOBILE, "package.json"), "utf8")) as {
+      dependencies: Record<string, string>;
+    };
+    expect(pkg.dependencies["expo-splash-screen"]).toBe("~57.0.12");
+  });
+});
