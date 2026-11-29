@@ -528,10 +528,10 @@ export default function GalleryScreen() {
         </View>
         <View style={styles.row}>
           <View style={{ flex: 1 }}>
-            <FolderCard name={t("library.folder.gems")} count={48} selected />
+            <FolderCard name={t("library.folder.gems")} kind="gems" count={48} selected />
           </View>
           <View style={{ flex: 1 }}>
-            <FolderCard name={t("library.folder.favorites")} count={0} />
+            <FolderCard name={t("library.folder.favorites")} kind="favorites" count={0} />
           </View>
         </View>
 

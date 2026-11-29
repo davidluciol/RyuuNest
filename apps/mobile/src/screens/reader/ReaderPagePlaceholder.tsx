@@ -1,7 +1,7 @@
 import { memo, useEffect, useState } from "react";
 import { AccessibilityInfo, ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { activeColors, spacing, typography } from "@ryuunest/ui-tokens";
-import { Image as ImageIcon } from "lucide-react-native";
+import { Image as ImageIcon } from "../../icons";
 
 import { textStyle } from "../../components/textStyle";
 import { t } from "../../i18n";
