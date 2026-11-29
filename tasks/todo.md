@@ -111,7 +111,8 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 > Deprecado; solo compila gracias al parche de pnpm (`jcenter()` → `mavenCentral()`).
 
-- [ ] Medir si el `fetch` de RN en Android ya comparte el CookieManager del WebView y basta sin librería; si no, alternativa con New Architecture (candidata: `@preeternal/react-native-cookie-manager`; pedir permiso)
+- [x] Preparar la medición: el plugin `withOkHttpPing` escribe en logcat (`RyuuNestCookie`) por host si `cf_clearance` llega del tarro (`jar`) o del módulo (`module`); solo booleanos
+- [ ] Medir: con el APK actual, tras resolver F100, `adb logcat -s RyuuNestCookie` debe dar `module=true` (la librería copia la cookie y la borra del WebView, así que lo normal es `jar=false`). Ya se sabe por #188 que OkHttp lee el tarro del WebView; falta ver que sin la librería («modo tarro», `cfClearance: null`) sale `jar=true` y el sitio carga. Si es así, basta sin librería; si no, alternativa con New Architecture (candidata: `@preeternal/react-native-cookie-manager`; pedir permiso)
 - [ ] Quitar el parche y la dependencia vieja; repetir build `preview` y F100 en el teléfono
 
 ---

@@ -1,7 +1,7 @@
 # Graph Report - RyuuNest  (2026-11-28)
 
 ## Corpus Check
-- 855 files · ~503,633 words
+- 855 files · ~503,820 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 50 file(s) not represented in the graph (top: .css 28, .ttf 14, (none) 6)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ef5624b3`
+- Built from commit: `4c41a203`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -321,12 +321,12 @@
   tasks/todo.archive.md → apps/mobile/src/components/FolderCard.tsx
 - `Task T23: Filtros/orden/búsqueda + carga 3000 series (AC-4)` --references--> `ModuleError`  [INFERRED]
   tasks/todo.archive.md → packages/core/src/contract/errors.ts
+- `Hallazgos UX/UI consolidados antes del merge` --references--> `ModuleRegistry`  [INFERRED]
+  tasks/todo.archive.md → packages/core/src/modules/ModuleRegistry.ts
 - `Task T28: Exportar respaldo JSON` --references--> `Storage`  [INFERRED]
   tasks/todo.archive.md → packages/core/src/ports/storage.ts
-- `Task F08: Estados vacíos y de error + dragón marcador` --references--> `detailLines()`  [INFERRED]
-  tasks/todo.archive.md → apps/mobile/src/components/stateStyles.ts
-- `T25b Borrar progreso y capítulos leídos al quitar una serie (P-62) `[BE · Baja · N2]` ✅` --references--> `series()`  [INFERRED]
-  tasks/todo.archive.md → apps/mobile/tests/screens/discoverHome.test.ts
+- `Fase 8 — Web + extensión` --references--> `Host`  [INFERRED]
+  tasks/plan.archive.md → packages/core/src/contract/types.ts
 
 ## Import Cycles
 - None detected.
@@ -1208,7 +1208,7 @@ Nodes (13): appChallenge, appClearances, ChallengeController, ChallengeControlle
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `vitest` connect `ref_node_fs` to `Storage`, `ModuleHost`, `GalleryScreen.tsx`, `libraryCardStyles.ts`, `SqlDriver`, `seriesFixtures.ts`, `textStyle`, `installer.test.ts`, `platformImports.ts`, `background/index.ts`, `errors.ts`, `renderGallery.ts`, `export.ts`, `LogStore.ts`, `mobile/package.json`, `packages_ui_tokens_src_index_touchtarget`, `backupData.ts`, `sessionSqlDriver.ts`, `appServices.ts`, `discoverData.ts`, `ui-tokens/src/index.ts`, `themeSchema.ts`, `i18n/src/index.ts`, `sourcesFixtures.ts`, `discoverFixtures.ts`, `backupController.ts`, `t`, `homeData.ts`, `reportController.ts`, `confirmSheetStyles.ts`, `useOnboardingData.ts`, `layout.ts`, `BottomNav.tsx`, `i18nUsage.test.ts`, `ErrorDialog.tsx`, `report.ts`, `readingSource.ts`, `GalleryScreen.tsx`, `mobile/src/screens/library/libraryData.ts`, `saveFolder.ts`, `mobile/src/components/Button.tsx`, `challengeBrowserRules.ts`, `mobile/src/screens/reader/ReaderScreen.tsx`, `libraryFixtures.ts`, `ReaderPageImage.tsx`, `web/src/screens/settings/SettingsScreen.tsx`, `ImageCapPanel.tsx`, `web/tests/e2e/reader.cjs`, `deepLink.test.ts`, `design-md.test.ts`, `sourcesData.ts`, `mobile/src/components/Button.tsx`, `mobile/src/screens/sources/useSourcesData.ts`, `mobile/src/components/HoldToConfirm.tsx`, `useReaderPrefetch.ts`, `TypeStyle`, `mobile/src/screens/series/SeriesScreen.tsx`, `createPageQueue`, `themes.cjs`, `settingsData.ts`, `ReaderVertical.tsx`, `screens/diagnostics/DiagnosticsScreen.tsx`, `devDependencies`, `ModuleError`, `fontSources.ts`, `packages_core_src_index_securelock`, `i18n/index.ts`, `mobile/src/screens/sources/SourcesScreen.tsx`, `mobile/tests/fonts.test.ts`, `module-sdk/tests/manifest.test.ts`, `catalogPaging.test.ts`, `moduleSwitcherStore.ts`, `brandLogo.test.ts`, `appIcons.test.ts`, `safeAreas.test.ts`, `🏠 Guarida (Inicio)`, `debounce.ts`, `🧭 Aventuras (Descubrir)`, `okHttpPing.test.ts`, `secureClearanceStore.ts`?**
-  _High betweenness centrality (0.103) - this node is a cross-community bridge._
+  _High betweenness centrality (0.120) - this node is a cross-community bridge._
 - **Are the 11 inferred relationships involving `ModuleError` (e.g. with `Anexo A: inventario de la superficie` and `Decisión 1: qué se puede congelar ya`) actually correct?**
   _`ModuleError` has 11 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `fflate`, `@noble/hashes`, `@ryuunest/core` to the rest of the system?**
@@ -1216,7 +1216,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `SeriesStore.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.05565638233514821 - nodes in this community are weakly interconnected._
 - **Why does `3. Decisiones vigentes` connect `3. Decisiones vigentes` to `SeriesStore.ts`, `useDiscoverData.ts`, `🚪 Portales (Fuentes y módulos)`, `ModuleHost`, `GalleryScreen.tsx`, `dist`, `libraryCardStyles.ts`, `Storage`, `seriesFixtures.ts`, `SqlDriver`, `BottomNav.tsx`, `textStyle`, `ErrorDialog.tsx`, `i18nUsage.test.ts`, `report.ts`, `🏠 Guarida (Inicio)`, `installer.test.ts`, `resilience.test.ts`, `import.ts`, `GalleryScreen.tsx`, `debounce.ts`, `mobile/src/components/Button.tsx`, `readingSource.ts`, `src`, `seedDb.cjs`, `OptionsApp.tsx`, `errors.ts`, `harness.ts`, `ReaderPageImage.tsx`, `ImageCapPanel.tsx`, `LogStore.ts`, `ReaderState`, `mobile/src/screens/sources/useSourcesData.ts`, `browseLibrary`, `module-sdk/src/index.ts`, `mobile/src/screens/series/SeriesScreen.tsx`, `DiscoverDataSource`, `backupData.ts`, `zoomMath.ts`, `sessionSqlDriver.ts`, `ReaderVertical.tsx`, `screens/diagnostics/DiagnosticsScreen.tsx`, `discoverData.ts`, `ModuleError`, `FixedClock`, `ui-tokens/src/index.ts`, `i18n/index.ts`, `themeSchema.ts`, `mobile/src/screens/sources/SourcesScreen.tsx`, `backupController.ts`, `t`, `useServices`?**
-  _High betweenness centrality (0.049) - this node is a cross-community bridge._
+  _High betweenness centrality (0.046) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._
