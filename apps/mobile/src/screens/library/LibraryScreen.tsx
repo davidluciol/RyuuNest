@@ -310,6 +310,7 @@ export default function LibraryScreen({
               <View key={folder.id} style={{ width: folderCardWidth }}>
                 <FolderCard
                   name={folder.name}
+                  kind={folder.kind}
                   count={folder.count}
                   dynamic={(folder.tags?.length ?? 0) > 0}
                   selected={

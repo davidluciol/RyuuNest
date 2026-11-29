@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { View, type LayoutChangeEvent } from "react-native";
 import { useKeepAwake } from "expo-keep-awake";
 import type { ReaderMode } from "@ryuunest/core";
@@ -15,13 +15,16 @@ import {
 } from "../../reader/readerLayout";
 import { ReaderBottomBar, ReaderTopBar } from "./ReaderBars";
 import ReaderEndCard from "./ReaderEndCard";
+import ConfirmSheet from "../../components/ConfirmSheet";
+import { previousUnread } from "../../reader/readingOrder";
 import ReaderPaged from "./ReaderPaged";
+import type { PageReport } from "./ReaderPageImage";
 import { ReaderChaptersSheet, ReaderModeSheet } from "./ReaderSheets";
 import ReaderVertical, { type ReaderVerticalHandle } from "./ReaderVertical";
 import { FALLBACK_READER_MODE, modeLabel } from "./readerModes";
 import { readerCanvasStyle } from "./readerStyles";
 import type { ReaderActions, ReaderReady } from "./useReader";
-import type { ReaderPreloadProgress } from "./useReaderPrefetch";
+import type { ReaderPreload } from "./useReaderPrefetch";
 import Badge from "../../components/Badge";
 import ZoomableView from "./ZoomableView";
 import FocusPressable from "../../components/FocusPressable";
@@ -39,14 +42,16 @@ const FOOTER_CLEARANCE = spacing["2xl"] * 4;
 
 export interface ReaderScreenProps {
   ready: ReaderReady;
-  /** F51 — avance de la descarga del lote de la página actual; `null` si ya está en disco. */
-  preload: ReaderPreloadProgress;
+  /** F51/R2 — avance del lote de la página actual y la cola de carga de las páginas. */
+  preload: ReaderPreload;
   actions: ReaderActions;
   onClose: () => void;
   onOpenChapter: (chapterId: string, releaseId: string | null) => void;
+  /** F103: «Mandar reporte» desde el error de una página. */
+  onReportPage?: (failure: PageReport) => void;
 }
 
-type Sheet = "mode" | "chapters" | null;
+type Sheet = "mode" | "chapters" | "previous" | null;
 
 export default function ReaderScreen({
   ready,
@@ -54,6 +59,7 @@ export default function ReaderScreen({
   actions,
   onClose,
   onOpenChapter,
+  onReportPage,
 }: ReaderScreenProps) {
   const { snapshot, images, chapter, next } = ready;
   const mode: ReaderMode = snapshot.mode ?? FALLBACK_READER_MODE;
@@ -67,6 +73,17 @@ export default function ReaderScreen({
   const column = columnWidth(size.width);
   const atEnd = mode === "vertical" ? verticalAtEnd : endCard;
   const autoNext = atEnd && next !== null && sheet === null;
+  const pendingPrevious = useMemo(
+    () => previousUnread(ready.chapters, chapter.id),
+    [ready.chapters, chapter.id],
+  );
+  // #181: al terminar, se pregunta una vez por capítulo si marcar los anteriores sin leer.
+  const askedPrevious = useRef<string | null>(null);
+  useEffect(() => {
+    if (!atEnd || pendingPrevious.length === 0 || askedPrevious.current === chapter.id) return;
+    askedPrevious.current = chapter.id;
+    setSheet("previous");
+  }, [atEnd, pendingPrevious, chapter.id]);
 
   // RF-23: la pantalla no se apaga mientras se lee.
   useKeepAwake("reader");
@@ -128,6 +145,8 @@ export default function ReaderScreen({
     else if (action === "previous") goPrevious();
   };
 
+  const showControls = () => setControls(true);
+
   const onSwipe = (dx: number, dy: number) => {
     const action = swipeActionFor(dx, dy, mode);
     if (action === "next") goNext();
@@ -156,18 +175,20 @@ export default function ReaderScreen({
       >
         <FocusPressable
           testID="reader-canvas"
+          disabled={mode === "vertical"}
           focusable={false}
           accessible={false}
           style={readerCanvasStyle()}
           onLayout={onLayout}
           onPress={(event) => onCanvasPress(event.nativeEvent.pageX)}
-          onLongPress={() => setControls(true)}
+          onLongPress={showControls}
         >
           <View style={{ flex: 1, alignItems: "center" }}>
             {size.width === 0 ? null : mode === "vertical" ? (
               <ReaderVertical
                 ref={vertical}
                 images={images}
+                queue={preload.queue}
                 width={column}
                 window={snapshot.window}
                 initialPage={snapshot.pageIndex}
@@ -175,28 +196,39 @@ export default function ReaderScreen({
                 footer={endCardView}
                 footerClearance={controls ? FOOTER_CLEARANCE : 0}
                 onEndChange={setVerticalAtEnd}
+                onPress={onCanvasPress}
+                onLongPress={showControls}
+                {...(onReportPage === undefined ? {} : { onReportPage })}
               />
             ) : endCard ? (
               <View style={{ flex: 1, justifyContent: "center" }}>{endCardView}</View>
             ) : (
               <ReaderPaged
+                queue={preload.queue}
                 image={images[snapshot.pageIndex] as (typeof images)[number]}
                 pageIndex={snapshot.pageIndex}
                 width={column}
                 height={size.height}
+                {...(onReportPage === undefined ? {} : { onReportPage })}
               />
             )}
           </View>
         </FocusPressable>
       </ZoomableView>
 
-      {preload === null ? null : (
+      {preload.progress === null ? null : (
         <View
           testID="reader-loading-batch"
           pointerEvents="none"
-          style={{ position: "absolute", left: 0, right: 0, bottom: FOOTER_CLEARANCE, alignItems: "center" }}
+          style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            bottom: FOOTER_CLEARANCE,
+            alignItems: "center",
+          }}
         >
-          <Badge label={t("reader.loading.batch", preload)} />
+          <Badge label={t("reader.loading.batch", preload.progress)} />
         </View>
       )}
 
@@ -246,6 +278,27 @@ export default function ReaderScreen({
           onOpenChapter(selected.id, selected.releaseId);
         }}
         onClose={() => setSheet(null)}
+      />
+      <ConfirmSheet
+        visible={sheet === "previous"}
+        animated={false}
+        title={t("reader.markPrevious.title")}
+        message={
+          pendingPrevious.length === 1
+            ? t("reader.markPrevious.message.one")
+            : t("reader.markPrevious.message.other", { count: pendingPrevious.length })
+        }
+        confirmLabel={t("reader.markPrevious.confirm")}
+        confirmIcon={null}
+        cancelLabel={t("reader.markPrevious.cancel")}
+        onConfirm={() => {
+          setSheet(null);
+          actions.markRead(pendingPrevious);
+        }}
+        onCancel={() => setSheet(null)}
+        testID="reader-mark-previous"
+        confirmTestID="reader-mark-previous-confirm"
+        cancelTestID="reader-mark-previous-cancel"
       />
     </View>
   );

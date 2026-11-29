@@ -12,6 +12,7 @@ import {
   CONTINUE_CARD_COVER_WIDTH,
   continueCardCoverHeight,
 } from "../../components/continueCardStyles";
+import { continueChapter } from "../../reader/readingOrder";
 import { ChevronDown, ChevronLeft, Folder, Heart, Play, Search } from "../../icons";
 import { kindLabel } from "../../components/kindLabel";
 import { t } from "../../i18n";
@@ -25,6 +26,7 @@ import {
 import { canChooseRelease, releaseLabel } from "./seriesLogic";
 import FocusPressable from "../../components/FocusPressable";
 import { themedStyles } from "../../components/themedStyles";
+import { chapterRowTitle } from "../reader/readerChapterLabel";
 
 const colors = activeColors;
 
@@ -86,7 +88,8 @@ export default function SeriesScreen({
     );
     return descending ? filtered : [...filtered].reverse();
   }, [details.chapters, descending, query]);
-  const currentChapter = details.chapters.find((chapter) => chapter.id === progress?.chapterId);
+  const nextUp = continueChapter(details.chapters, progress, readChapterIds);
+  const nextUpPercent = nextUp && chapterProgress(nextUp, progress);
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content} testID="screen-series">
@@ -97,7 +100,7 @@ export default function SeriesScreen({
           accessibilityRole="button"
           accessibilityLabel={t("actions.back")}
         >
-          <ChevronLeft size={24} color={colors.textPrimary} />
+          <ChevronLeft size={spacing.lg} color={colors.textPrimary} />
         </FocusPressable>
         <Text accessibilityRole="header" style={styles.headerTitle}>
           {t("series.title")}
@@ -151,16 +154,14 @@ export default function SeriesScreen({
 
       <Button
         label={
-          progress && currentChapter
-            ? t("series.continue", { number: currentChapter.number ?? "" })
-            : t("series.start")
+          nextUp ? t("series.continue", { number: nextUp.number ?? "" }) : t("series.start")
         }
         onPress={onContinue}
         icon={<Play size={spacing.md} color={colors.bg} />}
         trailingIcon={
-          progress && currentChapter ? (
-            <Text style={styles.ctaPercent}>{chapterProgress(currentChapter, progress) ?? 0}%</Text>
-          ) : undefined
+          nextUpPercent === undefined ? undefined : (
+            <Text style={styles.ctaPercent}>{nextUpPercent}%</Text>
+          )
         }
       />
 
@@ -229,7 +230,7 @@ export default function SeriesScreen({
           return (
             <View key={chapter.id} style={styles.chapterCard}>
               <ChapterRow
-                title={`${t("series.chapter", { number: chapter.number ?? "" })}: ${chapter.title}`}
+                title={chapterRowTitle(chapter)}
                 state={state}
                 percent={percent}
                 hint={stateLabel(state)}
@@ -246,7 +247,7 @@ export default function SeriesScreen({
                   <Text style={styles.releaseText}>{releaseLabel(release)}</Text>
                   <ChevronDown size={14} color={colors.accent} />
                 </FocusPressable>
-              ) : release ? (
+              ) : release?.group ? (
                 <View style={styles.release}>
                   <Text style={styles.releaseText}>{releaseLabel(release)}</Text>
                 </View>

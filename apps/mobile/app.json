@@ -3,15 +3,14 @@
     "name": "RyuuNest",
     "slug": "ryuunest",
     "scheme": "ryuunest",
-    "version": "0.2.0",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "android": {
       "package": "io.github.davidluciol.ryuunest",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0B0E14",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
@@ -27,7 +26,15 @@
       "expo-image",
       "expo-sharing",
       "expo-secure-store",
-      "./plugins/withOkHttpPing.js"
+      "./plugins/withOkHttpPing.js",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/android-icon-foreground.png",
+          "imageWidth": 288,
+          "backgroundColor": "#0B0E14"
+        }
+      ]
     ],
     "extra": {
       "router": {},

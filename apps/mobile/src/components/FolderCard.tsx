@@ -1,6 +1,6 @@
 import FocusPressable from "./FocusPressable";
 import { StyleSheet, Text, View } from "react-native";
-import { Folder, Zap } from "../icons";
+import { Folder, Gem, Star, Zap } from "../icons";
 import { t } from "../i18n";
 import { spacing, typography } from "@ryuunest/ui-tokens";
 
@@ -8,9 +8,13 @@ import {
   FOLDER_CARD_ICON_SIZE,
   folderCardColors,
   folderCardContainer,
+  folderCardIcon,
   folderCardStyle,
+  folderCountLabel,
 } from "./folderCardStyles";
 import { textStyle } from "./textStyle";
+
+const KIND_ICONS = { folder: Folder, gem: Gem, star: Star };
 
 /**
  * F13 — tarjeta de carpeta ("Tesoros Guardados", SPEC §11.10, V1/V4/V6):
@@ -25,6 +29,8 @@ export interface FolderCardProps {
   name: string;
   /** Descripción/subtítulo opcional (p. ej. «Fantasía y Aventuras»). */
   description?: string;
+  /** F75: carpeta por defecto (icono propio); ausente en las del usuario. */
+  kind?: "gems" | "favorites";
   /** Número de obras en la carpeta. */
   count: number;
   /** Etiqueta accesible (p. ej. «Favoritos Épicos, 24 obras»). */
@@ -39,6 +45,7 @@ export interface FolderCardProps {
 export default function FolderCard({
   name,
   description,
+  kind,
   count,
   accessibilityLabel,
   dynamic = false,
@@ -47,7 +54,8 @@ export default function FolderCard({
 }: FolderCardProps) {
   const colors = folderCardColors();
   const shape = folderCardStyle(selected);
-  const countLabel = `${count} obras`;
+  const countLabel = folderCountLabel(count);
+  const Icon = KIND_ICONS[folderCardIcon(kind)];
 
   return (
     <FocusPressable
@@ -72,7 +80,7 @@ export default function FolderCard({
             },
           ]}
         >
-          <Folder size={spacing.lg} color={colors.icon} />
+          <Icon size={spacing.lg} color={colors.icon} />
         </View>
         <View style={styles.textBlock}>
           <Text style={[styles.name, { color: colors.name }]} numberOfLines={2}>

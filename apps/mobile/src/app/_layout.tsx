@@ -6,6 +6,7 @@ import { activeColors, relativeLuminance } from "@ryuunest/ui-tokens";
 import { galleryFontSources } from "../gallery/fontSources";
 import BrowserFetchHost from "../screens/challenge/BrowserFetchHost";
 import ChallengeHost from "../screens/challenge/ChallengeHost";
+import ReportHost from "../screens/report/ReportHost";
 import { useAppTheme } from "../theme/useAppTheme";
 
 export default function RootLayout() {
@@ -26,6 +27,7 @@ export default function RootLayout() {
       />
       <ChallengeHost />
       <BrowserFetchHost />
+      <ReportHost />
       <StatusBar style={relativeLuminance(activeColors.bg) > 0.5 ? "dark" : "light"} />
     </>
   );

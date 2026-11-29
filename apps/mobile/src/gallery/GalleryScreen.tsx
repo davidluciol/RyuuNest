@@ -28,6 +28,7 @@ import ErrorState from "../components/ErrorState";
 import FolderCard from "../components/FolderCard";
 import Header from "../components/Header";
 import LoadingState from "../components/LoadingState";
+import ReaderPagePlaceholder from "../screens/reader/ReaderPagePlaceholder";
 import RecentCard from "../components/RecentCard";
 import ListScreen from "../screens/list/ListScreen";
 import SectionHeader from "../components/SectionHeader";
@@ -72,12 +73,13 @@ import {
 import OnboardingSample from "../screens/onboarding/OnboardingSample";
 import Toast from "../components/Toast";
 import ErrorBanner from "../components/ErrorBanner";
+import ReportSheet from "../components/ReportSheet";
 import UpdatesBanner from "../components/UpdatesBanner";
 import CodeChip from "../components/CodeChip";
 import ConfirmSheet from "../components/ConfirmSheet";
 import DragonTreasure from "../components/DragonTreasure";
 import FloatingActionButton from "../components/FloatingActionButton";
-import type { MediaKind } from "@ryuunest/core";
+import { buildErrorReport, type MediaKind } from "@ryuunest/core";
 import SortSheet from "../components/SortSheet";
 import ReleaseSheet from "../components/ReleaseSheet";
 import { sampleSeriesView } from "../screens/series/seriesFixtures";
@@ -90,10 +92,13 @@ import SaveFolderSheet from "../components/SaveFolderSheet";
 import SeriesMenuSheet from "../components/SeriesMenuSheet";
 import ErrorDialog from "../components/ErrorDialog";
 import LogEventRow from "../components/LogEventRow";
+import ArtistCard from "../components/ArtistCard";
+import type { Artist } from "../about/artists";
 import DiagnosticsScreen from "../screens/settings/diagnostics/DiagnosticsScreen";
 import { INITIAL_DIAGNOSTICS_FLOW } from "../screens/settings/diagnostics/diagnosticsFlow";
 import { eventLevel } from "../screens/settings/diagnostics/diagnosticsView";
 import DiagnosticsSample from "../screens/settings/diagnostics/DiagnosticsSample";
+import AboutScreen from "../screens/settings/about/AboutScreen";
 import {
   BADGE_LABEL_KEYS,
   INCOMPATIBLE_LABEL_KEY,
@@ -160,6 +165,11 @@ export default function GalleryScreen() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [challengeOpen, setChallengeOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
+  const [reportDetails, setReportDetails] = useState("");
+  const [reportLog, setReportLog] = useState(false);
+  const [reportFailed, setReportFailed] = useState(false);
+  const [reportCopied, setReportCopied] = useState(false);
   const [newFolderOpen, setNewFolderOpen] = useState(false);
   // F93: «Gestionar carpetas» con carpetas propias, sin ellas y la hoja de edición.
   const [manageOpen, setManageOpen] = useState<"list" | "empty" | "edit" | null>(null);
@@ -407,6 +417,19 @@ export default function GalleryScreen() {
           message={t("state.loading.message", { page: 2, total: 5 })}
         />
 
+        <Text style={styles.groupLabel}>{t("gallery.component.readerPagePlaceholder")}</Text>
+        <View style={styles.placeholderRow}>
+          {(["idle", "queued", "loading"] as const).map((status, index) => (
+            <ReaderPagePlaceholder
+              key={status}
+              pageNumber={index + 1}
+              status={status}
+              width={spacing["2xl"] * 2}
+              height={spacing["2xl"] * 3}
+            />
+          ))}
+        </View>
+
         <Text style={styles.groupLabel}>{t("gallery.component.appShell")}</Text>
         <AppShell section={destinationLabel(previewDestination)} style={styles.shellPreview}>
           <DestinationFrame destination={previewDestination} />
@@ -505,10 +528,10 @@ export default function GalleryScreen() {
         </View>
         <View style={styles.row}>
           <View style={{ flex: 1 }}>
-            <FolderCard name={t("library.folder.gems")} count={48} selected />
+            <FolderCard name={t("library.folder.gems")} kind="gems" count={48} selected />
           </View>
           <View style={{ flex: 1 }}>
-            <FolderCard name={t("library.folder.favorites")} count={0} />
+            <FolderCard name={t("library.folder.favorites")} kind="favorites" count={0} />
           </View>
         </View>
 
@@ -759,6 +782,7 @@ export default function GalleryScreen() {
           }}
           actionLabel={t("actions.retry")}
           detailLabel={t("actions.showDetail")}
+          onReport={() => setReportOpen(true)}
           onAction={() => {}}
         />
 
@@ -832,6 +856,43 @@ export default function GalleryScreen() {
             testID="gallery-challenge"
           />
         </View>
+
+        {/* F103: hoja «Mandar reporte»; «Enviar» aquí solo muestra el estado de fallo. */}
+        <Text style={styles.groupLabel}>{t("gallery.component.report")}</Text>
+        <Button
+          variant="secondary"
+          label={t("gallery.report.show")}
+          testID="gallery-show-report"
+          onPress={() => setReportOpen(true)}
+        />
+        <ReportSheet
+          visible={reportOpen}
+          preview={buildErrorReport({
+            code: "TIMEOUT",
+            message: "Sin respuesta tras 30123 ms en https://sitio-falso.test/capitulo/3",
+            moduleId: "m-ejemplo",
+            moduleVersion: "0.2.1",
+            appVersion: "1.0.0",
+            platform: "android 34",
+            date: "2026-11-27T22:00:00.000Z",
+            details: reportDetails,
+            log: reportLog ? ["2026-11-27 21:59 [error] TIMEOUT: Sin respuesta"] : [],
+          })}
+          details={reportDetails}
+          onDetailsChange={setReportDetails}
+          includeLog={reportLog}
+          onIncludeLogChange={setReportLog}
+          sendFailed={reportFailed}
+          onSend={() => setReportFailed(true)}
+          onCopy={() => setReportCopied(true)}
+          copied={reportCopied}
+          onSearchExisting={() => undefined}
+          onClose={() => {
+            setReportOpen(false);
+            setReportFailed(false);
+            setReportCopied(false);
+          }}
+        />
 
         <Text style={styles.groupLabel}>{t("gallery.component.floatingButton")}</Text>
         <View style={styles.row}>
@@ -1083,10 +1144,44 @@ export default function GalleryScreen() {
             controller={null}
           />
         </View>
+
+        <Text style={styles.groupLabel}>{t("gallery.component.artistCard")}</Text>
+        <View style={styles.componentColumn}>
+          {SAMPLE_ARTISTS.map((artist) => (
+            <ArtistCard key={artist.id} artist={artist} testID={`gallery-artist-${artist.id}`} />
+          ))}
+        </View>
+        <Text style={styles.groupLabel}>{t("gallery.component.aboutScreen")}</Text>
+        <View style={styles.onboardingPreview}>
+          <AboutScreen artists={SAMPLE_ARTISTS} onBack={() => {}} />
+        </View>
       </Section>
     </ScrollView>
   );
 }
+
+/** Artistas de ejemplo (TEMPORAL): una red, varias redes con logo y genéricas, y un enlace no https que se descarta. */
+const SAMPLE_ARTISTS: readonly Artist[] = [
+  {
+    id: "una-red",
+    name: "Artista de ejemplo",
+    bioKey: "about.artists.sample.bio",
+    links: [{ network: "instagram", url: "https://instagram.com/ejemplo" }],
+  },
+  {
+    id: "varias-redes",
+    name: "Otra artista de ejemplo",
+    bioKey: "about.artists.sample.bio",
+    links: [
+      { network: "telegram", url: "https://t.me/ejemplo" },
+      { network: "x", url: "https://x.com/ejemplo" },
+      { network: "youtube", url: "https://youtube.com/@ejemplo" },
+      { network: "kofi", url: "https://ko-fi.com/ejemplo" },
+      { network: "web", url: "https://ejemplo.org" },
+      { network: "artstation", url: "http://artstation.com/ejemplo" },
+    ],
+  },
+];
 
 const styles = themedStyles(() => ({
   screen: { flex: 1, backgroundColor: colors.bg },
@@ -1101,6 +1196,7 @@ const styles = themedStyles(() => ({
   },
   section: { gap: spacing.sm },
   componentColumn: { gap: spacing.sm, alignItems: "stretch" },
+  placeholderRow: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   coverWrap: { width: spacing["2xl"] * 2 },
   libraryCardWrap: { flex: 1, minWidth: 0 },
   shellPreview: { flex: 0, minHeight: spacing["2xl"] * 8 },

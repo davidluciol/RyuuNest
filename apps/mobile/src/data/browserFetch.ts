@@ -10,13 +10,17 @@ import { utf8Encode, type Http, type HttpRequest, type HttpResponse } from "@ryu
  * `screens/challenge/BrowserFetchHost.native.tsx`. Límites deliberados: solo GET,
  * solo texto (JSON/HTML), mismo origen que el documento, cabeceras de una lista
  * blanca y un tope de tamaño. El host ya validó el dominio antes de llegar aquí.
+ * shortcut: la redirección se descarta al volver, pero el WebView ya la pidió.
  */
 
-/** Interruptor del spike: `false` deja la `Http` nativa tal cual. */
-export const BROWSER_FETCH_ENABLED = true;
+/**
+ * Apagado: el SPEC §6.5 solo admite el navegador **visible** y por acción del usuario.
+ * No encender sin que el humano cambie el SPEC. `false` deja la `Http` nativa tal cual.
+ */
+export const BROWSER_FETCH_ENABLED: boolean = false;
 
 /** Tope de espera por petición: por debajo de los 15 s de `ModuleHost` para devolver `BLOCKED`, no `TIMEOUT`. */
-export const BROWSER_FETCH_TIMEOUT_MS = 13_000;
+export const BROWSER_FETCH_TIMEOUT_MS = 10_000;
 /** Un WebView sin peticiones se desmonta tras este tiempo. */
 export const BROWSER_FETCH_IDLE_MS = 10 * 60 * 1000;
 /** Tope del cuerpo (caracteres) que el WebView devuelve. */
@@ -45,9 +49,15 @@ function header(headers: Record<string, string>, name: string): string | undefin
 }
 
 /** ¿Es el reto de página de Cloudflare? (403/503 con `cf-mitigated` o la página «Just a moment»). */
-export function isCloudflareChallenge(status: number, headers: Record<string, string>, body: string): boolean {
+export function isCloudflareChallenge(
+  status: number,
+  headers: Record<string, string>,
+  body: string,
+): boolean {
   if (status !== 403 && status !== 503) return false;
-  return header(headers, "cf-mitigated") === "challenge" || CHALLENGE_BODY.test(body.slice(0, 4000));
+  return (
+    header(headers, "cf-mitigated") === "challenge" || CHALLENGE_BODY.test(body.slice(0, 4000))
+  );
 }
 
 /** Lo que devuelve el WebView para una petición. */
@@ -91,7 +101,9 @@ export interface BrowserFetchOptions {
   newId?: () => string;
 }
 
-export function createBrowserFetchController(options: BrowserFetchOptions = {}): BrowserFetchController {
+export function createBrowserFetchController(
+  options: BrowserFetchOptions = {},
+): BrowserFetchController {
   const timeoutMs = options.timeoutMs ?? BROWSER_FETCH_TIMEOUT_MS;
   const idleMs = options.idleMs ?? BROWSER_FETCH_IDLE_MS;
   let counter = 0;
@@ -104,7 +116,12 @@ export function createBrowserFetchController(options: BrowserFetchOptions = {}):
   const publish = (origins: readonly string[]) => {
     state = {
       origins,
-      jobs: [...pending.values()].map(({ id, url, origin, headers }) => ({ id, url, origin, headers })),
+      jobs: [...pending.values()].map(({ id, url, origin, headers }) => ({
+        id,
+        url,
+        origin,
+        headers,
+      })),
     };
     for (const listener of listeners) listener();
   };
@@ -209,7 +226,12 @@ export function parseTitle(raw: string): string | null {
   }
 }
 
-function asResponse(status: number, headers: Record<string, string>, url: string | undefined, body: string): HttpResponse {
+function asResponse(
+  status: number,
+  headers: Record<string, string>,
+  url: string | undefined,
+  body: string,
+): HttpResponse {
   return {
     status,
     headers,
@@ -230,13 +252,21 @@ export function withBrowserFallback(http: Http, browser: BrowserFetchController)
     async request(url: string, init?: HttpRequest): Promise<HttpResponse> {
       const response = await http.request(url, init);
       const method = (init?.method ?? "GET").toUpperCase();
-      if (method !== "GET" || (response.status !== 403 && response.status !== 503)) return response;
+      if (method !== "GET" || !url.startsWith("https://")) return response;
+      if (response.status !== 403 && response.status !== 503) return response;
       const body = await response.text();
       const original = asResponse(response.status, response.headers, response.url, body);
       if (!isCloudflareChallenge(response.status, response.headers, body)) return original;
       const result = await browser.request(url, init?.headers);
       if (result === null || isCloudflareChallenge(result.status, {}, result.body)) return original;
-      return asResponse(result.status, { "content-type": result.contentType }, result.url || url, result.body);
+      // `fetch` sigue redirecciones: una respuesta de otro origen no se entrega al módulo.
+      if (result.url !== "" && new URL(result.url).origin !== new URL(url).origin) return original;
+      return asResponse(
+        result.status,
+        { "content-type": result.contentType },
+        result.url || url,
+        result.body,
+      );
     },
   };
 }

@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { Http, HttpRequest, HttpResponse } from "@ryuunest/core";
 
 import {
+  BROWSER_FETCH_ENABLED,
   createBrowserFetchController,
   fetchScript,
   isCloudflareChallenge,
@@ -19,7 +20,10 @@ function reply(status: number, body: string, headers: Record<string, string> = {
   return { status, headers, text: async () => body, bytes: async () => new Uint8Array() };
 }
 
-function nativeHttp(response: HttpResponse, seen: Array<[string, HttpRequest | undefined]> = []): Http {
+function nativeHttp(
+  response: HttpResponse,
+  seen: Array<[string, HttpRequest | undefined]> = [],
+): Http {
   return {
     request: async (url, init) => {
       seen.push([url, init]);
@@ -55,9 +59,16 @@ describe("isCloudflareChallenge", () => {
 
 describe("withBrowserFallback", () => {
   it("repite por el WebView un GET con reto y devuelve su respuesta", async () => {
-    const { browser, calls } = fakeBrowser({ status: 200, contentType: "application/json", url: "", body: '{"ok":1}' });
+    const { browser, calls } = fakeBrowser({
+      status: 200,
+      contentType: "application/json",
+      url: "",
+      body: '{"ok":1}',
+    });
     const http = withBrowserFallback(nativeHttp(reply(403, CHALLENGE)), browser);
-    const response = await http.request("https://sitio.test/api?q=1", { headers: { Accept: "application/json" } });
+    const response = await http.request("https://sitio.test/api?q=1", {
+      headers: { Accept: "application/json" },
+    });
     expect(calls).toEqual([["https://sitio.test/api?q=1", { Accept: "application/json" }]]);
     expect(response.status).toBe(200);
     expect(response.headers["content-type"]).toBe("application/json");
@@ -68,22 +79,61 @@ describe("withBrowserFallback", () => {
 
   it("deja pasar respuestas sin reto, POST y 403 normales sin tocar el WebView", async () => {
     const { browser, calls } = fakeBrowser(null);
-    const ok = await withBrowserFallback(nativeHttp(reply(200, "hola")), browser).request("https://s.test/");
+    const ok = await withBrowserFallback(nativeHttp(reply(200, "hola")), browser).request(
+      "https://s.test/",
+    );
     expect(await ok.text()).toBe("hola");
-    const post = await withBrowserFallback(nativeHttp(reply(403, CHALLENGE)), browser).request("https://s.test/", { method: "POST" });
+    const post = await withBrowserFallback(nativeHttp(reply(403, CHALLENGE)), browser).request(
+      "https://s.test/",
+      { method: "POST" },
+    );
     expect(post.status).toBe(403);
-    const forbidden = await withBrowserFallback(nativeHttp(reply(403, "no")), browser).request("https://s.test/");
+    const forbidden = await withBrowserFallback(nativeHttp(reply(403, "no")), browser).request(
+      "https://s.test/",
+    );
     expect(await forbidden.text()).toBe("no");
     expect(calls).toEqual([]);
   });
 
   it("si el WebView falla o sigue en el reto, devuelve la respuesta original", async () => {
-    for (const result of [null, { status: 403, contentType: "text/html", url: "", body: CHALLENGE }]) {
+    for (const result of [
+      null,
+      { status: 403, contentType: "text/html", url: "", body: CHALLENGE },
+    ]) {
       const { browser } = fakeBrowser(result);
-      const response = await withBrowserFallback(nativeHttp(reply(403, CHALLENGE)), browser).request("https://s.test/");
+      const response = await withBrowserFallback(
+        nativeHttp(reply(403, CHALLENGE)),
+        browser,
+      ).request("https://s.test/");
       expect(response.status).toBe(403);
       expect(await response.text()).toBe(CHALLENGE);
     }
+  });
+});
+
+describe("límites del respaldo", () => {
+  it("apagado hasta que el SPEC admita un WebView oculto (§6.5)", () => {
+    expect(BROWSER_FETCH_ENABLED).toBe(false);
+  });
+
+  it("descarta una respuesta que acabó en otro origen (redirección)", async () => {
+    const { browser } = fakeBrowser({
+      status: 200,
+      contentType: "text/plain",
+      url: "https://otro.test/x",
+      body: "ajeno",
+    });
+    const response = await withBrowserFallback(nativeHttp(reply(403, CHALLENGE)), browser).request(
+      "https://s.test/",
+    );
+    expect(response.status).toBe(403);
+    expect(await response.text()).toBe(CHALLENGE);
+  });
+
+  it("solo usa el WebView con https", async () => {
+    const { browser, calls } = fakeBrowser(null);
+    await withBrowserFallback(nativeHttp(reply(403, CHALLENGE)), browser).request("http://s.test/");
+    expect(calls).toEqual([]);
   });
 });
 
@@ -97,19 +147,42 @@ describe("createBrowserFetchController", () => {
     });
     expect(controller.getState()).toEqual({
       origins: ["https://sitio.test"],
-      jobs: [{ id: "id1", url: "https://sitio.test/a?b=1", origin: "https://sitio.test", headers: { Accept: "application/json" } }],
+      jobs: [
+        {
+          id: "id1",
+          url: "https://sitio.test/a?b=1",
+          origin: "https://sitio.test",
+          headers: { Accept: "application/json" },
+        },
+      ],
     });
-    const message = JSON.stringify({ kind: "rn-browser-fetch", id: "id1", status: 200, contentType: "text/html", url: "https://sitio.test/a?b=1", body: "<p>" });
+    const message = JSON.stringify({
+      kind: "rn-browser-fetch",
+      id: "id1",
+      status: 200,
+      contentType: "text/html",
+      url: "https://sitio.test/a?b=1",
+      body: "<p>",
+    });
     controller.receive("https://otro.test", message); // otro origen: se ignora
     controller.receive("https://sitio.test", message);
-    await expect(pending).resolves.toEqual({ status: 200, contentType: "text/html", url: "https://sitio.test/a?b=1", body: "<p>" });
+    await expect(pending).resolves.toEqual({
+      status: 200,
+      contentType: "text/html",
+      url: "https://sitio.test/a?b=1",
+      body: "<p>",
+    });
     expect(controller.getState().jobs).toEqual([]);
   });
 
   it("caduca con null y desmonta el origen ocioso", async () => {
     vi.useFakeTimers();
     try {
-      const controller = createBrowserFetchController({ timeoutMs: 100, idleMs: 1000, newId: () => "id1" });
+      const controller = createBrowserFetchController({
+        timeoutMs: 100,
+        idleMs: 1000,
+        newId: () => "id1",
+      });
       const pending = controller.request("https://sitio.test/");
       vi.advanceTimersByTime(100);
       await expect(pending).resolves.toBeNull();
@@ -126,17 +199,28 @@ describe("mensajes y scripts", () => {
   it("parseResult rechaza mensajes ajenos y acota el cuerpo", () => {
     expect(parseResult("no json")).toBeNull();
     expect(parseResult(JSON.stringify({ kind: "otra", id: "x" }))).toBeNull();
-    expect(parseResult(JSON.stringify({ kind: "rn-browser-fetch", id: "x", status: "200", body: "" }))).toBeNull();
-    expect(parseResult(JSON.stringify({ kind: "rn-browser-fetch", id: "x", error: "boom" }))).toEqual({ id: "x", result: null });
+    expect(
+      parseResult(JSON.stringify({ kind: "rn-browser-fetch", id: "x", status: "200", body: "" })),
+    ).toBeNull();
+    expect(
+      parseResult(JSON.stringify({ kind: "rn-browser-fetch", id: "x", error: "boom" })),
+    ).toEqual({ id: "x", result: null });
   });
 
   it("parseTitle lee solo su propio mensaje", () => {
-    expect(parseTitle(JSON.stringify({ kind: "rn-browser-title", title: "Just a moment..." }))).toBe("Just a moment...");
+    expect(
+      parseTitle(JSON.stringify({ kind: "rn-browser-title", title: "Just a moment..." })),
+    ).toBe("Just a moment...");
     expect(parseTitle(JSON.stringify({ kind: "rn-browser-fetch", title: "x" }))).toBeNull();
   });
 
   it("fetchScript mete los valores como literales JSON", () => {
-    const script = fetchScript({ id: 'a"b', url: "https://s.test/?q=</script>'", origin: "https://s.test", headers: { Accept: "x" } });
+    const script = fetchScript({
+      id: 'a"b',
+      url: "https://s.test/?q=</script>'",
+      origin: "https://s.test",
+      headers: { Accept: "x" },
+    });
     expect(script).toContain(JSON.stringify("https://s.test/?q=</script>'"));
     expect(script).toContain('m.id="a\\"b"');
     expect(script).toContain('credentials:"same-origin"');

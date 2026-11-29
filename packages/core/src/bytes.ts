@@ -96,7 +96,8 @@ export function utf8Decode(data: Uint8Array): string {
       code = (code << 6) | (next & 0x3f);
     }
 
-    out += valid ? String.fromCodePoint(code) : "\uFFFD";
+    // F4 90.. y F5\u2013F7 codifican m\u00E1s all\u00E1 de U+10FFFF: fromCodePoint lanzar\u00EDa RangeError.
+    out += valid && code <= 0x10ffff ? String.fromCodePoint(code) : "\uFFFD";
   }
 
   return out;

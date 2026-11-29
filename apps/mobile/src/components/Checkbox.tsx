@@ -1,6 +1,6 @@
 import FocusPressable from "./FocusPressable";
 import { View } from "react-native";
-import { Check } from "lucide-react-native";
+import { Check } from "../icons";
 import { touchTarget, activeColors } from "@ryuunest/ui-tokens";
 
 import { checkboxStyle, radioStyle } from "./fieldStyles";

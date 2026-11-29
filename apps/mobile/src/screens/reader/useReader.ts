@@ -12,7 +12,7 @@ import { chapterState, type ChapterState } from "../series/seriesFixtures";
 import { resolveReadingSource, type ReaderImage } from "./readingSource";
 import { resolveSettingsService } from "../settings/useSettingsData";
 import { savedChapterLabel } from "./readerChapterLabel";
-import { useReaderPrefetch, type ReaderPreloadProgress } from "./useReaderPrefetch";
+import { useReaderPrefetch, type ReaderPreload } from "./useReaderPrefetch";
 
 /**
  * F18 — estado de la pantalla del lector: carga la ficha (capítulos y tipo de obra) y las páginas
@@ -49,6 +49,8 @@ export interface ReaderActions {
   previous: () => void;
   setMode: (mode: ReaderMode) => void;
   retry: () => void;
+  /** Marca como leídos esos capítulos (los anteriores sin leer, #181). */
+  markRead: (chapterIds: readonly string[]) => void;
 }
 
 export interface ReaderTarget {
@@ -66,7 +68,7 @@ function report(error: unknown): void {
 export function useReader(target: ReaderTarget): {
   view: ReaderView;
   actions: ReaderActions;
-  preload: ReaderPreloadProgress;
+  preload: ReaderPreload;
 } {
   const { moduleId, seriesId, chapterId, releaseId } = target;
   const [view, setView] = useState<ReaderView>({ status: "loading" });
@@ -203,8 +205,13 @@ export function useReader(target: ReaderTarget): {
     [],
   );
   const retry = useCallback(() => setAttempt((value) => value + 1), []);
+  const markRead = useCallback(
+    (chapterIds: readonly string[]) =>
+      void controllerRef.current?.markRead(chapterIds).catch(report),
+    [],
+  );
 
   const preload = useReaderPrefetch(view.status === "ready" ? view.ready : null, moduleId);
 
-  return { view, actions: { goToPage, next, previous, setMode, retry }, preload };
+  return { view, actions: { goToPage, next, previous, setMode, retry, markRead }, preload };
 }

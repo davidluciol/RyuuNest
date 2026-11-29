@@ -11,23 +11,27 @@ import {
 import { ScrollView, View, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
 import type { PageWindow } from "@ryuunest/core";
 
+import type { PageQueue } from "../../reader/pageQueue";
 import {
   anchorDelta,
   createScrollAnchor,
-  pageAtOffset,
+  visiblePage,
   pageHeightFor,
   pageHeights,
   pageOffset,
   shouldMountImage,
 } from "../../reader/verticalLayout";
 import { isAtScrollEnd } from "../../reader/readerLayout";
-import ReaderPageImage from "./ReaderPageImage";
+import FocusPressable from "../../components/FocusPressable";
+import ReaderPageImage, { type PageReport } from "./ReaderPageImage";
 import type { ReaderImage } from "./readingSource";
 
 /**
  * F18 — modo vertical continuo (RF-18, SPEC §9). Cada página ocupa su altura (conocida al cargar,
- * estimada antes) y solo se montan las imágenes dentro de `window`, la ventana que declara el
- * núcleo; las demás son huecos del mismo alto, así que la memoria no crece con el capítulo.
+ * estimada antes) y solo se decodifican las imágenes dentro de `window`, la ventana que declara el
+ * núcleo; las demás muestran su número y estado (R2) con el mismo alto, así que la memoria no
+ * crece con el capítulo. Las filas están memoizadas: cargar una página o pasar de página no vuelve
+ * a pintar las demás.
  */
 
 export interface ReaderVerticalHandle {
@@ -37,6 +41,8 @@ export interface ReaderVerticalHandle {
 
 export interface ReaderVerticalProps {
   images: readonly ReaderImage[];
+  /** R1 — cola de carga; cada página lee de ella su estado. */
+  queue: PageQueue | null;
   width: number;
   window: PageWindow | null;
   /** Página con la que se abre (la guardada, RF-20). */
@@ -48,11 +54,32 @@ export interface ReaderVerticalProps {
   footerClearance: number;
   /** F51 — avisa cuando el final de la lista (la tarjeta de fin) entra o sale de la vista. */
   onEndChange: (atEnd: boolean) => void;
+  /**
+   * F51 — tocar y mantener. Se atienden aquí, dentro del ScrollView: un Pressable que lo envuelve
+   * le roba el arrastre en Android en cuanto JS le concede el respondedor (P-193).
+   */
+  onPress: (pageX: number) => void;
+  onLongPress: () => void;
+  /** F103: «Mandar reporte» desde el error de una página. */
+  onReportPage?: (failure: PageReport) => void;
 }
 
 const ReaderVertical = forwardRef<ReaderVerticalHandle, ReaderVerticalProps>(
   function ReaderVertical(
-    { images, width, window, initialPage, onPageChange, footer, footerClearance, onEndChange },
+    {
+      images,
+      queue,
+      width,
+      window,
+      initialPage,
+      onPageChange,
+      footer,
+      footerClearance,
+      onEndChange,
+      onPress,
+      onLongPress,
+      onReportPage,
+    },
     ref,
   ) {
     const atEnd = useRef(false);
@@ -104,32 +131,36 @@ const ReaderVertical = forwardRef<ReaderVerticalHandle, ReaderVerticalProps>(
         atEnd.current = end;
         onEndChange(end);
       }
-      const page = pageAtOffset(heightsRef.current, y);
+      const page = visiblePage(heightsRef.current, y, end);
       if (page !== null && page !== currentPage.current) {
         currentPage.current = page;
         onPageChange(page);
       }
     };
 
-    const onAspect = (index: number, aspect: number) => {
-      if (aspectsRef.current[index] === aspect) return;
-      const delta = anchorDelta({
-        changedIndex: index,
-        currentPage: currentPage.current,
-        previousHeight: heightsRef.current[index] ?? 0,
-        nextHeight: pageHeightFor(width, aspect),
-      });
-      aspectsRef.current = { ...aspectsRef.current, [index]: aspect };
-      setAspects(aspectsRef.current);
-      if (delta === 0) return;
-      anchor.current.add(delta);
-      requestAnimationFrame(() => {
-        const pending = anchor.current.take();
-        if (pending === 0) return;
-        offsetY.current += pending;
-        scrollRef.current?.scrollTo({ y: offsetY.current, animated: false });
-      });
-    };
+    // Estable entre renders para que las filas memoizadas no se vuelvan a pintar.
+    const onAspect = useCallback(
+      (index: number, aspect: number) => {
+        if (aspectsRef.current[index] === aspect) return;
+        const delta = anchorDelta({
+          changedIndex: index,
+          currentPage: currentPage.current,
+          previousHeight: heightsRef.current[index] ?? 0,
+          nextHeight: pageHeightFor(width, aspect),
+        });
+        aspectsRef.current = { ...aspectsRef.current, [index]: aspect };
+        setAspects(aspectsRef.current);
+        if (delta === 0) return;
+        anchor.current.add(delta);
+        requestAnimationFrame(() => {
+          const pending = anchor.current.take();
+          if (pending === 0) return;
+          offsetY.current += pending;
+          scrollRef.current?.scrollTo({ y: offsetY.current, animated: false });
+        });
+      },
+      [width],
+    );
 
     return (
       <ScrollView
@@ -139,24 +170,33 @@ const ReaderVertical = forwardRef<ReaderVerticalHandle, ReaderVerticalProps>(
         onContentSizeChange={placeInitialPage}
         scrollEventThrottle={16}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ alignItems: "center", paddingBottom: footerClearance }}
+        contentContainerStyle={{ paddingBottom: footerClearance }}
       >
-        {images.map((image, index) => (
-          <View key={index} style={{ width, height: heights[index] }}>
-            {shouldMountImage(index, window) ? (
+        <FocusPressable
+          focusable={false}
+          accessible={false}
+          style={{ alignItems: "center" }}
+          onPress={(event) => onPress(event.nativeEvent.pageX)}
+          onLongPress={onLongPress}
+        >
+          {images.map((image, index) => (
+            <View key={`${index}:${image.url}`} style={{ width, height: heights[index] }}>
               <ReaderPageImage
                 image={image}
+                index={index}
+                queue={queue}
+                decode={shouldMountImage(index, window)}
                 width={width}
                 height={heights[index] ?? 0}
                 fit="fill"
-                pageNumber={index + 1}
                 testID={`reader-page-${index}`}
-                onAspect={(aspect) => onAspect(index, aspect)}
+                onAspect={onAspect}
+                {...(onReportPage === undefined ? {} : { onReport: onReportPage })}
               />
-            ) : null}
-          </View>
-        ))}
-        {footer}
+            </View>
+          ))}
+          {footer}
+        </FocusPressable>
       </ScrollView>
     );
   },

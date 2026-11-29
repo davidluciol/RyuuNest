@@ -5,22 +5,22 @@ import { NavLink, Outlet } from "react-router";
 
 import DragonMarker from "../components/DragonMarker";
 import HeaderSearch from "../components/HeaderSearch";
-import { Compass, Home, Layers, LibraryBig, Settings as SettingsIcon, type LucideIcon } from "../icons";
+import { Castle, DoorOpen, Gem, MapIcon, Settings as SettingsIcon, type LucideIcon } from "../icons";
 import { TAB_ROUTES, type TabIcon } from "../routes";
 import "./shell.css";
 
 /**
  * F24 — marco del cliente web: en escritorio (> 1024 px) riel lateral fijo de
- * 240 px con las 5 pestañas (SPEC §11.6, DESIGN.md Layout); por debajo, cabecera
+ * 240 px con las 5 pestañas (SPEC §11.6, docs/DESIGN.md Layout); por debajo, cabecera
  * superior + barra inferior flotante como en el móvil. El ancho decide con
  * `layoutForWidth` (tokens), igual que el resto de la app.
  */
 
 const TAB_ICONS: Record<TabIcon, LucideIcon> = {
-  home: Home,
-  library: LibraryBig,
-  compass: Compass,
-  layers: Layers,
+  home: Castle,
+  library: Gem,
+  compass: MapIcon,
+  layers: DoorOpen,
   settings: SettingsIcon,
 };
 

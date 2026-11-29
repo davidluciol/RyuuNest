@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
 import { describe, expect, it } from "vitest";
@@ -10,6 +10,12 @@ import { describe, expect, it } from "vitest";
  */
 
 const SRC_DIR = path.resolve(import.meta.dirname, "..", "src");
+
+function allSources(): string[] {
+  return readdirSync(SRC_DIR, { recursive: true, encoding: "utf8" })
+    .filter((f) => /\.tsx?$/.test(f))
+    .map((f) => path.join(SRC_DIR, f));
+}
 
 /** Emojis y glifos (pictográficos, dingbats, símbolos varios + variación U+FE0F). */
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u;
@@ -37,12 +43,20 @@ describe("iconos: Lucide como fuente única (P2-3)", () => {
   });
 
   it("ningún otro archivo de src importa lucide directamente (entrada única)", () => {
-    for (const file of sourceFiles()) {
-      if (path.basename(file) === "icons.ts") continue;
-      expect(readFileSync(file, "utf8"), `${file} debe importar de ./icons`).not.toMatch(
-        /lucide-react-native/,
-      );
-    }
+    const offenders = allSources()
+      .filter((file) => path.relative(SRC_DIR, file) !== "icons.ts")
+      .filter((file) => /from "lucide-react-native"/.test(readFileSync(file, "utf8")))
+      .map((file) => path.relative(SRC_DIR, file).replaceAll("\\", "/"));
+    expect(offenders).toEqual([]);
+  });
+});
+
+describe("F74: iconos de cabecera con tamaño de ui-tokens", () => {
+  it("la flecha de volver no lleva tamaño literal en ninguna cabecera", () => {
+    const offenders = allSources()
+      .filter((file) => /<(ChevronLeft|ArrowLeft)\s+size=\{\d/.test(readFileSync(file, "utf8")))
+      .map((file) => path.basename(file));
+    expect(offenders).toEqual([]);
   });
 });
 

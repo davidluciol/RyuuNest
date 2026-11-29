@@ -24,9 +24,17 @@ export default function BrowserFetchHost() {
   const state = useSyncExternalStore(appBrowserFetch.subscribe, appBrowserFetch.getState);
   if (state.origins.length === 0) return null;
   return (
-    <View pointerEvents="none" style={styles.hidden} importantForAccessibility="no-hide-descendants">
+    <View
+      pointerEvents="none"
+      style={styles.hidden}
+      importantForAccessibility="no-hide-descendants"
+    >
       {state.origins.map((origin) => (
-        <OriginView key={origin} origin={origin} jobs={state.jobs.filter((job) => job.origin === origin)} />
+        <OriginView
+          key={origin}
+          origin={origin}
+          jobs={state.jobs.filter((job) => job.origin === origin)}
+        />
       ))}
     </View>
   );
@@ -69,7 +77,9 @@ function OriginView({ origin, jobs }: { origin: string; jobs: readonly BrowserJo
       ref={ref}
       source={{ uri: `${origin}${BROWSER_FETCH_BASE_PATH}` }}
       originWhitelist={["https://*"]}
-      onShouldStartLoadWithRequest={(request) => !request.isTopFrame || allowsNavigation(request.url, [host])}
+      onShouldStartLoadWithRequest={(request) =>
+        !request.isTopFrame || allowsNavigation(request.url, [host])
+      }
       onLoadStart={() => setReady(false)}
       onLoadEnd={() => ref.current?.injectJavaScript(TITLE_SCRIPT)}
       onMessage={onMessage}
@@ -82,6 +92,14 @@ function OriginView({ origin, jobs }: { origin: string; jobs: readonly BrowserJo
 }
 
 const styles = StyleSheet.create({
-  hidden: { position: "absolute", left: 0, top: 0, width: 1, height: 1, opacity: 0, overflow: "hidden" },
+  hidden: {
+    position: "absolute",
+    left: 0,
+    top: 0,
+    width: 1,
+    height: 1,
+    opacity: 0,
+    overflow: "hidden",
+  },
   web: { width: 1, height: 1 },
 });

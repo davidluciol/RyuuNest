@@ -7,7 +7,7 @@ import type { MediaKind } from "@ryuunest/core";
  * eventos. Aquí vive lo comprobable sin montar la app: qué se ve con el filtro
  * NSFW apagado (RF-35), qué módulo queda seleccionado al entrar (RF-9, se
  * recuerda el último) y los datos de ejemplo coherentes con el conjunto único
- * de fixtures (`DESIGN_RULES.md` D1–D5): las mismas series inventadas que usan
+ * de fixtures (`docs/DESIGN_RULES.md` D1–D5): las mismas series inventadas que usan
  * Inicio, Biblioteca y `test-site`.
  */
 
@@ -25,6 +25,10 @@ export interface DiscoverModule {
   hasLatest: boolean;
   /** F83: `list`/`search` paginan; sin esto no hay pie de páginas ni «siguiente». */
   paginates: boolean;
+  /** #183: el sitio a veces pide resolver un reto anti-bot (Cloudflare o similar). */
+  antiBot?: boolean;
+  /** T45: pista del buscador que declara el módulo (viene del manifiesto, no es texto de la app). */
+  searchHint?: string;
 }
 
 /** Serie devuelta por un módulo (de `SeriesSummary`, SPEC §6.2). */
@@ -375,6 +379,7 @@ export const SAMPLE_DISCOVER_MODULES: readonly DiscoverModule[] = [
     hasPopular: false,
     hasLatest: true,
     paginates: true,
+    antiBot: true,
   },
 ];
 

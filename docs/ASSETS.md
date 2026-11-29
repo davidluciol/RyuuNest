@@ -1,4 +1,4 @@
-# ASSETS.md: registro de recursos de terceros
+# docs/ASSETS.md: registro de recursos de terceros
 
 RyuuNest se distribuye bajo **GPL-3.0**. Todo recurso de terceros que se incluya en el
 repositorio o se empaquete en la app **debe registrar aquí su licencia y su origen**. En un
@@ -13,6 +13,9 @@ código se registran con su licencia en los `package.json` y en `pnpm-lock.yaml`
 1. Sin CDN ni recursos remotos: fuentes e iconos se empaquetan localmente (RNF-5).
 2. Un recurso sin licencia registrada aquí no se usa.
 3. Licencias admitidas: libres y comerciales (por ejemplo OFL, ISC, MIT, BSD, Apache-2.0).
+   **Excepción:** el arte hecho por artistas para RyuuNest va bajo **CC BY-NC-ND 4.0**
+   (`LICENSE-ART.md`, P-196), con la aceptación por escrito del artista. Se registra en la
+   tabla de imágenes con el estado **«Artista»**, su autor y su enlace.
 4. Cada marcador temporal se marca como **temporal** y se revisa antes de la v1.0.
 
 ## Fuentes
@@ -35,19 +38,24 @@ archivo, listado en `packages/ui-tokens/src/fonts.ts` (`fontFiles`). La puerta a
 |---|---|---|---|
 | **Lucide** (`lucide-react-native@^1.57.0` en móvil/TV, `lucide-react@1.66.0` en web) | ISC | `github.com/lucide-icons/lucide` (paquete npm, instalado con `npx expo install` para la versión compatible con SDK 57) | **Incluido** (F03): punto de entrada único `apps/mobile/src/icons.ts`; requiere `react-native-svg@15.15.4` (par nativo, mismo origen ISC/MIT de su paquete). **Web (F24):** `lucide-react@1.66.0` con punto de entrada único `apps/web/src/icons.ts`; la puerta `apps/web/tests/sourceGuards.test.ts` prohíbe importar `lucide-react` a mano desde otra fuente |
 
-Notas: un único conjunto de iconos SVG, un icono por significado; sin emojis ni glifos de
-texto (`DESIGN_RULES.md` V4). La puerta `apps/mobile/tests/icons.test.ts` prohíbe emojis en
+| **Tabler Icons** (solo los logos de redes sociales, v3.53.0) | MIT © 2020-2026 Paweł Kuna | `github.com/tabler/tabler-icons` → `icons/outline/brand-{instagram,telegram,x,tiktok,youtube,discord,twitch,patreon,deviantart,bluesky,threads,facebook,behance,linktree,github}.svg` (copia de los trazos `d`, 2026-11-27; sin dependencia npm) | **Incluido** (Acerca de): `apps/mobile/src/about/socialIcons.ts`, dibujado por `components/SocialIcon.tsx`. Misma rejilla que Lucide (24×24, trazo 2). Las marcas son de sus dueños: solo se usan para enlazar al perfil del artista. Las redes sin logo en Tabler (Ko-fi, pixiv, ArtStation, web) usan el genérico de Lucide |
+
+Notas: un único conjunto de iconos SVG para la interfaz (Lucide; Tabler solo aporta logos de redes), un icono por significado; sin emojis ni glifos de
+texto (`docs/DESIGN_RULES.md` V4). La puerta `apps/mobile/tests/icons.test.ts` prohíbe emojis en
 `src/` y que otra pantalla importe `lucide-react-native` a mano.
 
 ## Imágenes y marcadores temporales
 
 | Recurso | Licencia / situación | Ubicación | Estado |
 |---|---|---|---|
-| Dragón y arte de pantallas del diseño | Marcadores generados con IA | `assets/placeholder/` | Temporal |
-| `dragon.svg` (dragón marcador de estados, F08) | Silueta vectorial **original** del proyecto (GPL-3.0), dibujada a mano; registro en `apps/mobile/assets/placeholder/README.md` | `apps/mobile/assets/placeholder/` | Temporal — artista pendiente |
+| Arte de pantallas del diseño | Marcadores generados con IA | `assets/placeholder/` | Temporal |
+| **Logo de RyuuNest** (dragón con pupila que protege su libro; FA1) · autor **David Lucio** ([github.com/davidluciol](https://github.com/davidluciol)) | **Artista** · CC BY-NC-ND 4.0 (`LICENSE-ART.md`); fuente vectorial en `design/RyuuNest-Logo-Pack-Con-Pupila/` (2026-11-27) | Trazo en `apps/mobile/src/components/dragonPath.ts` (`DragonMarker` móvil y web, `DragonTreasure`); copia como portada de ejemplo en `apps/mobile/assets/placeholder/dragon.svg` | **Artista** |
+| Logo sin pupila (variante para favicon) · autor **David Lucio** | **Artista** · CC BY-NC-ND 4.0 (`LICENSE-ART.md`); fuente en `design/RyuuNest-Logo-Pack/` (2026-11-27) | Favicon y tamaños ≤32 px | **Artista** |
 | `page-1.svg`, `page-2.svg`, `page-3.svg` (páginas de ejemplo del lector, F18) | Formas vectoriales **originales** del proyecto (GPL-3.0), sin texto ni obras; registro en `apps/mobile/assets/placeholder/README.md` | `apps/mobile/assets/placeholder/` | Temporal — solo web y pruebas |
 | Portadas, avatar y dragón de `design/` | Marcadores de ejemplo (nunca se enlazan por URL) | `assets/placeholder/` | Temporal |
-| `apps/web/public/favicon.png` | Derivado de la silueta vectorial **original** del dragón (GPL-3.0, F08) | `apps/web/public/` | **Incluido** (F24): favicon local del cliente web, sin recurso remoto |
+| Iconos de la app, web y extensión (F72, F73) · derivados del logo de **David Lucio** | **Artista** · CC BY-NC-ND 4.0 (`LICENSE-ART.md`); renderizados el 2026-11-27 desde `design/RyuuNest-Logo-Pack*/` (verde `#35C98A`, fondo `#0B0E14`, monocromo blanco) | `apps/mobile/assets/{icon,android-icon-foreground,android-icon-monochrome,favicon}.png`; `apps/web/public/{favicon.svg,favicon.png,apple-touch-icon.png}`; `apps/extension/icons/icon-{16,32,48,128}.png` | **Artista** (favicon y ≤32 px con el logo sin pupila) |
+
+| Ilustración de perfil · **Sweetkllrvane** ([perfil oficial](https://sweetkllrvane.carrd.co/)) | Licencia específica y aceptación escrita pendientes de confirmar; no se presume cesión bajo GPL | `docs/artists/sweetkllrvane.PNG` | Crédito en README; no empaquetada en la app |
 
 Reglas de los marcadores (`docs/SPEC.md` §12):
 
@@ -62,4 +70,5 @@ Reglas de los marcadores (`docs/SPEC.md` §12):
 ## Cómo registrar un recurso nuevo
 
 Añade una fila en la tabla que corresponda con: recurso, versión/pesos, licencia, origen,
-ubicación y estado. Si la licencia no es libre o no comercial, el recurso **no se añade**.
+ubicación y estado. Si la licencia no es libre o no comercial, el recurso **no se añade**
+(salvo el arte de artistas de la regla 3).
