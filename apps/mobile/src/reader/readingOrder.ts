@@ -1,6 +1,10 @@
 import type { Chapter, ReaderChapter } from "@ryuunest/core";
 
-import { preferredRelease, type ChapterState } from "../screens/series/seriesLogic";
+import {
+  preferredRelease,
+  type ChapterState,
+  type SeriesProgress,
+} from "../screens/series/seriesLogic";
 
 /**
  * F18 — capítulos en orden de lectura (del primero al último), como pide `ReaderState`.
@@ -13,6 +17,22 @@ export function readingOrder(chapters: readonly Chapter[]): Chapter[] {
     return [...chapters].sort((a, b) => (a.number as number) - (b.number as number));
   }
   return [...chapters].reverse();
+}
+
+/**
+ * Capítulo que abre «Continuar»: el del progreso o, si ya está leído, el siguiente en orden de
+ * lectura (en el último se queda). `undefined` sin progreso o si el módulo ya no lo entrega.
+ */
+export function continueChapter(
+  chapters: readonly Chapter[],
+  progress: SeriesProgress | null,
+  readChapterIds: ReadonlySet<string>,
+): Chapter | undefined {
+  const ordered = readingOrder(chapters);
+  const index = ordered.findIndex((chapter) => chapter.id === progress?.chapterId);
+  const current = ordered[index];
+  if (current === undefined || !readChapterIds.has(current.id)) return current;
+  return ordered[index + 1] ?? current;
 }
 
 /** Capítulos para el lector, cada uno con su edición preferida (o la primera). */

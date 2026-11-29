@@ -13,7 +13,7 @@ import { resolveErrorReporter } from "../../../data/errorLog";
 import LoadingState from "../../../components/LoadingState";
 import SafeScreen from "../../../components/SafeScreen";
 import { t } from "../../../i18n";
-import { readingOrder } from "../../../reader/readingOrder";
+import { continueChapter, readingOrder } from "../../../reader/readingOrder";
 import SeriesScreen from "../../../screens/series/SeriesScreen";
 import { resolveReadingSource } from "../../../screens/reader/readingSource";
 import { preferredRelease } from "../../../screens/series/seriesFixtures";
@@ -158,8 +158,9 @@ function SeriesRouteContent() {
         onBack={() => router.back()}
         onContinue={() => {
           const target =
-            data.progress?.chapterId ?? readingOrder(data.details.chapters)[0]?.id ?? null;
-          if (target !== null) openChapter(target);
+            continueChapter(data.details.chapters, data.progress, data.readChapterIds) ??
+            readingOrder(data.details.chapters)[0];
+          if (target !== undefined) openChapter(target.id);
         }}
         onFavoriteToggle={() => {
           resolveReadingSource()
