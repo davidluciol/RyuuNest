@@ -28,14 +28,12 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 - [ ] Cajón de apps (icono adaptativo y monocromo) y arranque en frío (F73)
 - [ ] Tesoros: carpetas por defecto en el primer arranque (F52), «+» y «Nueva carpeta» (F53), pulsación larga (F54), búsqueda y filtros (F55, F57, F58), vacío de búsqueda (F56, y que el humano revise el texto, P-165), chips en una fila (F92), «Gestionar» (F93), borde NSFW (F94)
 - [ ] Portadas de ZonaTMO, M440 y YupManga en Guarida y Tesoros (F47)
-- [ ] Tesoros: «1 obra» en singular en la tarjeta y en «Gestionar»; Acerca de: enlace «Documentación» abre el README
+- [ ] «Gestionar» con una carpeta propia de 1 obra (la tarjeta ya dice «1 obra»)
+- [ ] Ficha: «Continuar cap. N · 92 %» aunque el capítulo ya está «Leído»: ¿debería ofrecer el siguiente? (visto en FanFox 2026-11-28)
 - [ ] Ficha: corazón → Favoritos/Gemas (F95) y «Guardar» con carpeta (F96); borde NSFW en Aventuras (F97) y en Portales/Recomendados (F98)
 - [ ] Banner y punto de actualizaciones de módulo (F99), aviso neutro de éxito (F42), primer uso sin datos: barra oculta e «Ir a leer» deshabilitado (F45)
 - [ ] Módulos: repasar FanFox, E-Hentai e Hitomi de punta a punta; Luscious pasa Cloudflare; el primer toque tras instalar un módulo no se pierde; una instalación no se cuelga (hallazgos de P-192)
 - [ ] El error «cannot start a transaction within a transaction» no vuelve (P-186)
-- [ ] #183: al instalar M440 sale la nota de Cloudflare; al abrir Luscious por primera vez, también en el aviso +18
-- [ ] #182: Aventuras con ZonaTMO tras muchas páginas sin lag (`dumpsys gfxinfo` y `meminfo` antes/después de FlashList)
-- [ ] #181: en vertical (ZonaTMO/M440) terminar un capítulo lo marca leído y la hoja «¿Marcar los anteriores…?» aparece solo con anteriores sin leer
 - [ ] Quitar del S25 el repo de prueba `…/audit-release/index.json` si sigue y reinstalar desde `main`
 
 ---
@@ -56,12 +54,6 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 - [ ] Coste de listas: una petición a `galleries/<id>.js` por tarjeta (24 por página); valorar `galleryblock` o tarjetas perezosas
 - [ ] 🧍 Comprobar en el teléfono que el adaptador HTTP pasa `Range` (206/416)
 
-### F42 Cierre en el teléfono `[FE · Baja · N1]` 🧍
-
-> Hecho en código (PR #179, P-200): botón de instalar primario, permisos en línea propia en la web, un solo primario y aviso de éxito neutro en Portales web; «Idioma» sin chevrón.
-
-- [ ] 🧍 Ver la hoja «Instalar módulo» con el botón verde en el teléfono
-
 ### F100 Anti-bot con navegador nativo: medición `[BE/FE · Alta · N4]` 🧍
 
 > Partes 1 y 2 hechas (PR #152, #157). Cloudflare no bloqueó m440 al probar, así que no se vio la hoja ni el WebView.
@@ -72,15 +64,13 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 - [ ] Priorizar solo cuando el host soporte navegador o cambie el sitio (bloqueos en `todo.archive.md`, T31)
 
-### Hallazgo · ZonaTMO falla en algunas fichas `[BE · Baja · N2]` (repo `RyuuNest-Models`)
+### 🐞 Bug · Hitomi no monta: «Code point out of bounds: 1117921» `[BE · Baja · N2]` (app + `RyuuNest-Models`)
 
-- [x] Era el rediseño ya resuelto en zonatmo 0.3.1 (`h1.zt-hd__title`); comprobado en vivo el 2026-11-28 (Models #35)
-- [ ] 🧍 En el teléfono, con zonatmo 0.3.1: la ficha abre
+> Visto en el POCO el 2026-11-28 con la APK 1.0.0 nueva: Aventuras → Hitomi falla siempre, antes de pedir nada a la red.
 
-### Bug · FanFox: serie +18 con 0 capítulos en la ficha `[BE · Intermedia · N3]` (repo `RyuuNest-Models`, issue #30)
-
-- [x] Causa: el módulo ya manda `isAdult=1` (confirmado contra el sitio: con la cookie, 120 capítulos), pero OkHttp la sustituía por las cookies del tarro. Arreglado en `plugins/withOkHttpPing.js`; fanfox 0.1.3 da `BLOCKED` claro si aun así llega el aviso
-- [ ] 🧍 Compilar el APK (el Kotlin del plugin solo se compila ahí) y en el teléfono: la ficha muestra los capítulos y el lector abre uno
+- [ ] App: `utf8Decode` (`packages/core/src/bytes.ts`) acepta secuencias de 4 bytes > U+10FFFF y `String.fromCodePoint` lanza; debe dar U+FFFD. Llega por `installedMounter.ts`, que decodifica todos los archivos del paquete como texto. Test rojo con `[0xF4, 0x90, 0x80, 0x80]`; sale por OTA
+- [ ] Models: `hitomi-0.2.0.zip` trae `bin/hitomi.test.js` y fixtures binarios (`bin/fixtures/search/*.bin`); excluir pruebas y fixtures del paquete (hitomi 0.2.1). Arregla también las APK ya instaladas sin esperar al OTA
+- [ ] Después: repetir T45 en el teléfono (búsqueda por título y `Range` 206/416)
 
 ### Posible bug · ZonaTMO: el lector se traba al bajar rápido `[FE · Alta · N4]` 🧍
 
@@ -112,6 +102,7 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 > Deprecado; solo compila gracias al parche de pnpm (`jcenter()` → `mavenCentral()`).
 
 - [x] Preparar la medición: el plugin `withOkHttpPing` escribe en logcat (`RyuuNestCookie`) por host si `cf_clearance` llega del tarro (`jar`) o del módulo (`module`); solo booleanos
+- [x] Registro comprobado en el POCO (2026-11-28): sale `fanfox.net`/`zonatmo.org jar=false module=false`; Luscious cargó sin reto, así que aún no hay caso con `cf_clearance`
 - [ ] Medir: con el APK actual, tras resolver F100, `adb logcat -s RyuuNestCookie` debe dar `module=true` (la librería copia la cookie y la borra del WebView, así que lo normal es `jar=false`). Ya se sabe por #188 que OkHttp lee el tarro del WebView; falta ver que sin la librería («modo tarro», `cfClearance: null`) sale `jar=true` y el sitio carga. Si es así, basta sin librería; si no, alternativa con New Architecture (candidata: `@preeternal/react-native-cookie-manager`; pedir permiso)
 - [ ] Quitar el parche y la dependencia vieja; repetir build `preview` y F100 en el teléfono
 
