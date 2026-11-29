@@ -26,8 +26,7 @@ RyuuNest también es un espacio para reconocer a quienes aportan ilustraciones, 
 <table>
   <tr>
     <td align="center" width="240">
-      <!-- Pendiente: incorporar docs/artists/sweetkllrvane.png y sustituir este enlace por la imagen local. -->
-      <a href="https://sweetkllrvane.carrd.co/">Ver arte y perfil de Sweetkllrvane</a>
+      <a href="https://sweetkllrvane.carrd.co/"><img src="docs/artists/sweetkllrvane.PNG" alt="Ilustración de Sweetkllrvane" width="220" /></a>
     </td>
     <td valign="middle">
       <h3>✨ Sweetkllrvane</h3>
