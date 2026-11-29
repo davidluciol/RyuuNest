@@ -94,11 +94,63 @@ También puedes **exportar e importar un respaldo JSON** de tu biblioteca y conf
 | **Web / PWA** | Cliente web con extensión de navegador para las peticiones de red | Implementado en el repositorio; sin URL pública de instalación anunciada |
 | **iPhone / iOS** | Consulta [el estudio de distribución](docs/ios-distribucion.md) | Sin compilación pública ni instalación oficial disponible |
 
-### Instalar en Android
+## 📘 Manual de instrucciones
 
-1. Abre **[GitHub Releases](https://github.com/davidluciol/RyuuNest/releases/latest)** y descarga el archivo `.apk` de la versión más reciente.
-2. Instálalo en tu dispositivo Android; si el sistema lo solicita, autoriza la instalación desde esa fuente.
-3. Abre RyuuNest, revisa el primer inicio y añade **solo los repositorios de módulos en los que confíes**.
+Toca un título para expandirlo o contraerlo.
+
+<details>
+<summary><strong>📲 Instalar la APK en Android</strong></summary>
+
+1. En el teléfono, abre **[GitHub Releases](https://github.com/davidluciol/RyuuNest/releases/latest)**.
+2. En **Assets**, descarga un archivo `.apk`. Si la versión publica varios, elige según tu dispositivo:
+
+   | APK | Para qué dispositivo |
+   | :--- | :--- |
+   | Universal | Sirve en cualquiera de los dos; elígela si tienes dudas (pesa más). |
+   | arm64-v8a (ARM 64 bits) | La mayoría de los teléfonos actuales. |
+   | armeabi-v7a (ARM 32 bits) | Equipos antiguos o con Android de 32 bits. |
+
+   Si la versión trae un solo `.apk`, usa ese. No hay APK para Intel/AMD (x86).
+3. Abre el archivo descargado. Si Android lo pide, permite **instalar apps desconocidas** para el navegador o el gestor de archivos que estás usando (el nombre del ajuste cambia según el fabricante) y vuelve atrás.
+4. Pulsa **Instalar** y abre RyuuNest.
+5. **Para actualizar**, instala la APK nueva encima, sin desinstalar: desinstalar borra tus datos. Exporta antes un respaldo desde Ajustes.
+6. Si aparece «No se instaló la aplicación», comprueba que tienes espacio libre y prueba la APK universal.
+
+Solo instala APK descargadas de este repositorio.
+
+</details>
+
+<details>
+<summary><strong>🌐 Levantar la web y la extensión</strong></summary>
+
+Requisitos: **Node.js 22 o superior**, **pnpm 12** y Git. La web necesita la extensión para sus peticiones de red.
+
+1. Descarga el proyecto e instala las dependencias:
+
+   ```bash
+   git clone https://github.com/davidluciol/RyuuNest.git
+   cd RyuuNest
+   pnpm install
+   pnpm -r build
+   ```
+
+   El último comando compila los paquetes compartidos y la extensión (en `apps/extension/dist`).
+2. Carga la extensión:
+   - **Chrome / Edge:** abre `chrome://extensions` → activa «Modo de desarrollador» → «Cargar descomprimida» → carpeta `apps/extension/dist`.
+   - **Firefox 128 o superior:** abre `about:debugging#/runtime/this-firefox` → «Cargar complemento temporal» → `apps/extension/dist/manifest.json`. Se quita al cerrar Firefox.
+3. Arranca la web y ábrela en `http://localhost:5173`:
+
+   ```bash
+   pnpm --filter @ryuunest/web dev
+   ```
+
+   Por ahora la extensión solo funciona con `localhost`.
+4. Si la web ya estaba abierta al instalar la extensión, recárgala.
+5. Cuando aparezca el aviso de un dominio nuevo, pulsa «Abrir extensión» → «Autorizar». Sin tu permiso no sale ninguna petición.
+
+Más detalles en [apps/extension/README.md](apps/extension/README.md). La carga en un Firefox real aún no está verificada.
+
+</details>
 
 > **Importante:** RyuuNest no incluye sitios ni módulos de contenido preinstalados. Los módulos se distribuyen por separado, se instalan con tu confirmación y pueden conectarse a servicios de terceros con sus propias condiciones.
 
@@ -158,12 +210,9 @@ pnpm -r build
 
 # Servidor de desarrollo móvil
 pnpm --filter @ryuunest/mobile start
-
-# Cliente web
-pnpm --filter @ryuunest/web dev
 ```
 
-La web necesita la extensión para determinadas peticiones; levantar Vite por sí solo no reemplaza esa integración.
+Para la web y la extensión, sigue el [manual de instrucciones](#-manual-de-instrucciones).
 
 Consulta [CONTRIBUTING.md](CONTRIBUTING.md) antes de abrir tu primer cambio.
 
