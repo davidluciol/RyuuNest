@@ -54,6 +54,8 @@ export interface LibraryCardProps {
   menuLabel?: string;
   /** F94 — serie NSFW: borde naranja e insignia «18+» (el color nunca va solo). */
   nsfw?: boolean;
+  /** F97 — solo el borde naranja, por etiquetas de la obra, sin afirmar que es +18. */
+  nsfwBorder?: boolean;
   /** T42 — la portada no cargó; `message` es lo que dijo el motor de imágenes. */
   onCoverError?: (message: string) => void;
 }
@@ -70,13 +72,14 @@ export default function LibraryCard({
   onMenuPress,
   menuLabel,
   nsfw = false,
+  nsfwBorder = false,
   onCoverError,
 }: LibraryCardProps) {
   const [cardFocused, setCardFocused] = useState(false);
   const [menuFocused, setMenuFocused] = useState(false);
   const menuStyle = libraryCardMenuStyle();
   const menuVisible = cardFocused || menuFocused;
-  const cardStyle = libraryCardStyle(nsfw);
+  const cardStyle = libraryCardStyle(nsfw || nsfwBorder);
   const nsfwBadgeStyle = libraryCardNsfwBadgeStyle();
   const titleStyle = libraryCardTitleStyle();
   const badgeStyle = libraryCardBadgeStyle();

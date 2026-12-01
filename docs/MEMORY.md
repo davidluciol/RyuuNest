@@ -90,12 +90,12 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
 - P-217 **OTA** (humano, 2026-11-30): se mantiene la búsqueda y descarga automática y se declara como excepción en RNF-5, con lo que envía `expo-updates` (`EAS-Client-ID`, IP, IDs de actualización, último error fatal). Descartadas: solo a petición, o desactivarlo.
 - P-218 #210 hecho en código: recorrido de 9 pasos que conserva añadir repo e instalar (AC-1); se repite desde Ajustes sin instalar; confirmación +18 también en Ajustes; paso en memoria para sobrevivir al cambio de tema; artista sin foto. Faltan las capturas y la prueba de primer uso real. Con #207–#211 implementados, sigue la verificación final en la APK.
 - P-219 **Bienvenida rediseñada y cierre de #207–#211** (humano, 2026-12-01; revisa P-218). 8 pasos: temas segundo (con miniatura); «repo» y «módulos» unidos en «Abre tus portales» (oficial registrado solo, enlace propio opcional, lista con `ModuleRow`, +18 al final); consejo de verificación en una frase; filas con el icono de cada pestaña; «Tú decides…»; artista con foto y redes solo con icono; barra de progreso, flecha, transición de 180 ms; último paso sin «Saltar» y «Descubrir mi primera historia» → Aventuras. El repaso usa las fuentes reales y permite instalar con confirmación. La puerta del primer uso no cuenta el repo oficial. La foto de Sweetkllrvane se empaqueta por decisión del humano. `about.privacy` y README ya no dicen «sin telemetría». Versión **1.1.0**. Verificado en el POCO (Expo Go, con datos borrados): #208, #209, #210 (primer uso y repaso), #211 con y sin carpetas, y en #207 el interruptor y «Buscar». **Datos de Expo Go: son de prueba y se pueden borrar.**
+- P-220 **Insignia «18+» solo para NSFW** (humano, 2026-12-01; ajusta P-172/P-173 en Aventuras): hentai, seinen y josei conservan el borde naranja (F97), sin insignia ni texto accesible de adultos.
 
 ## 4. Pendientes y preguntas abiertas
 
 - ⛔ **Publicación suspendida** (humano, 2026-12-01): no lanzar APK, release ni OTA de la 1.1.0 hasta tener el permiso escrito del artista.
 - 🧍 **Artista:** `LICENSE-ART.md` exige la aceptación escrita de Sweetkllrvane y sigue pendiente; la foto ya va empaquetada (P-219). Conseguirla antes de publicar la APK 1.1.0.
-- ❓ **«18+» en seinen/josei:** con NSFW apagado, Aventuras muestra obras con esas etiquetas con borde naranja e insignia «18+» (P-172/P-173, ya en `master`). No son `nsfw` (esas sí se ocultan), pero parece una fuga. ¿Se quita la insignia a las que no son `nsfw`?
 
 
 - 🧍 #209: en la APK, filtro de M440 sin texto (verificar → «Listo» → carga), también tras reiniciar la app, y `adb logcat -s RyuuNestCookie`.

@@ -888,9 +888,9 @@
     "semantic_hash": ""
   },
   "docs/SPEC.md": {
-    "mtime": 1796150735.8490489,
-    "seen": 1796151753.7902079,
-    "ast_hash": "428c4585f01a3696b36dfdb38d85856c",
+    "mtime": 1796152581.2917275,
+    "seen": 1796152808.3698711,
+    "ast_hash": "bc4988c1e263b6d31295c0fab420e40d",
     "semantic_hash": ""
   },
   "docs/SPEC_Legacy.md": {
@@ -942,9 +942,9 @@
     "semantic_hash": ""
   },
   "tasks/todo.md": {
-    "mtime": 1796151677.5037918,
-    "seen": 1796151753.7902372,
-    "ast_hash": "6a9255f4188230b1024d03947c238303",
+    "mtime": 1796152567.3076763,
+    "seen": 1796152808.3699355,
+    "ast_hash": "cf473aabe3647c4d135efd820f06034d",
     "semantic_hash": ""
   },
   "apps/mobile/assets/android-icon-foreground.png": {
@@ -1824,9 +1824,9 @@
     "semantic_hash": ""
   },
   "apps/mobile/src/components/LibraryCard.tsx": {
-    "mtime": 1795983810.2037783,
-    "seen": 1795983995.863512,
-    "ast_hash": "a3b80061a4711c61b74e41197fbc2511",
+    "mtime": 1796152580.9659107,
+    "seen": 1796152808.367259,
+    "ast_hash": "d15fb2523a54fbcb313ab1240f40201b",
     "semantic_hash": ""
   },
   "apps/mobile/src/components/RecentCard.tsx": {
@@ -2130,9 +2130,9 @@
     "semantic_hash": ""
   },
   "apps/mobile/src/screens/discover/DiscoverScreen.tsx": {
-    "mtime": 1796148736.0540125,
-    "seen": 1796151753.7890868,
-    "ast_hash": "aa5c5d7323d28cc957d0b2aabc467cf4",
+    "mtime": 1796152579.4144146,
+    "seen": 1796152808.3677576,
+    "ast_hash": "854590ae5359b1538887bb00d4ec8053",
     "semantic_hash": ""
   },
   "apps/mobile/src/screens/discover/discoverData.ts": {
@@ -2142,9 +2142,9 @@
     "semantic_hash": ""
   },
   "apps/mobile/src/screens/discover/discoverFixtures.ts": {
-    "mtime": 1796148736.0569265,
-    "seen": 1796151753.7890959,
-    "ast_hash": "83353c80a1eb8e197d298a74a3c19eb0",
+    "mtime": 1796152578.6825323,
+    "seen": 1796152808.3677752,
+    "ast_hash": "1b75b0e005d0ba12e07d3cf134e2f5d5",
     "semantic_hash": ""
   },
   "apps/mobile/src/screens/discover/useDiscoverData.ts": {
@@ -2172,9 +2172,9 @@
     "semantic_hash": ""
   },
   "apps/mobile/tests/screens/discoverFixtures.test.ts": {
-    "mtime": 1796148736.0851085,
-    "seen": 1796151753.789497,
-    "ast_hash": "d37a9706ee6412fca9332c1647ad1f78",
+    "mtime": 1796152575.9325974,
+    "seen": 1796152808.368515,
+    "ast_hash": "d062ffcda31fd57469788532ab0024dd",
     "semantic_hash": ""
   },
   "docs/capturasF15/descubrir-1440.png": {
@@ -6696,9 +6696,9 @@
     "semantic_hash": ""
   },
   "docs/MEMORY.md": {
-    "mtime": 1796151676.718293,
-    "seen": 1796151753.7902064,
-    "ast_hash": "879a7773549c304a71e2782b3f5792a6",
+    "mtime": 1796152582.0081728,
+    "seen": 1796152808.3698688,
+    "ast_hash": "39b5cdbe1f499ccaf726e0be29977bc5",
     "semantic_hash": ""
   },
   "apps/mobile/src/components/dragonPath.ts": {

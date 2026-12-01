@@ -717,7 +717,7 @@ El front-matter de `docs/DESIGN.md` mezcla tokens propios con tokens genéricos 
 | `positive` | `#4DD599` | Éxito y capítulo completado |
 | `warning` | `#F5C451` | Advertencia |
 | `error` | `#F06A6A` | Error y acciones destructivas |
-| `nsfw` | `#FF6B1A` | Borde de las series NSFW en Tesoros, siempre con la insignia «18+» (petición del humano, F94, P-173); no se confunde con `progress` |
+| `nsfw` | `#FF6B1A` | Borde de las series NSFW en Tesoros, siempre con la insignia «18+» (petición del humano, F94, P-173); no se confunde con `progress`. En Aventuras, las etiquetas hentai, seinen y josei (F97) dan solo el borde: la insignia «18+» y su texto accesible son para las obras marcadas NSFW (humano, 2026-12-01) |
 
 **Reglas de color**
 

@@ -1,33 +1,33 @@
 # Graph Report - RyuuNest  (2026-12-01)
 
 ## Corpus Check
-- 884 files · ~522,834 words
+- 884 files · ~523,061 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 52 file(s) not represented in the graph (top: .css 29, .ttf 14, (none) 6)
 
 ## Summary
-- 6105 nodes · 16285 edges · 293 communities (220 shown, 73 thin omitted)
+- 6106 nodes · 16287 edges · 287 communities (225 shown, 62 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 1092 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f881d18b`
+- Built from commit: `bcfc912d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- Clock
+- FixedClock
 - logicFoxManga.py
-- kvMigration.test.ts
+- textStyle
 - export.ts
-- ModuleError
+- ModuleRuntime.ts
 - 💎 Tesoros (Biblioteca)
 - DeclarativeRuntime.ts
-- Folders
+- DeclarativeRuntime
 - Lint and Package Config
 - seriesFixtures.ts
 - Module SDK Package Config
-- layout.ts
+- layout.test.ts
 - mobile/package.json
 - cli.ts
 - Core Parser Dependencies
@@ -52,7 +52,7 @@
 - TMO Module Port
 - Test Site Manifest
 - Sample Module Manifest
-- core/src/index.ts
+- web/src/screens/reader/useReader.ts
 - Detail Screen Components
 - MangaIn Scraping Logic
 - Sources Screen Elements
@@ -60,7 +60,7 @@
 - appDatabase.web.ts
 - app/_layout.tsx
 - devDependencies
-- mobile/src/screens/discover/DiscoverScreen.tsx
+- GalleryScreen
 - ReaderState
 - ModuleApi
 - Core Test TypeScript Config
@@ -101,7 +101,7 @@
 - Design Tokens and Plan
 - URL Global Declaration
 - Filesystem Env Declaration
-- web/src/screens/reader/ReaderScreen.tsx
+- web/src/screens/series/SeriesScreen.tsx
 - Conventional Commits Rule
 - External Module Repo Rule
 - discoverData.ts
@@ -120,9 +120,9 @@
 - F28 — Verificación por pantalla (AC-12, parte web/Playwright)
 - useOnboardingData.ts
 - i18n/src/index.ts
-- libraryCardStyles.ts
-- screens/about/AboutScreen.tsx
 - FocusPressable
+- web/src/screens/settings/SettingsScreen.tsx
+- packages_ui_tokens_src_index_touchtarget
 - mobile/src/screens/discover/DiscoverScreen.tsx
 - domainsModel.ts
 - readingSource.ts
@@ -130,17 +130,17 @@
 - env
 - eslint-plugin-ryuunest/package.json
 - functionScriptLoader.ts
-- [source].tsx
+- homeData.ts
 - reportController.ts
-- ui-tokens/src/index.ts
+- GalleryScreen.tsx
 - webScriptLoader.ts
 - screens/diagnostics/DiagnosticsScreen.tsx
 - bridge.ts
-- migrations.ts
+- LogStore.ts
 - NineManga
-- seriesData.test.ts
+- SourcesController
 - Luscious
-- readerController.ts
+- discoverInstalled.test.ts
 - index.tsx
 - logicYupmanga
 - metro.config.js
@@ -156,20 +156,20 @@
 - RyuuNest: reglas de diseño contra el AI-slop
 - useServices
 - import.ts
-- packages_ui_tokens_src_index_touchtarget
-- sites.ts
+- FolderCard.tsx
+- test-site/src/index.ts
 - RowReader
-- LogStore.ts
+- backupController.ts
 - settings/diagnostics/DiagnosticsScreen.tsx
-- mobile/src/screens/reader/useReader.ts
+- theme.ts
 - headers.ts
 - sources.tsx
 - OptionsApp.tsx
-- sourcesData.ts
+- Repo
 - mobile/src/screens/reader/ReaderScreen.tsx
 - webDatabase.ts
 - mobile/src/screens/library/LibraryScreen.tsx
-- web/src/components/DragonMarker.tsx
+- declarativeConfig.ts
 - extension/package.json
 - ReaderPageImage.tsx
 - Detailed task list T01–T35 / F01–F28
@@ -177,9 +177,9 @@
 - extension-protocol/src/index.ts
 - web/src/shell/AppShell.tsx
 - Análisis F33: revisión general UX/UI observable
-- design-md.test.ts
+- themeSchema.ts
 - web/tests/e2e/reader.cjs
-- diagnostics.cjs
+- themeSettings.ts
 - RyuuNest SPEC (authoritative specification)
 - appUpdateRuntime.ts
 - 🎨 Recursos (arte, iconos e ilustraciones)
@@ -192,14 +192,14 @@
 - docs/ASSETS.md: registro de recursos de terceros
 - web/package.json
 - useReaderPrefetch.ts
-- extensionHttp.ts
+- BrowserFetchHost.native.tsx
 - RyuuNest
 - paths
 - i18n/package.json
 - f28Screens.cjs
 - web/src/screens/series/SeriesScreen.tsx
 - Ajustes screen mockup
-- harness.ts
+- devDependencies
 - steps
 - ChapterRow.tsx
 - module-sdk/tests/manifest.test.ts
@@ -216,47 +216,47 @@
 - Descubrir (Aventuras) screen mockup
 - Serie detail screen mockup
 - Extensión de RyuuNest (F26)
-- ImageCapPanel.tsx
+- layout.ts
 - compilerOptions
 - ReaderVertical.tsx
 - label-sm implemented at 12px (design table says 11px)
 - Fuentes (Portales) screen mockup
 - extension-protocol/package.json
-- script.contract.test.ts
+- openResume.ts
 - CLAUDE.md — RyuuNest
-- harness.test.ts
+- sourceGuards.test.mjs
 - Plan de Implementación: RyuuNest — Parte 1 (Back-end / Núcleo)
 - P2.5 Índice de tareas y checkpoints (Parte 2)
 - Inicio (Guarida) screen mockup
 - Lector (reader) screen mockup
-- appIcons.test.ts
+- fontSources.ts
 - expo-clipboard
 - Dragon Night theme (design/themes)
 - mobile/src/components/HoldToConfirm.tsx
-- F34.3 — Menores y verificación (web y nativo)
+- layoutForWidth
 - extension-protocol/tsconfig.json
 - discover.tsx
 - extension-protocol/tsconfig.test.json
 - extension/src/virtual.d.ts
-- mobile/src/screens/sources/SourcesScreen.tsx
-- 🧭 Aventuras (Descubrir)
+- sourcesFixtures.ts
+- colors.ts
 - .mcp.json
-- onboarding.cjs
-- seriesFixtures.ts
-- installedMounter.ts
+- moduleGraph.ts
+- appUpdateRuntime.ts
+- 3. Decisiones vigentes (resumen; detalle en el archivo)
 - pnpm-workspace.yaml
 - 2. Hitos
 - OnboardingController
 - mobile/tests/fonts.test.ts
 - confirmSheet.cjs
 - web-db/tsconfig.test.json
-- 🚪 Portales (Fuentes y módulos)
-- jsonApi.contract.test.ts
-- todo.md — RyuuNest (solo pendientes) · 2026-11-12
+- 2. Hitos
+- DiscoverReady
+- listSources.ts
 - tarea.yml
-- 📖 Lector y ficha (relacionadas con Aventuras y Tesoros)
+- themes.cjs
 - buttonStyles.ts
-- appServices.ts
+- sourcesData.ts
 - exampleScript.ts
 - web-db/tsconfig.json
 - settings/diagnostics/useDiagnosticsData.ts
@@ -272,33 +272,27 @@
 - body.ts
 - focusPressableUsage.test.ts
 - catalogPaging.test.ts
-- FailingStorage
+- UpdateNotices.tsx
 - RyuuNest — logotipo
 - RyuuNest — logotipo
-- sources
-- SeriesStore.ts
+- homeFixtures.ts
+- appInfo.ts
+- 🏠 Guarida (Inicio)
 - index.js
+- adaptiveIcon
 - scripts
+- packages_core_src_index_http
+- ports/fetchHttp.ts
 - build.mjs
-- declarativeConfig.test.ts
+- cli.test.ts
 - platformImports.test.ts
-- test-site/src/index.ts
+- debounce.ts
+- scripts
+- extra
 - DiscoverDataSource
-- deviceSecureLock.ts
+- htmlparser2
 - safeAreas.test.ts
 - challengeController.ts
-- Task T05: Calibración de dispositivos y presupuesto de memoria
-- Task T11: CLI del SDK + plantilla de módulo
-- Task T15: E2E de instalación desde fixture (AC-2, AC-8)
-- Task T24: Preferencias por serie (modo de lectura, release preferida)
-- Task T27: Máquina de estados del lector (headless)
-- Task T30: E2E de respaldo (AC-7)
-- Task T32: Segundo sitio falso de otra arquitectura + ADR de congelación de API 1.0
-- Task T35: Puertas de CI / contrato / cobertura
-- Task F21: Respaldo (UI)
-- Task F23: Lector para TV (D-pad)
-- Task F27: Puente web ↔ extensión (Host sobre mensajes)
-- Task F28: Playwright por pantalla + `DIFFS.md` + lista de 20 s (AC-12)
 
 ## God Nodes (most connected - your core abstractions)
 1. `vitest` - 195 edges
@@ -313,16 +307,16 @@
 10. `2. Hitos` - 67 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `AB1–AB3 Ajustes → «Acerca de» con sección de Artistas `[FE · Intermedia · N3]`` --references--> `safeLinks()`  [INFERRED]
-  tasks/todo.archive.md → apps/mobile/src/about/artists.ts
-- `F97 NSFW con borde naranja en Aventuras: hentai, seinen y josei `[FE · Baja · N2]` (opcional)` --references--> `hasNsfwBorder()`  [INFERRED]
-  tasks/todo.archive.md → apps/mobile/src/screens/discover/discoverFixtures.ts
-- `FA2 Logo de cabecera y bienvenida de primer uso `[Arte · Baja · N2]` 🧍` --references--> `OnboardingScreen()`  [INFERRED]
-  tasks/todo.archive.md → apps/mobile/src/screens/onboarding/OnboardingScreen.tsx
+- `F35 Portadas en blanco de M440 y YupManga `[FE/Ops · Intermedia · N3]`` --references--> `LibraryCard()`  [INFERRED]
+  tasks/todo.archive.md → apps/mobile/src/components/LibraryCard.tsx
+- `4. Pendientes y preguntas abiertas` --references--> `utf8Decode()`  [INFERRED]
+  docs/MEMORY.md → packages/core/src/bytes.ts
 - `5. Avisos operativos` --references--> `dist()`  [INFERRED]
   docs/MEMORY.md → apps/extension/tests/build.test.mjs
 - `Task T23: Filtros/orden/búsqueda + carga 3000 series (AC-4)` --references--> `ModuleError`  [INFERRED]
   tasks/todo.archive.md → packages/core/src/contract/errors.ts
+- `Hallazgos UX/UI consolidados antes del merge` --references--> `ModuleRegistry`  [INFERRED]
+  tasks/todo.archive.md → packages/core/src/modules/ModuleRegistry.ts
 
 ## Import Cycles
 - None detected.
@@ -347,107 +341,107 @@
 - **Library organization and discovery: saved collections, portal update feed, and total work counter** — design_stitch_inicio_guarida_screen_treasures, design_stitch_inicio_guarida_screen_portal_updates, design_stitch_inicio_guarida_screen_work_count [INFERRED 0.85]
 - **T05 verification evidence: module load calibration on Samsung S25 Ultra** — docs_capturast05_samsung_s25ultra_screenshot, docs_capturast05_samsung_s25ultra_calibration_screen, docs_capturast05_samsung_s25ultra_module_checks [INFERRED]
 
-## Communities (293 total, 73 thin omitted)
+## Communities (287 total, 62 thin omitted)
 
-### Community 0 - "Clock"
-Cohesion: 0.08
-Nodes (26): createSessionSqlDriver(), clock, stores(), 3. Decisiones vigentes (resumen; detalle en el archivo), ExportBackupOptions, SolveChallengeOptions, Favorites, toRecord() (+18 more)
+### Community 0 - "FixedClock"
+Cohesion: 0.05
+Nodes (55): api, details, pkg(), setup(), target, IncompatibleModuleEntry, REPO_INDEX_FORMAT, REPO_INDEX_VERSION (+47 more)
 
-### Community 2 - "kvMigration.test.ts"
-Cohesion: 0.24
-Nodes (5): BuiltQuery, Cursor, SqlValue, baseConKv(), NodeSqliteDriver
+### Community 2 - "textStyle"
+Cohesion: 0.07
+Nodes (41): styles, styles, styles, ReportSheet(), ReportSheetChannel, ReportSheetProps, styles, Sheet() (+33 more)
 
 ### Community 3 - "export.ts"
 Cohesion: 0.05
-Nodes (65): exportBackup(), FavoriteRow, FolderRow, PrefRow, ProgressRow, readFavorites(), readFolders(), readPrefs() (+57 more)
+Nodes (56): exportBackup(), FavoriteRow, FolderRow, PrefRow, ProgressRow, readFavorites(), readFolders(), readModules() (+48 more)
 
-### Community 4 - "ModuleError"
-Cohesion: 0.06
-Nodes (48): isModuleError(), isModuleErrorCode(), MODULE_ERROR_CODES, ModuleError, ModuleErrorCode, ModuleErrorDetails, Host, FakeScriptLoader (+40 more)
+### Community 4 - "ModuleRuntime.ts"
+Cohesion: 0.09
+Nodes (27): isModuleErrorCode(), ModuleErrorDetails, detailsShapeViolation(), filtersShapeViolation(), homeShapeViolation(), isNonEmptyString(), isPlainObject(), pageShapeViolation() (+19 more)
 
 ### Community 5 - "💎 Tesoros (Biblioteca)"
-Cohesion: 0.12
-Nodes (13): F47 Portadas con cabeceras en Guarida y Tesoros `[BE/FE · Intermedia · N4]`, F49 Base de datos local en la web de Expo (`apps/mobile` en el navegador) `[FE/Arq · Alta · N4]`, F52 Carpetas por defecto: «Favoritos» y «Gemas» `[BE/FE · Intermedia · N3]`, F53 Botón flotante «+» y modal «Nueva carpeta» `[FE · Intermedia · N3]`, F54 Menú de pulsación larga en las series de Tesoros `[FE · Intermedia · N3]`, F55 Búsqueda en tiempo real y filtros por categoría `[FE · Intermedia · N3]`, F56 Estado vacío de búsqueda: el dragón sin tesoros `[FE · Baja · N2]`, F57 Hoja de filtros real (tipo y fuente) y nombre visible de la fuente `[FE · Intermedia · N3]` (+5 more)
+Cohesion: 0.14
+Nodes (13): coverSource(), F47 Portadas con cabeceras en Guarida y Tesoros `[BE/FE · Intermedia · N4]`, F49 Base de datos local en la web de Expo (`apps/mobile` en el navegador) `[FE/Arq · Alta · N4]`, F52 Carpetas por defecto: «Favoritos» y «Gemas» `[BE/FE · Intermedia · N3]`, F53 Botón flotante «+» y modal «Nueva carpeta» `[FE · Intermedia · N3]`, F55 Búsqueda en tiempo real y filtros por categoría `[FE · Intermedia · N3]`, F56 Estado vacío de búsqueda: el dragón sin tesoros `[FE · Baja · N2]`, F57 Hoja de filtros real (tipo y fuente) y nombre visible de la fuente `[FE · Intermedia · N3]` (+5 more)
 
 ### Community 6 - "DeclarativeRuntime.ts"
-Cohesion: 0.05
-Nodes (54): HtmlDocument, HtmlElement, DocumentView, ElementView, parseHtml(), readText(), DECLARATIVE_VARIABLES, DeclarativeChaptersSpec (+46 more)
+Cohesion: 0.08
+Nodes (41): DECLARATIVE_VARIABLES, DeclarativeChaptersSpec, DeclarativeConfig, DeclarativeDetailsMethod, DeclarativeFieldSpec, DeclarativeHasNext, DeclarativeListMethod, DeclarativePagesMethod (+33 more)
 
-### Community 7 - "Folders"
-Cohesion: 0.15
-Nodes (9): Datos reales, Estructura de una pantalla, Patrón, Plano de pantalla (FB1), Textos y tokens, Verificación con Playwright, Folders, toRecord() (+1 more)
+### Community 7 - "DeclarativeRuntime"
+Cohesion: 0.12
+Nodes (12): HtmlDocument, HtmlElement, DocumentView, ElementView, parseHtml(), readText(), DeclarativeRuntime, isMediaKind() (+4 more)
 
 ### Community 8 - "Lint and Package Config"
 Cohesion: 0.11
 Nodes (20): typescript@~6.0.3, description, devDependencies, prettier@^3.9.10, @ryuunest/eslint-plugin@workspace:*, typescript@^6.0.3, typescript-eslint@^8.71.2, vitest@^5.0.4 (+12 more)
 
 ### Community 9 - "seriesFixtures.ts"
-Cohesion: 0.12
-Nodes (21): continueChapter(), readerChapters(), readingOrder(), canChooseRelease(), chapterProgress(), ChapterState, chapterState(), preferredRelease() (+13 more)
+Cohesion: 0.10
+Nodes (25): SeriesRouteContent(), continueChapter(), previousUnread(), readerChapters(), readingOrder(), sampleSeriesView(), SeriesViewData, canChooseRelease() (+17 more)
 
 ### Community 10 - "Module SDK Package Config"
 Cohesion: 0.07
 Nodes (28): bin, ryuunest-module, dependencies, fflate, @noble/hashes, @ryuunest/core, @ryuunest/test-site, description (+20 more)
 
-### Community 11 - "layout.ts"
-Cohesion: 0.12
-Nodes (25): LibraryCardMetaStyleShape, LibraryCardTitleStyleShape, ModulePickerTextStyleShape, uiTokensSnapshot(), breakpoints, coverAspectRatio, densities, Density (+17 more)
+### Community 11 - "layout.test.ts"
+Cohesion: 0.18
+Nodes (13): ModulePickerTextStyleShape, uiTokensSnapshot(), TokensSnapshot, breakpoints, densities, Density, progressBarHeight, readerMaxWidth (+5 more)
 
 ### Community 12 - "mobile/package.json"
 Cohesion: 0.04
-Nodes (72): dependencies, expo-constants@~57.0.23, expo-document-picker@~57.0.3, expo-file-system@~57.0.7, expo-image@~57.0.5, expo-keep-awake@~57.0.2, expo-linear-gradient@~57.0.2, expo-linking@~57.0.13 (+64 more)
+Nodes (73): dependencies, expo-constants@~57.0.23, expo-document-picker@~57.0.3, expo-file-system@~57.0.7, expo-font@~57.0.4, expo-image@~57.0.5, expo-keep-awake@~57.0.2, expo-linear-gradient@~57.0.2 (+65 more)
 
 ### Community 13 - "cli.ts"
-Cohesion: 0.11
-Nodes (24): applyPlaceholders(), BOOLEAN_FLAGS, CLI_NAME, CliIo, collectFiles(), createCommand(), describe(), domainOf() (+16 more)
+Cohesion: 0.17
+Nodes (23): applyPlaceholders(), BOOLEAN_FLAGS, CLI_NAME, CliIo, collectFiles(), createCommand(), describe(), domainOf() (+15 more)
 
 ### Community 14 - "Core Parser Dependencies"
 Cohesion: 0.07
 Nodes (26): dependencies, css-select, domhandler, fflate, htmlparser2, @noble/hashes, description, devDependencies (+18 more)
 
 ### Community 16 - "mobile/tests/e2e/shell.cjs"
-Cohesion: 0.08
-Nodes (19): assert, { chromium }, fs, output, path, destinationMarker(), assert, { chromium } (+11 more)
+Cohesion: 0.12
+Nodes (13): assert, { chromium }, fs, output, path, destinationMarker(), assert, { chromium } (+5 more)
 
 ### Community 17 - "Base TypeScript Config"
 Cohesion: 0.10
 Nodes (20): compilerOptions, declaration, declarationMap, exactOptionalPropertyTypes, forceConsistentCasingInFileNames, isolatedModules, lib, module (+12 more)
 
 ### Community 18 - "types.ts"
-Cohesion: 0.06
-Nodes (41): ADR-0003, ModulePaging, modulePaging(), ChapterPages, HomeSection, ModuleCapability, ModuleHome, Page (+33 more)
+Cohesion: 0.07
+Nodes (43): Anexo A: inventario de la superficie, Decisión 1: qué se puede congelar ya, Chapter, ChapterPages, HomeSection, Host, ImageRef, ModuleHome (+35 more)
 
 ### Community 19 - "Lista de tareas — RyuuNest Parte 1 (Back-end / Núcleo)"
-Cohesion: 0.04
-Nodes (47): Fase 0 — Fundación, Fase 1 — Contrato y arnés, Fase 2 — Corte vertical 1: instalar un módulo desde un repo, Fase 3 — Corte vertical 2: módulo declarativo, Fase 4 — Corte vertical 3: módulo script, Fase 5 — Corte vertical 4: biblioteca local, Fase 6 — Corte vertical 5: progreso y lecturas, Fase 6a — Sistema de diseño (+39 more)
+Cohesion: 0.03
+Nodes (73): src(), 🚩 Checkpoint A (tras T01–T05), 🚩 Checkpoint B (tras T06–T11), 🚩 Checkpoint C (tras T12–T15), 🚩 Checkpoint G (tras T25–T27), 🚩 Checkpoint H (tras T28–T30), 🚩 Checkpoint I (tras T31–T32), 🚩 Checkpoint J — Fin de la Parte 1 (tras T33–T35) (+65 more)
 
 ### Community 20 - "t"
-Cohesion: 0.11
-Nodes (23): confirmPresentation(), BadgeProps, ConfirmDialog(), ConfirmDialogProps, useViewportWidth(), Dialog(), DialogProps, Switch() (+15 more)
+Cohesion: 0.10
+Nodes (25): ConfirmDialog(), ConfirmDialogProps, useViewportWidth(), Dialog(), Switch(), SwitchProps, fetchImageBlob(), PagedCanvas() (+17 more)
 
 ### Community 21 - "Core Package Manifest"
 Cohesion: 0.11
 Nodes (17): dependencies, @ryuunest/core, description, exports, files, @ryuunest/core, license, main (+9 more)
 
 ### Community 22 - "Expo App Configuration"
-Cohesion: 0.07
-Nodes (26): backgroundColor, foregroundImage, monochromeImage, adaptiveIcon, package, predictiveBackGestureEnabled, projectId, expo (+18 more)
+Cohesion: 0.13
+Nodes (15): expo, icon, name, orientation, owner, plugins, runtimeVersion, scheme (+7 more)
 
 ### Community 24 - "platformImports.ts"
-Cohesion: 0.16
-Nodes (19): bindingNames(), createAnalysis(), declaredNames(), dynamicSpecifier(), ExportSet, EXTENSIONS, findPlatformImportIssues(), hasModifier() (+11 more)
+Cohesion: 0.18
+Nodes (15): bindingNames(), createAnalysis(), declaredNames(), dynamicSpecifier(), ExportSet, EXTENSIONS, hasModifier(), importedNames() (+7 more)
 
 ### Community 25 - "extensionHttp.test.ts"
-Cohesion: 0.12
-Nodes (21): BridgeOptions, BridgeRuntime, startBridge(), internalError(), reply(), createExtensionHttp(), detect(), ensureExtension() (+13 more)
+Cohesion: 0.08
+Nodes (26): CONTRACT_CODE, createBrowserChannel(), createExtensionHttp(), detect(), ensureExtension(), exchange(), createWindowChannel(), DETECT_TIMEOUT_MS (+18 more)
 
 ### Community 26 - "background/index.ts"
-Cohesion: 0.11
-Nodes (18): deps, headerRules, pending, ready, sessionRules, ext, APP_ORIGINS, REQUEST_TIMEOUT_MS (+10 more)
+Cohesion: 0.18
+Nodes (11): deps, headerRules, pending, ready, sessionRules, ext, APP_ORIGINS, REQUEST_TIMEOUT_MS (+3 more)
 
 ### Community 27 - "seedDb.cjs"
-Cohesion: 0.04
-Nodes (49): assert, { chromium }, assert, { chromium }, FAKE_COVER_HOSTS, fs, output, path (+41 more)
+Cohesion: 0.03
+Nodes (55): assert, { chromium }, assert, { chromium }, fs, os, output, path (+47 more)
 
 ### Community 28 - "Settings Screen Sections"
 Cohesion: 0.15
@@ -458,12 +452,12 @@ Cohesion: 0.13
 Nodes (14): description, exports, files, license, main, name, private, scripts (+6 more)
 
 ### Community 30 - "PackageInstaller.ts"
-Cohesion: 0.03
-Nodes (88): utf8Encode(), IncompatibleModuleEntry, REPO_INDEX_FORMAT, REPO_INDEX_VERSION, RepoIndex, InstallRequest, ManifestValidateOptions, ManifestValidator (+80 more)
+Cohesion: 0.05
+Nodes (68): fromHex(), toHex(), utf8Decode(), isModuleError(), MODULE_ERROR_CODES, ModuleError, ModuleErrorCode, ModuleManifest (+60 more)
 
 ### Community 31 - "renderGallery.ts"
-Cohesion: 0.13
-Nodes (11): colorNames, COMPONENT_STATES, galleryEntries, GalleryEntry, GalleryKind, radiiNames, spacingNames, typeNames (+3 more)
+Cohesion: 0.09
+Nodes (17): colorNames, COMPONENT_STATES, galleryEntries, GalleryEntry, GalleryKind, radiiNames, spacingNames, typeNames (+9 more)
 
 ### Community 32 - "Library Screen Components"
 Cohesion: 0.18
@@ -477,9 +471,9 @@ Nodes (14): apiVersion, baseUrl, capabilities, entry, id, kinds, lang, minAppVer
 Cohesion: 0.14
 Nodes (13): apiVersion, baseUrl, capabilities, entry, id, kinds, lang, name (+5 more)
 
-### Community 36 - "core/src/index.ts"
-Cohesion: 0.10
-Nodes (15): messageOf(), ReaderErrorAction, readerErrorCode(), reportReaderError(), BackupErrorAction, messageOf(), reportBackupError(), ReaderBoot (+7 more)
+### Community 36 - "web/src/screens/reader/useReader.ts"
+Cohesion: 0.28
+Nodes (9): messageOf(), ReaderErrorAction, readerErrorCode(), reportReaderError(), ReaderBoot, ReaderActions, ReaderReadyView, ReaderView (+1 more)
 
 ### Community 37 - "Detail Screen Components"
 Cohesion: 0.22
@@ -490,32 +484,32 @@ Cohesion: 0.18
 Nodes (11): Add Repository Button (Añadir repositorio), Content Type Filter Chips (Todos, Manga, Manhwa, Cómic), Top Navigation Header (search, notifications, profile), Import Sources Backup Button (Importar respaldo de fuentes .json), Fuentes (Sources/Portals) Screen Mockup, Community Repository Card (Repositorio Comunitario, ACTIVO), JSON Repository Index (repo.ejemplo.org/indice.json), Nido Security Card (Seguridad del Nido) (+3 more)
 
 ### Community 40 - "SqlDriver"
-Cohesion: 0.07
-Nodes (31): FavoriteRecord, FavoriteRow, FolderNameError, removeSeriesFromLibrary(), RemoveSeriesFromLibraryOptions, defaultReaderModeFor(), modoConocido(), MODOS (+23 more)
+Cohesion: 0.04
+Nodes (79): Datos reales, Estructura de una pantalla, Patrón, Plano de pantalla (FB1), Textos y tokens, Verificación con Playwright, readSeries(), ImportBackupOptions (+71 more)
 
 ### Community 41 - "appDatabase.web.ts"
 Cohesion: 0.20
 Nodes (4): expo-asset@~57.0.21, sql.js@1.15.2, expo-asset, sql.js
 
 ### Community 42 - "app/_layout.tsx"
-Cohesion: 0.11
-Nodes (12): expo-font@~57.0.4, RootLayout(), appChallenge, galleryFontSources, BrowserFetchHost(), ChallengeBrowser(), ChallengeBrowserProps, ChallengeHost() (+4 more)
+Cohesion: 0.24
+Nodes (6): RootLayout(), appChallenge, BrowserFetchHost(), ChallengeBrowser(), ChallengeBrowserProps, ChallengeHost()
 
 ### Community 43 - "devDependencies"
 Cohesion: 0.33
 Nodes (6): devDependencies, @react-native/metro-config@0.86.3, @types/react@~19.2.2, vitest@5.0.4, @react-native/metro-config, @types/react
 
-### Community 44 - "mobile/src/screens/discover/DiscoverScreen.tsx"
+### Community 44 - "GalleryScreen"
 Cohesion: 0.07
-Nodes (35): App(), styles, GalleryRoute(), Checkbox(), CheckboxProps, styles, CHECKBOX_SIZE, checkboxStyle() (+27 more)
+Nodes (41): App(), styles, GalleryRoute(), ArtistCard(), DESTINATION_ICONS, settingsCardDividerStyle(), NsfwSwitchRow(), SettingsCard() (+33 more)
 
 ### Community 45 - "ReaderState"
-Cohesion: 0.12
-Nodes (16): ajustarPagina(), MODOS, PAGED_PRELOAD_AHEAD, pageTotalOf(), PageWindow, ReaderChapter, ReaderSnapshot, ReaderState (+8 more)
+Cohesion: 0.06
+Nodes (38): BackupPref, defaultReaderModeFor(), modoConocido(), MODOS, ReaderMode, SeriesPreference, SeriesPrefRow, SeriesPrefs (+30 more)
 
 ### Community 46 - "ModuleApi"
 Cohesion: 0.03
-Nodes (117): script(), dist(), upsertPref(), key(), ReadingSource, replace(), images(), series() (+109 more)
+Nodes (103): script(), dist(), ShellNavigator(), ReadingSource, replace(), sources(), images(), series() (+95 more)
 
 ### Community 47 - "Core Test TypeScript Config"
 Cohesion: 0.20
@@ -583,11 +577,11 @@ Nodes (5): compilerOptions, noEmit, extends, include, ../../tsconfig.base.json
 
 ### Community 63 - "ref_node_fs"
 Cohesion: 0.02
-Nodes (61): galleryStyleLiterals(), StyleLiterals, SAMPLE_TAG_FILTERS, createDebouncer(), Debouncer, SEARCH_DEBOUNCE_MS, useDebouncedValue(), SCREENS (+53 more)
+Nodes (65): galleryStyleLiterals(), StyleLiterals, AppJson, appJson, MOBILE, WEB, SCREENS, EXEMPT (+57 more)
 
 ### Community 65 - "module-sdk/src/index.ts"
-Cohesion: 0.12
-Nodes (16): ValidationIssue, MODULE_SDK_VERSION, MEDIA_KINDS, MODULE_CAPABILITIES, MODULE_RUNTIMES, validateMinAppVersion(), ValidateOptions, validateSemver() (+8 more)
+Cohesion: 0.11
+Nodes (14): ValidationIssue, MODULE_SDK_VERSION, MEDIA_KINDS, MODULE_CAPABILITIES, MODULE_RUNTIMES, validateMinAppVersion(), ValidateOptions, incompatibility() (+6 more)
 
 ### Community 66 - "Components"
 Cohesion: 0.08
@@ -618,72 +612,76 @@ Cohesion: 0.67
 Nodes (3): Package installation flow (SPEC §7.1), Repository index.json format, T13 PackageInstaller task
 
 ### Community 78 - "browserFetch.ts"
-Cohesion: 0.08
-Nodes (31): appBrowserFetch, appClearances, withAppBrowserFallback(), ALLOWED_HEADERS, BROWSER_FETCH_BASE_PATH, BROWSER_FETCH_ENABLED, BROWSER_FETCH_IDLE_MS, BROWSER_FETCH_MAX_BODY (+23 more)
+Cohesion: 0.09
+Nodes (21): withAppBrowserFallback(), ALLOWED_HEADERS, BROWSER_FETCH_BASE_PATH, BROWSER_FETCH_ENABLED, BROWSER_FETCH_IDLE_MS, BROWSER_FETCH_MAX_BODY, BROWSER_FETCH_TIMEOUT_MS, BrowserFetchController (+13 more)
 
 ### Community 81 - "PNG Module Declarations"
 Cohesion: 0.33
 Nodes (5): *.png, *.svg, *.ttf, *.wasm, *.webp
 
-### Community 91 - "web/src/screens/reader/ReaderScreen.tsx"
-Cohesion: 0.10
-Nodes (16): previousUnread(), ReadToggle(), nearestPage(), ReaderPageImage, fetchImageBlob(), imageErrorKey(), ReaderErrorBanner(), ReaderImageView() (+8 more)
+### Community 91 - "web/src/screens/series/SeriesScreen.tsx"
+Cohesion: 0.15
+Nodes (16): ReadToggle(), chapterStateOf(), ChapterStateView, loadSeries(), SeriesProgressView, SeriesServices, setChapterRead(), setPreferredRelease() (+8 more)
 
 ### Community 94 - "discoverData.ts"
-Cohesion: 0.05
-Nodes (26): HttpTiming, moduleHttp(), withTiming(), createSampleDiscoverSource(), getDiscoverModules(), InstalledSourceDeps, LAST_MODULE_SETTING, loadDiscoverData() (+18 more)
+Cohesion: 0.09
+Nodes (19): createSampleDiscoverSource(), getDiscoverModules(), InstalledSourceDeps, LAST_MODULE_SETTING, loadDiscoverData(), loadFromApi(), mountedSamples, mountSample() (+11 more)
 
 ### Community 95 - "backupData.ts"
 Cohesion: 0.05
-Nodes (41): createBackupFiles(), createBackupFiles(), backupFileName(), BackupFiles, PickResult, ShareResult, BackupController, BackupControllerDeps (+33 more)
+Nodes (43): SettingsRoute(), SUPPORTS_APP_UPDATE, createBackupFiles(), createBackupFiles(), backupFileName(), BackupFiles, PickResult, ShareResult (+35 more)
 
 ### Community 96 - "f28Screens.cjs"
 Cohesion: 0.12
 Nodes (16): assert, { chromium }, COLOR_VARS, cors(), crypto, fs, MANIFEST, os (+8 more)
 
+### Community 107 - "config-integration.test.ts"
+Cohesion: 0.33
+Nodes (4): probe(), suffixesFor(), eslint, REPO_ROOT
+
 ### Community 108 - "ui-tokens/src/index.ts"
-Cohesion: 0.05
-Nodes (67): ConfirmSheet(), ConfirmSheetProps, ConfirmActionsLayout, confirmActionsLayout(), ConfirmPresentation, confirmSubjectStyle(), LogEventDetailLine, LogEventRow() (+59 more)
+Cohesion: 0.04
+Nodes (59): DragonTreasure(), DRAGON_TREASURE_HEIGHT, DRAGON_TREASURE_WIDTH, DragonTreasureColors, dragonTreasureColors(), FloatingActionButton(), FloatingActionButtonProps, styles (+51 more)
 
 ### Community 109 - "F28 — Verificación por pantalla (AC-12, parte web/Playwright)"
 Cohesion: 0.25
 Nodes (7): Comprobaciones automáticas de AGENTS.md §5 — todas en verde en las 34 capturas, Cómo se ejecutó, Estado de AC-12, F28 — Verificación por pantalla (AC-12, parte web/Playwright), Lista de 20 segundos (docs/DESIGN_RULES.md §6) — pasada por pantalla, Pantallas comparadas contra su `screen.png`, Rojo → verde durante F28 (los chequeos en rojo cazaron 4 cosas)
 
 ### Community 110 - "useOnboardingData.ts"
-Cohesion: 0.05
-Nodes (47): resolveErrorReporter(), consumeOpenUpdatesRequest(), listeners, requestOpenUpdates(), setUpdateCount(), subscribe(), useOpenUpdatesTick(), useUpdateCount() (+39 more)
+Cohesion: 0.07
+Nodes (42): consumeOpenUpdatesRequest(), listeners, requestOpenUpdates(), setUpdateCount(), subscribe(), useOpenUpdatesTick(), useUpdateCount(), createOnboardingController() (+34 more)
 
 ### Community 111 - "i18n/src/index.ts"
-Cohesion: 0.15
-Nodes (18): sourceFiles(), SRC, keys, Catalog, catalogKeys(), catalogs, defaultLocale, formatDate() (+10 more)
+Cohesion: 0.21
+Nodes (14): Catalog, catalogs, defaultLocale, formatDate(), formatNumber(), getLocale(), interpolate(), LOCALE_TAGS (+6 more)
 
-### Community 112 - "libraryCardStyles.ts"
-Cohesion: 0.15
-Nodes (22): coverKey(), LibraryCard(), LibraryCardProps, styles, LIBRARY_CARD_MIN_WIDTH, LIBRARY_CARD_PROGRESS_HEIGHT, LIBRARY_CARD_TITLE_LINES, libraryCardBadgeStyle() (+14 more)
+### Community 112 - "FocusPressable"
+Cohesion: 0.06
+Nodes (47): Badge(), BadgeProps, styles, BADGE_HEIGHT, badgeColors(), badgeStyle(), BadgeStyleShape, Chip() (+39 more)
 
-### Community 113 - "screens/about/AboutScreen.tsx"
-Cohesion: 0.14
-Nodes (10): INSTALL_PROTECTION_HINT_KEYS, installProtectionHintKey(), READER_MODE_OPTIONS, App(), SocialIcon(), container, AboutScreen(), ArtistCard() (+2 more)
+### Community 113 - "web/src/screens/settings/SettingsScreen.tsx"
+Cohesion: 0.12
+Nodes (14): CodeChipProps, ErrorSeverity, INSTALL_PROTECTION_HINT_KEYS, READER_MODE_OPTIONS, BannerProps, DialogProps, HeaderSearch(), ToastProps (+6 more)
 
-### Community 114 - "FocusPressable"
-Cohesion: 0.17
-Nodes (17): FocusPressable(), ModulePicker(), ModulePickerOption, ModulePickerProps, modulePickerRowStyle(), ModulePickerRowStyleShape, modulePickerRowTextStyle(), modulePickerTitleStyle() (+9 more)
+### Community 114 - "packages_ui_tokens_src_index_touchtarget"
+Cohesion: 0.10
+Nodes (29): Checkbox(), CheckboxProps, styles, CHECKBOX_SIZE, checkboxStyle(), CheckStyleShape, radioStyle(), textFieldColors() (+21 more)
 
 ### Community 115 - "mobile/src/screens/discover/DiscoverScreen.tsx"
-Cohesion: 0.09
-Nodes (50): reportCoverError(), TagFilterSheetProps, DiscoverLoadOptions, DiscoverLoadResult, countActiveFilters(), countHiddenNsfwModules(), DiscoverEntry, DiscoverFilter (+42 more)
+Cohesion: 0.10
+Nodes (40): TagFilterSheetProps, DiscoverLoadOptions, DiscoverLoadResult, resolveDiscoverSource(), countActiveFilters(), countHiddenNsfwModules(), discoverCardMarks(), DiscoverEntry (+32 more)
 
 ### Community 116 - "domainsModel.ts"
-Cohesion: 0.22
-Nodes (11): authorizedHostsFrom(), isValidHost(), PendingHosts, authorizeHosts(), DomainsApi, DomainsState, loadDomains(), revokeHost() (+3 more)
+Cohesion: 0.14
+Nodes (18): authorizedHostsFrom(), createPendingHosts(), read(), update(), isValidHost(), KeyValueStore, MAX_PENDING_HOSTS, PENDING_KEY (+10 more)
 
 ### Community 117 - "readingSource.ts"
-Cohesion: 0.15
-Nodes (9): createSampleMounter(), createReadingSource(), createSampleReadingSource(), ReaderPages, ReadingSourceDeps, SAMPLE_PAGE_ASSETS, seedSample(), clock (+1 more)
+Cohesion: 0.07
+Nodes (19): Listener, PROGRESS_SAVE_DELAY_MS, ReaderControllerOptions, ReaderOpenTarget, createSampleMounter(), createReadingSource(), createSampleReadingSource(), ReaderPages (+11 more)
 
 ### Community 118 - "gate.test.ts"
-Cohesion: 0.27
-Nodes (10): CAPABILITIES, CONTRACT_METHODS, hostFor(), manifest(), mountDeclarative(), mountScriptHtml(), mountScriptJson(), RUNTIMES (+2 more)
+Cohesion: 0.12
+Nodes (23): FakeScriptLoader, ScriptFactory, createModuleApi(), CAPABILITIES, CONTRACT_METHODS, hostFor(), manifest(), mountDeclarative() (+15 more)
 
 ### Community 119 - "env"
 Cohesion: 0.11
@@ -694,52 +692,48 @@ Cohesion: 0.11
 Nodes (17): description, devDependencies, eslint, typescript-eslint, vitest, exports, eslint, typescript-eslint (+9 more)
 
 ### Community 121 - "functionScriptLoader.ts"
-Cohesion: 0.50
-Nodes (8): compileScriptPackage(), importDeclarations(), importsOf(), loadOrder(), visit(), resolveImport(), transformFile(), unsupported()
+Cohesion: 0.28
+Nodes (10): compileScriptPackage(), importDeclarations(), importsOf(), loadOrder(), visit(), resolveImport(), transformFile(), unsupported() (+2 more)
 
-### Community 122 - "[source].tsx"
-Cohesion: 0.07
-Nodes (36): DiagnosticsRoute(), ListContent(), ListRoute(), styles, UnknownList(), coverSource(), SafeScreen(), openResume() (+28 more)
+### Community 122 - "homeData.ts"
+Cohesion: 0.26
+Nodes (7): chapterNumberOf(), loadFolders(), loadHomeData(), loadRecentList(), RECENT_LIST_LIMIT, resolveHomeData(), toProgress()
 
 ### Community 123 - "reportController.ts"
-Cohesion: 0.12
-Nodes (16): APP_LINKS, APP_VERSION, AppLink, REPORT_EMAIL, REPORT_GITHUB_REPO, THIRD_PARTY_CREDITS, ThirdPartyCredit, createReportController() (+8 more)
+Cohesion: 0.17
+Nodes (10): REPORT_EMAIL, REPORT_GITHUB_REPO, createReportController(), IDLE, ReportChannel, ReportControllerDeps, ReportRequest, ReportState (+2 more)
 
-### Community 124 - "ui-tokens/src/index.ts"
+### Community 124 - "GalleryScreen.tsx"
 Cohesion: 0.06
-Nodes (62): AboutRoute(), styles, styles, styles, ChipProps, styles, FilterPatch, KINDS (+54 more)
+Nodes (71): DiagnosticsRoute(), ListContent(), ListRoute(), styles, UnknownList(), styles, SeriesRoute(), styles (+63 more)
 
 ### Community 125 - "webScriptLoader.ts"
-Cohesion: 0.07
-Nodes (32): allImports(), buildLoadOrder(), visit(), packageImports(), resolveImport(), rewriteImports(), ADR-0003, endpoint (+24 more)
+Cohesion: 0.06
+Nodes (29): createInstalledDiscoverSource(), BadgeProps, endpoint, ADR-0003, WorkerPayload, createWebScriptLoader(), toModuleError(), createHandleRegistry() (+21 more)
 
 ### Community 126 - "screens/diagnostics/DiagnosticsScreen.tsx"
-Cohesion: 0.24
+Cohesion: 0.22
 Nodes (14): DiagnosticsScreen(), clock(), confirmClearMessage(), DetailLine, eventDetailLines(), EventGroup, EventLevel, eventLevel() (+6 more)
 
 ### Community 127 - "bridge.ts"
-Cohesion: 0.18
-Nodes (5): BridgeEvent, BridgeWindow, envelope, httpResponse, validRequest
+Cohesion: 0.13
+Nodes (10): BridgeEvent, BridgeOptions, BridgeRuntime, BridgeWindow, startBridge(), internalError(), reply(), envelope (+2 more)
 
-### Community 128 - "migrations.ts"
+### Community 128 - "LogStore.ts"
+Cohesion: 0.07
+Nodes (37): logStore(), createErrorReporter(), createLogStore(), formatLogEntries(), isoDate(), ListOptions, LOG_MAX_ENTRIES, LogExportFormat (+29 more)
+
+### Community 132 - "discoverInstalled.test.ts"
 Cohesion: 0.12
-Nodes (20): Migration, MIGRATIONS, ENSURE_DEFAULT_FOLDERS, INDICES, KV, MIGRATION_1, MIGRATION_2, MIGRATION_3 (+12 more)
-
-### Community 130 - "seriesData.test.ts"
-Cohesion: 0.15
-Nodes (8): ChapterStateView, SeriesProgressView, SeriesServices, WebSeriesData, api, details, pkg(), setup()
-
-### Community 132 - "readerController.ts"
-Cohesion: 0.16
-Nodes (7): Listener, PROGRESS_SAVE_DELAY_MS, ReaderControllerOptions, ReaderOpenTarget, CHAPTERS, clock, controller()
+Nodes (3): ADULTO, APAGADO, INSTALADO
 
 ### Community 133 - "index.tsx"
-Cohesion: 0.15
-Nodes (23): FirstUseOnboarding(), FirstUseRoute(), HomeContent(), HomeRoute(), isTvLike(), styles, WelcomeRoute(), isNativePlatform() (+15 more)
+Cohesion: 0.11
+Nodes (26): FirstUseOnboarding(), FirstUseRoute(), HomeContent(), HomeRoute(), isTvLike(), styles, WelcomeRoute(), isNativePlatform() (+18 more)
 
 ### Community 135 - "metro.config.js"
-Cohesion: 0.18
-Nodes (10): config, { getDefaultConfig }, path, WORKSPACE_PACKAGES, workspaceRoot, expo@~57.0.32, addOkHttpFactory(), { withMainApplication } (+2 more)
+Cohesion: 0.25
+Nodes (7): config, { getDefaultConfig }, path, WORKSPACE_PACKAGES, workspaceRoot, expo@~57.0.32, expo
 
 ### Community 136 - "6. Índice de tareas y checkpoints"
 Cohesion: 0.09
@@ -750,24 +744,24 @@ Cohesion: 0.40
 Nodes (4): `dragon.svg` — portada de ejemplo (fixtures de ficha y lector), Marcadores temporales (`assets/placeholder/`), `page-1.svg`, `page-2.svg`, `page-3.svg` — páginas de ejemplo del lector (F18), Reglas de esta carpeta (SPEC §12)
 
 ### Community 139 - "BottomNav.tsx"
-Cohesion: 0.06
-Nodes (41): BottomNav(), BottomNavProps, styles, FocusRingShape, focusRingStyle(), Header(), BOTTOM_NAV_DESTINATIONS, BottomNavDestination (+33 more)
+Cohesion: 0.07
+Nodes (37): BottomNav(), BottomNavProps, styles, Header(), HeaderProps, styles, BOTTOM_NAV_DESTINATIONS, BottomNavDestination (+29 more)
 
 ### Community 140 - "i18nUsage.test.ts"
 Cohesion: 0.19
 Nodes (8): consumerSourceFiles(), I18N_DIR, isWrittenAsCopy(), OTHER_CONSUMERS, referencedKeys(), sourceFiles(), SRC, usedKeys()
 
 ### Community 141 - "ErrorDialog.tsx"
-Cohesion: 0.09
-Nodes (49): CodeChip(), CodeChipProps, styles, styles, ErrorBanner(), ErrorBannerProps, styles, ErrorDialog() (+41 more)
+Cohesion: 0.07
+Nodes (59): CodeChip(), styles, ConfirmSheet(), ConfirmSheetProps, styles, ConfirmActionsLayout, confirmActionsLayout(), ConfirmPresentation (+51 more)
 
 ### Community 142 - "report.ts"
 Cohesion: 0.17
 Nodes (22): buildErrorReport(), clean(), composeBody(), ErrorReport, ErrorReportInput, fitUrl(), GITHUB_URL_MAX, githubIssueUrl() (+14 more)
 
 ### Community 143 - "saveFolder.ts"
-Cohesion: 0.16
-Nodes (15): SeriesRoute(), SeriesRouteContent(), styles, resolveReadingSource(), clock, createAndSave(), GEMS_OPTION_ID, loadSaveOptions() (+7 more)
+Cohesion: 0.18
+Nodes (9): clock, createAndSave(), GEMS_OPTION_ID, loadSaveOptions(), SaveFolderOption, SaveFolderState, saveInFolder(), clock (+1 more)
 
 ### Community 145 - "complexity.md — Complejidad, modelo y límites de sesión (RyuuNest)"
 Cohesion: 0.22
@@ -778,32 +772,32 @@ Cohesion: 0.22
 Nodes (8): 1. Qué se toma de la plantilla y qué no, 2. Texto, 3. Datos de ejemplo, 4. Alcance de la v1: no se dibuja, 5. Visual, 6. Lista de 20 segundos antes de aprobar una pantalla, 7. Bloque para pegar en Stitch al regenerar pantallas, RyuuNest: reglas de diseño contra el AI-slop
 
 ### Community 147 - "useServices"
-Cohesion: 0.24
-Nodes (8): Banner(), createExtensionStatus(), ExtensionState, ExtensionStatus, useServices(), ExtensionNotice(), extensionNotice, F27 Puente web ↔ extensión `[FE/BE · Alta · N4]`
+Cohesion: 0.22
+Nodes (8): Banner(), createExtensionStatus(), ExtensionState, ExtensionStatus, ExtensionNotice(), extensionNotice, keys, F27 Puente web ↔ extensión `[FE/BE · Alta · N4]`
 
 ### Community 148 - "import.ts"
-Cohesion: 0.09
-Nodes (42): actualizarFavorito(), actualizarLeido(), actualizarPref(), actualizarProgreso(), actualizarSerie(), claveCarpeta(), claveSerie(), Counts (+34 more)
-
-### Community 149 - "packages_ui_tokens_src_index_touchtarget"
 Cohesion: 0.06
-Nodes (41): SettingsRoute(), contentColumnStyle(), ContentColumnStyleShape, settingsCardDividerStyle(), settingsCardStyle(), SettingsCardStyleShape, EmptyState(), FolderCard() (+33 more)
+Nodes (50): createSessionSqlDriver(), upsertPref(), clock, stores(), actualizarFavorito(), actualizarLeido(), actualizarPref(), actualizarProgreso() (+42 more)
 
-### Community 150 - "sites.ts"
-Cohesion: 0.16
-Nodes (23): apiSummary(), createHtmlSite(), createJsonApiSite(), escapeHtml(), htmlListBody(), imageUrlsFor(), jsonDetailBody(), jsonListBody() (+15 more)
+### Community 149 - "FolderCard.tsx"
+Cohesion: 0.22
+Nodes (14): FolderCard(), FolderCardProps, KIND_ICONS, styles, FOLDER_CARD_ICON_SIZE, FolderCardColors, folderCardColors(), folderCardContainer() (+6 more)
 
-### Community 152 - "LogStore.ts"
+### Community 150 - "test-site/src/index.ts"
+Cohesion: 0.06
+Nodes (63): CAPABILITIES, makeDeclarativeApi(), makeHost(), makeScriptApi(), EXAMPLE_DECLARATIVE, listFields, EXAMPLE_SCRIPT_HTML, cronicasDeMoonlit (+55 more)
+
+### Community 152 - "backupController.ts"
 Cohesion: 0.14
-Nodes (16): logStore(), createErrorReporter(), ErrorReporter, createLogStore(), formatLogEntries(), isoDate(), ListOptions, LOG_MAX_ENTRIES (+8 more)
+Nodes (7): reportCoverError(), BackupErrorAction, messageOf(), reportBackupError(), messageOf(), SourcesErrorAction, ErrorReporter
 
 ### Community 153 - "settings/diagnostics/DiagnosticsScreen.tsx"
-Cohesion: 0.15
-Nodes (21): DragonMarker(), colors, EmptyStateProps, styles, colors, ErrorStateProps, styles, colors (+13 more)
+Cohesion: 0.13
+Nodes (20): colors, EmptyStateProps, styles, ErrorBannerProps, ErrorDialogProps, colors, ErrorState(), ErrorStateProps (+12 more)
 
-### Community 154 - "mobile/src/screens/reader/useReader.ts"
-Cohesion: 0.12
-Nodes (25): ReaderRoute(), PageQueue, chapterRowTitle(), savedChapterLabel(), FALLBACK_READER_MODE, modeHint(), READER_MODES, ReaderPagedProps (+17 more)
+### Community 154 - "theme.ts"
+Cohesion: 0.18
+Nodes (12): amatista, brasa, defaultTheme, dragonNight, getTheme(), medianoche, themes, isRecord() (+4 more)
 
 ### Community 155 - "headers.ts"
 Cohesion: 0.21
@@ -814,16 +808,16 @@ Cohesion: 0.57
 Nodes (4): AddRepoLinkRoute(), SourcesRoute(), ADD_REPO_PARAM, addRepoLinkUrl()
 
 ### Community 157 - "OptionsApp.tsx"
-Cohesion: 0.12
-Nodes (19): createChromeDomainsApi(), DomainRow(), DomainRowProps, container, OptionsApp(), BannerProps, Button(), ButtonProps (+11 more)
+Cohesion: 0.11
+Nodes (25): DomainRow(), DomainRowProps, OptionsApp(), Button(), ButtonProps, ButtonVariant, Chip(), ChipProps (+17 more)
 
-### Community 158 - "sourcesData.ts"
-Cohesion: 0.06
-Nodes (29): OFFICIAL_REPO_DISMISSAL_SETTING, OFFICIAL_REPO_URL, RECOMMENDED_URL, REPO_NAME, hasInstalledModule(), isFirstUseData(), ONBOARDING_COMPLETED_SETTING, onboardingModules() (+21 more)
+### Community 158 - "Repo"
+Cohesion: 0.27
+Nodes (4): manifestOf(), Repo, text(), zipOf()
 
 ### Community 159 - "mobile/src/screens/reader/ReaderScreen.tsx"
-Cohesion: 0.12
-Nodes (24): AUTO_NEXT_DELAY_MS, columnWidth(), CONTROLS_HIDE_MS, DEFAULT_PAGE_ASPECT, isAtScrollEnd(), percentOf(), READER_MAX_WIDTH, ReaderSwipeAction (+16 more)
+Cohesion: 0.08
+Nodes (42): ReaderRoute(), AUTO_NEXT_DELAY_MS, columnWidth(), CONTROLS_HIDE_MS, DEFAULT_PAGE_ASPECT, isAtScrollEnd(), percentOf(), READER_MAX_WIDTH (+34 more)
 
 ### Community 160 - "webDatabase.ts"
 Cohesion: 0.14
@@ -831,19 +825,19 @@ Nodes (10): ByteStore, createIdbByteStore(), createMemoryByteStore(), IdbByteSto
 
 ### Community 161 - "mobile/src/screens/library/LibraryScreen.tsx"
 Cohesion: 0.07
-Nodes (62): LibraryRoute(), FilterSheet(), FilterSheetProps, kindLabel(), ManageFoldersSheet(), ManageFoldersSheetProps, NewFolderSheet(), NewFolderSheetProps (+54 more)
+Nodes (61): LibraryRoute(), FilterPatch, FilterSheet(), FilterSheetProps, KINDS, styles, ManageFoldersSheetProps, NewFolderSheet() (+53 more)
 
-### Community 162 - "web/src/components/DragonMarker.tsx"
-Cohesion: 0.31
-Nodes (6): DRAGON_PATH, DRAGON_VIEWBOX, REPO_ROOT, SOURCE_SVG, DragonMarker(), DragonMarkerProps
+### Community 162 - "declarativeConfig.ts"
+Cohesion: 0.16
+Nodes (9): DETAILS_FIELDS, FieldsRule, isTransformName(), isValidRegex(), LIST_FIELDS, LIST_METHODS, MethodName, transformProblem() (+1 more)
 
 ### Community 163 - "extension/package.json"
 Cohesion: 0.07
 Nodes (38): dependencies, lucide-react@1.66.0, react@19.3.1, react-dom@19.3.1, @ryuunest/extension-protocol@workspace:*, @ryuunest/i18n@workspace:*, @ryuunest/ui-tokens@workspace:*, description (+30 more)
 
 ### Community 164 - "ReaderPageImage.tsx"
-Cohesion: 0.24
-Nodes (14): ErrorState(), PAGE_ERROR_MESSAGE_KEYS, PageErrorKind, pageErrorKind(), PageImageRef, PageImageSource, pageImageSource(), PageView (+6 more)
+Cohesion: 0.17
+Nodes (21): PAGE_ERROR_MESSAGE_KEYS, PageErrorKind, pageErrorKind(), PageImageRef, PageImageSource, pageImageSource(), PageView, pageView() (+13 more)
 
 ### Community 165 - "Detailed task list T01–T35 / F01–F28"
 Cohesion: 0.24
@@ -858,32 +852,32 @@ Cohesion: 0.19
 Nodes (23): AckResponse, BodyEncoding, Envelope, ErrorResponse, EXTENSION_ERROR_CODES, ExtensionErrorCode, HTTP_METHODS, HttpMethod (+15 more)
 
 ### Community 168 - "web/src/shell/AppShell.tsx"
-Cohesion: 0.09
-Nodes (14): SocialFallback, HeaderSearch(), FALLBACKS, ABOUT_PATH, DIAGNOSTICS_PATH, discoverSearchPath(), readerPath(), TAB_ROUTES (+6 more)
+Cohesion: 0.08
+Nodes (15): createChromeDomainsApi(), container, SocialFallback, App(), FALLBACKS, SocialIcon(), container, TabIcon (+7 more)
 
 ### Community 169 - "Análisis F33: revisión general UX/UI observable"
 Cohesion: 0.15
 Nodes (12): 1. Alcance y método, 2.1 Respuestas del humano a las preguntas abiertas (2026-11-08), 2.2 Segunda ronda de decisiones del humano (2026-11-08), 2. Decisiones del humano que aplican a este análisis, 3. Qué funciona bien (no tocar), 5. Hallazgos web (Playwright), 6. Diferencias entre web y nativo (paridad), 7.1 Índice de todos los hallazgos por nivel (+4 more)
 
-### Community 170 - "design-md.test.ts"
-Cohesion: 0.11
-Nodes (24): dragonNightColors, ThemeColors, contrastRatio(), hexToRgb(), relativeLuminance(), Rgb, toLinear(), WCAG_AA (+16 more)
+### Community 170 - "themeSchema.ts"
+Cohesion: 0.23
+Nodes (12): contrastRatio(), hexToRgb(), relativeLuminance(), Rgb, toLinear(), WCAG_AA, ColorKey, ColorPair (+4 more)
 
 ### Community 171 - "web/tests/e2e/reader.cjs"
 Cohesion: 0.26
 Nodes (8): output, png, buildCalibrationPng(), chunk(), crc32(), header(), rawPixels(), SIGNATURE
 
-### Community 172 - "diagnostics.cjs"
-Cohesion: 0.12
-Nodes (8): assert, { chromium }, fs, os, output, path, assert, { chromium }
+### Community 172 - "themeSettings.ts"
+Cohesion: 0.22
+Nodes (10): ThemeRowProps, ACTIVE_THEME_SETTING, BUILT_IN, createThemeSettings(), IMPORTED_THEMES_SETTING, readImported(), ThemeEntry, ThemeStore (+2 more)
 
 ### Community 173 - "RyuuNest SPEC (authoritative specification)"
 Cohesion: 0.25
 Nodes (4): Inter font SIL OFL 1.1 license, Manrope font SIL OFL 1.1 license, RyuuNest SPEC (legacy version), RyuuNest SPEC (authoritative specification)
 
 ### Community 174 - "appUpdateRuntime.ts"
-Cohesion: 0.12
-Nodes (21): NoticeToast(), APP_UPDATE_ENABLED_SETTING, AppRelease, AppUpdateDeps, AppUpdateResult, checkAppUpdate(), markAppUpdateNotified(), parseRelease() (+13 more)
+Cohesion: 0.15
+Nodes (11): APP_UPDATE_ENABLED_SETTING, AppUpdateDeps, AppUpdateResult, checkAppUpdate(), markAppUpdateNotified(), parseRelease(), RELEASE_PAGE_PREFIX, RELEASES_API_URL (+3 more)
 
 ### Community 175 - "🎨 Recursos (arte, iconos e ilustraciones)"
 Cohesion: 0.15
@@ -894,40 +888,40 @@ Cohesion: 0.14
 Nodes (8): COLOR_ALIASES, designColors, designMd, designRadii, designSpacing, designTypography, FM, TYPE_ALIASES
 
 ### Community 177 - "settings/about/AboutScreen.tsx"
-Cohesion: 0.05
-Nodes (50): Artist, ArtistLink, ARTISTS, safeLinks(), NETWORKS, SOCIAL_NETWORKS, SocialNetwork, SocialNetworkInfo (+42 more)
+Cohesion: 0.06
+Nodes (35): Artist, ArtistLink, ARTISTS, safeLinks(), NETWORKS, SOCIAL_NETWORKS, SocialNetwork, SocialNetworkInfo (+27 more)
 
 ### Community 178 - "README.md"
-Cohesion: 0.29
+Cohesion: 0.25
 Nodes (3): F102 · Instalar RyuuNest en iPhone sin App Store, Hechos, Opciones
 
 ### Community 179 - "🗂️ General (abarca varias secciones o ninguna)"
-Cohesion: 0.14
-Nodes (14): 🚩 Checkpoints `[Ops · Baja · N1]`, F28 Playwright por pantalla + `DIFFS.md` + lista de 20 s (AC-12) — restante `[FE/QA · Baja · N2]` 🧍, F37 Repetir F32 en la MiBox 4 y el POCO F5 Pro `[FE/QA · Baja · N2]` 🧍, G3 Medidas con APK compilado `[Ops · Baja · N2]` 🧍, G4 Proceso y limpieza `[Ops · Baja · N1]` 🧍, G5 Manejador del enlace `ryuunest://add-repo` `[FE · Intermedia · N3]` (de T33), G6 OkHttp con ping y pausa por módulo `[BE · Alta · N4]` (PR #166 → `feature/general-lote`; Models PR #17), 🗂️ General (abarca varias secciones o ninguna) (+6 more)
+Cohesion: 0.03
+Nodes (62): Builds, Diseño corto: proceso, builds por versión y manual en el README, Enfoques (builds), G2, G4, V2, No objetivos, README, Scrum (solo creación de tareas), ModulePaging (+54 more)
 
 ### Community 180 - "mobile/src/screens/settings/useSettingsData.ts"
-Cohesion: 0.06
-Nodes (40): ThemeRowProps, openAppDatabase(), clearImageCache(), createAppSecureLock(), createSampleSettingsService(), createSettingsService(), DEFAULT_LANGUAGE, DEFAULT_READER_MODE (+32 more)
+Cohesion: 0.08
+Nodes (22): clearImageCache(), createAppSecureLock(), createSampleSettingsService(), createSettingsService(), DEFAULT_LANGUAGE, DEFAULT_READER_MODE, SettingsListener, SettingsService (+14 more)
 
 ### Community 181 - "tokensCssPlugin.ts"
-Cohesion: 0.14
-Nodes (16): at(), logger, srcAlias(), @vitejs/plugin-react@6.1.2, emitTokensCss(), kebab(), TOKENS_CSS_ID, tokensCssPlugin() (+8 more)
+Cohesion: 0.16
+Nodes (12): at(), logger, srcAlias(), @vitejs/plugin-react@6.1.2, emitTokensCss(), kebab(), TOKENS_CSS_ID, tokensCssPlugin() (+4 more)
 
 ### Community 182 - "docs/ASSETS.md: registro de recursos de terceros"
 Cohesion: 0.33
 Nodes (6): Cómo registrar un recurso nuevo, docs/ASSETS.md: registro de recursos de terceros, Fuentes, Iconos, Imágenes y marcadores temporales, Reglas
 
 ### Community 183 - "web/package.json"
-Cohesion: 0.05
-Nodes (50): dependencies, fflate@^0.8.3, lucide-react@1.66.0, react@19.3.1, react-dom@19.3.1, react-router@8.5.1, @ryuunest/core@workspace:*, @ryuunest/extension-protocol@workspace:* (+42 more)
+Cohesion: 0.08
+Nodes (32): dependencies, fflate@^0.8.3, lucide-react@1.66.0, react@19.3.1, react-dom@19.3.1, react-router@8.5.1, @ryuunest/core@workspace:*, @ryuunest/extension-protocol@workspace:* (+24 more)
 
 ### Community 184 - "useReaderPrefetch.ts"
-Cohesion: 0.25
-Nodes (14): batchOf(), batchPages(), memoryCap(), NEXT_CHAPTER_PRELOAD, nextChapterPreload(), PAGE_QUEUE, PRELOAD_BATCH, READER_IMAGE_BUDGET_MB (+6 more)
+Cohesion: 0.15
+Nodes (23): Calibration Page Gradient Image, Full-Screen Color Gradient Calibration Pattern, capFor(), clampCount(), decodedBytes(), toMB(), ImageCapPanel(), step() (+15 more)
 
-### Community 185 - "extensionHttp.ts"
-Cohesion: 0.10
-Nodes (11): CONTRACT_CODE, createBrowserChannel(), createWindowChannel(), DETECT_TIMEOUT_MS, ExtensionFailure, ExtensionHttp, REQUEST_TIMEOUT_MS, toHttpResponse() (+3 more)
+### Community 185 - "BrowserFetchHost.native.tsx"
+Cohesion: 0.26
+Nodes (9): appBrowserFetch, fetchScript(), parseTitle(), BrowserFetchHost(), OriginView(), styles, ChallengeBrowser(), allowsNavigation() (+1 more)
 
 ### Community 186 - "RyuuNest"
 Cohesion: 0.17
@@ -947,19 +941,19 @@ Nodes (40): assert, { chromium }, assert, { chromium }, routes, assert, brokenMa
 
 ### Community 190 - "web/src/screens/series/SeriesScreen.tsx"
 Cohesion: 0.09
-Nodes (25): createInstalledDiscoverSource(), DiscoverReady, CONTENT_VISIBLE_SETTING, Chip(), ChipProps, CoverCard(), DragonTreasure(), EmptyState() (+17 more)
+Nodes (20): DRAGON_PATH, DRAGON_VIEWBOX, CONTENT_VISIBLE_SETTING, REPO_ROOT, SOURCE_SVG, CoverCard(), DragonMarkerProps, DragonTreasure() (+12 more)
 
-### Community 192 - "harness.ts"
-Cohesion: 0.29
-Nodes (10): assertDetails(), assertImageHeaders(), assertImages(), assertPage(), checkListing(), ContractError, ContractHarnessOptions, ContractReport (+2 more)
+### Community 192 - "devDependencies"
+Cohesion: 0.17
+Nodes (12): devDependencies, @types/react@~19.2.2, @types/react-dom@~19.2.0, @types/sql.js@1.4.11, typescript@~6.0.3, vite@8.3.5, vitest@5.0.4, @types/react (+4 more)
 
 ### Community 193 - "steps"
 Cohesion: 0.11
 Nodes (17): runs-on, steps, CI, jobs, ci, name, on, pull_request (+9 more)
 
 ### Community 194 - "ChapterRow.tsx"
-Cohesion: 0.05
-Nodes (55): Badge(), BadgeProps, styles, BADGE_HEIGHT, badgeColors(), badgeStyle(), BadgeStyleShape, ChapterRow() (+47 more)
+Cohesion: 0.08
+Nodes (31): ChapterRow(), ChapterRowProps, styles, CHAPTER_ROW_MIN_HEIGHT, ChapterRowColors, chapterRowColors(), chapterRowStyle(), ChapterRowStyleShape (+23 more)
 
 ### Community 196 - "i18n/tsconfig.json"
 Cohesion: 0.25
@@ -971,11 +965,11 @@ Nodes (6): compilerOptions, noEmit, resolveJsonModule, extends, include, ../../t
 
 ### Community 200 - "handler.ts"
 Cohesion: 0.13
-Nodes (13): failure(), FetchFn, FetchInit, FetchResponseLike, handleHttp(), handleMessage(), HandlerDeps, Sender (+5 more)
+Nodes (14): failure(), FetchFn, FetchInit, FetchResponseLike, handleHttp(), handleMessage(), HandlerDeps, Sender (+6 more)
 
 ### Community 201 - "declarativeConfig.ts"
-Cohesion: 0.14
-Nodes (34): R2. Formato declarativo cerrado y comprobable, DETAILS_FIELDS, FieldsRule, isTransformName(), isValidRegex(), LIST_FIELDS, LIST_METHODS, MethodName (+26 more)
+Cohesion: 0.23
+Nodes (26): requireString(), validateDeclarativeConfig(), validateDetails(), validateField(), validateFields(), validateList(), validatePages(), validateTemplate() (+18 more)
 
 ### Community 202 - "createPageQueue"
 Cohesion: 0.27
@@ -997,9 +991,9 @@ Nodes (14): dist, findChromium(), PNG, setup(), startServer(), shots, fs, http (
 Cohesion: 0.33
 Nodes (5): Compilar y cargar, Comprobaciones, Extensión de RyuuNest (F26), Pendiente, Usarla
 
-### Community 209 - "ImageCapPanel.tsx"
-Cohesion: 0.35
-Nodes (9): Calibration Page Gradient Image, Full-Screen Color Gradient Calibration Pattern, capFor(), clampCount(), decodedBytes(), toMB(), ImageCapPanel(), step() (+1 more)
+### Community 209 - "layout.ts"
+Cohesion: 0.33
+Nodes (9): DensityName, ColumnRange, DensityLayout, layouts, ScreenLayout, scaleSize(), scaleStyle(), scaleTypography() (+1 more)
 
 ### Community 210 - "compilerOptions"
 Cohesion: 0.12
@@ -1013,17 +1007,17 @@ Nodes (11): pageAspect(), anchorDelta(), createScrollAnchor(), pageAtOffset(), p
 Cohesion: 0.13
 Nodes (14): description, exports, files, license, main, name, private, scripts (+6 more)
 
-### Community 215 - "script.contract.test.ts"
-Cohesion: 0.20
-Nodes (9): CAPABILITIES, makeDeclarativeApi(), makeHost(), makeScriptApi(), EXAMPLE_DECLARATIVE, listFields, EXAMPLE_SCRIPT_HTML, HTML_SELECTORS (+1 more)
+### Community 215 - "openResume.ts"
+Cohesion: 0.25
+Nodes (8): openResume(), ResumeRoute, resumeRoutes(), ResumeTarget, item, READER, SERIES, F80 Guarida: «Lecturas recientes» desde el historial de series `[FE · Baja · N2]`
 
 ### Community 216 - "CLAUDE.md — RyuuNest"
 Cohesion: 0.15
 Nodes (12): 0. Autoridad, alcance y dudas, 1. Inicio de sesión, 2. TDD y verificación, 3. Código y UI, 4. Graphify, 5. docs/MEMORY.md, 6. Git, 7. Cierre (+4 more)
 
-### Community 217 - "harness.test.ts"
-Cohesion: 0.23
-Nodes (6): createEstimatingApi(), createFixtureApi(), fixtureSeries(), slicePage(), toDetails(), toSummary()
+### Community 217 - "sourceGuards.test.mjs"
+Cohesion: 0.20
+Nodes (6): sourceFiles(), SRC, ROOT, sourceFiles(), SRC, catalogKeys()
 
 ### Community 218 - "Plan de Implementación: RyuuNest — Parte 1 (Back-end / Núcleo)"
 Cohesion: 0.18
@@ -1033,61 +1027,57 @@ Nodes (11): 10. Verificación del propio plan, 1. Resumen, 2. Alcance de la Part
 Cohesion: 0.18
 Nodes (11): ✅ Checkpoint P-A (tras F01–F10), ✅ Checkpoint P-B (tras F11–F21), ✅ Checkpoint P-C (tras F22–F23), ✅ Checkpoint P-D (tras F24–F27), ✅ Checkpoint P-E — Fin de la Parte 2, Fase 6a — Sistema de diseño, Fase 6b — Interfaz móvil, Fase 7 — TV (+3 more)
 
-### Community 222 - "appIcons.test.ts"
-Cohesion: 0.33
-Nodes (4): AppJson, appJson, MOBILE, WEB
-
 ### Community 225 - "mobile/src/components/HoldToConfirm.tsx"
 Cohesion: 0.25
 Nodes (10): HoldToConfirm(), HoldToConfirmProps, styles, HOLD_DURATION_MS, holdFillScale(), holdToConfirmStyle(), HoldToConfirmStyleShape, holdToConfirmTextColor() (+2 more)
 
-### Community 226 - "F34.3 — Menores y verificación (web y nativo)"
-Cohesion: 0.50
-Nodes (3): F34.3 — Menores y verificación (web y nativo), Lista de 20 segundos (`docs/DESIGN_RULES.md` §6) — pantallas tocadas: Biblioteca, Fuentes, barra de pestañas web, Ajustes (interruptor), galería, Qué se midió y cómo
+### Community 226 - "layoutForWidth"
+Cohesion: 0.24
+Nodes (8): libraryColumnsFor(), Defectos de 273 px (corregidos en esta tarea), F34.3 — Menores y verificación (web y nativo), Lista de 20 segundos (`docs/DESIGN_RULES.md` §6) — pantallas tocadas: Biblioteca, Fuentes, barra de pestañas web, Ajustes (interruptor), galería, gridMaxWidth, densityLayout(), layoutForWidth(), Task F04: Escala y layout por densidad
 
 ### Community 227 - "extension-protocol/tsconfig.json"
 Cohesion: 0.25
 Nodes (7): compilerOptions, lib, outDir, rootDir, extends, include, ../../tsconfig.base.json
 
 ### Community 228 - "discover.tsx"
-Cohesion: 0.26
-Nodes (13): DiscoverRoute(), retryWithChallenge(), HeaderModuleSwitcher(), clearModuleSwitcher(), emit(), getModuleSwitcher(), listeners, ModuleSwitcherState (+5 more)
+Cohesion: 0.22
+Nodes (15): DiscoverRoute(), retryWithChallenge(), resolveErrorReporter(), HeaderModuleSwitcher(), clearModuleSwitcher(), emit(), getModuleSwitcher(), listeners (+7 more)
 
 ### Community 229 - "extension-protocol/tsconfig.test.json"
 Cohesion: 0.29
 Nodes (6): compilerOptions, lib, noEmit, extends, include, ../../tsconfig.base.json
 
-### Community 231 - "mobile/src/screens/sources/SourcesScreen.tsx"
-Cohesion: 0.11
-Nodes (32): clone(), SAMPLE_SHA256, SourceModule, SourcesData, SourcesUpdateResult, EMPTY_SOURCES_DATA, filterSourceModules(), kindFilterCounts() (+24 more)
+### Community 231 - "sourcesFixtures.ts"
+Cohesion: 0.15
+Nodes (17): hasInstalledModule(), isFirstUseData(), ONBOARDING_COMPLETED_SETTING, onboardingModules(), onboardingProgress, shouldShowOnboarding(), SAMPLE_SHA256, SourcesData (+9 more)
 
-### Community 232 - "🧭 Aventuras (Descubrir)"
-Cohesion: 0.20
-Nodes (10): 🧭 Aventuras (Descubrir), F41 Descubrir y ficha en la web: portada y sinopsis (propuesta de F33, sin aprobar) `[FE · Intermedia · N3]`, F84 Explorar catálogo con scroll infinito `[FE · Intermedia · N3]`, F85 «Más reciente» y «Popular» con scroll infinito en vez de carrusel `[FE · Intermedia · N3]`, F86 Propuesta UX de búsqueda y filtros (revisión de diseño) `[Diseño · Intermedia · N3]` 🧍, F87 Filtros desplegables con casillas, declarados por el módulo `[FE · Alta · N4]`, F88 Reubicar el selector de servidor/módulo en Aventuras `[FE · Baja · N2]`, F95 Ficha: botón «Guardar» (corazón) guarda en la carpeta por defecto `[FE/BE · Intermedia · N3]` (+2 more)
+### Community 232 - "colors.ts"
+Cohesion: 0.42
+Nodes (5): useAppTheme(), applyTheme(), getThemeVersion(), dragonNightColors, ThemeColors
 
 ### Community 233 - ".mcp.json"
 Cohesion: 0.40
 Nodes (4): agent-device, graphify-mcp, agent-device, graphify
 
-### Community 234 - "onboarding.cjs"
-Cohesion: 0.33
-Nodes (4): assert, { chromium }, fs, path
+### Community 234 - "moduleGraph.ts"
+Cohesion: 0.38
+Nodes (8): allImports(), buildLoadOrder(), visit(), packageImports(), resolveImport(), rewriteImports(), ADR-0003, ./lazy.js
 
-### Community 235 - "seriesFixtures.ts"
+### Community 235 - "appUpdateRuntime.ts"
+Cohesion: 0.42
+Nodes (7): UpdateCheckStatus, APP_VERSION, checkForAppUpdate(), isAutoCheckEnabled(), setAutoCheckEnabled(), store, UpdateSettings()
+
+### Community 236 - "3. Decisiones vigentes (resumen; detalle en el archivo)"
 Cohesion: 0.22
-Nodes (4): sampleSeriesView(), SeriesViewData, SeriesProgress, SeriesScreenProps
-
-### Community 236 - "installedMounter.ts"
-Cohesion: 0.12
-Nodes (19): setup(), 1. Estado (2026-11-27), 2. Hitos importantes, 4. Pendientes y preguntas abiertas, 5. Avisos operativos, docs/MEMORY.md: RyuuNest, fromHex(), toHex() (+11 more)
+Nodes (9): addOkHttpFactory(), { withMainApplication }, withOkHttpPing(), 1. Estado (2026-11-27), 2. Hitos importantes, 3. Decisiones vigentes (resumen; detalle en el archivo), 4. Pendientes y preguntas abiertas, 5. Avisos operativos (+1 more)
 
 ### Community 237 - "pnpm-workspace.yaml"
 Cohesion: 0.40
 Nodes (4): minimumReleaseAgeExclude, packages, patchedDependencies, @react-native-cookies/cookies@6.2.1
 
 ### Community 238 - "2. Hitos"
-Cohesion: 0.03
-Nodes (61): RFC-6265, Contexto, Cómo se obtuvo la evidencia, Límites conocidos que no bloquean (van a otras tareas), R4. Contrato escrito y comprobado en ejecución, Uso real de la API (tres módulos publicados), HostRequestInit, HostResponse (+53 more)
+Cohesion: 0.05
+Nodes (39): RFC-6265, ExportBackupOptions, utf8Encode(), ChallengeBrowser, ChallengeSolution, Clearance, CLEARANCE_FALLBACK_TTL_MS, ClearanceStore (+31 more)
 
 ### Community 240 - "mobile/tests/fonts.test.ts"
 Cohesion: 0.32
@@ -1101,37 +1091,37 @@ Nodes (5): assert, { chromium }, fs, output, path
 Cohesion: 0.22
 Nodes (8): compilerOptions, lib, noEmit, paths, extends, include, ../../tsconfig.base.json, @ryuunest/core
 
-### Community 243 - "🚪 Portales (Fuentes y módulos)"
-Cohesion: 0.18
-Nodes (10): F45 Avisos NSFW y primer uso sin jerga (propuesta de F33, sin aprobar) `[FE · Intermedia · N3]`, F61 Etiqueta visual de módulos incompatibles `[FE · Baja · N2]`, F63 F16 en el dispositivo: repo real, módulo declarativo y `script` `[Ops · Baja · N2]` 🧍, F64 Revisión de `RyuuNest-Models` `[Ops · Baja · N1]` 🧍, F98 NSFW con borde naranja en los servidores de Portales `[FE · Baja · N2]` (opcional), F99 Avisar de versiones nuevas de un módulo y recomendar actualizar `[FE · Intermedia · N3]`, 🚪 Portales (Fuentes y módulos), T42 YupManga: el «reto del lector» cambió de formato `[Ops · Intermedia · N3]` 🧍 (+2 more)
+### Community 243 - "2. Hitos"
+Cohesion: 0.06
+Nodes (31): key(), isUpdateAvailable(), Contexto, Cómo se obtuvo la evidencia, Límites conocidos que no bloquean (van a otras tareas), R4. Contrato escrito y comprobado en ejecución, Uso real de la API (tres módulos publicados), 2. Hitos (+23 more)
 
-### Community 244 - "jsonApi.contract.test.ts"
-Cohesion: 0.25
-Nodes (8): StubHttpRoute, CAPABILITIES, fixture(), FIXTURES, HERE, jsonApiRoutes(), EXAMPLE_SCRIPT_ENTRY, EXAMPLE_SCRIPT_JSON
+### Community 244 - "DiscoverReady"
+Cohesion: 0.31
+Nodes (9): visibleDiscoverEntries(), visibleDiscoverFilters(), CatalogFooter(), CatalogRow(), chunk(), CoverGrid(), DiscoverCard(), DiscoverReady() (+1 more)
 
-### Community 245 - "todo.md — RyuuNest (solo pendientes) · 2026-11-12"
-Cohesion: 0.22
-Nodes (8): 🚩 Checkpoint P-D `[Ops · Baja · N1]`, Cómo está organizado este archivo (Regla 15 de `AGENTS.md`), F26/F27 Extensión y puente — restos `[FE/BE · Baja · N2]`, Poda del 2026-11-27: copia íntegra de `tasks/todo.md` antes de la limpieza, 💡 Sugerencias (no bloqueantes), todo.md — RyuuNest (solo pendientes) · 2026-11-12, Verificado en el POCO con la APK 1.0.0 nueva (2026-11-28, release v1.0.0), 🌐 Web y extensión
+### Community 245 - "listSources.ts"
+Cohesion: 0.31
+Nodes (7): LoadHomeOptions, HomeProgress, ListScreenProps, LIST_SOURCES, ListSource, ListSourceId, listSourceOf()
 
 ### Community 246 - "tarea.yml"
 Cohesion: 0.15
 Nodes (12): description, label, body, attributes, id, type, validations, description (+4 more)
 
-### Community 247 - "📖 Lector y ficha (relacionadas con Aventuras y Tesoros)"
+### Community 247 - "themes.cjs"
 Cohesion: 0.22
-Nodes (9): F17 Cierre de la ficha de serie `[FE · Baja · N2]`, F23 Lector para TV (D-pad) `[FE · Alta · N4]`, F36 Detalle de error en el S25 `[FE · Baja · N2]` 🧍, F39 Equivalencias web de los arreglos de F32 `[FE · Baja · N2]`, F43 Lector, Diagnóstico y escritorio (propuesta de F33, sin aprobar) `[FE · Intermedia · N3]`, F51 Lector en cascada (webtoon): deslizar, pellizcar para zoom y barras que se ocultan a los 3 s `[FE · Alta · N4]`, Hallazgo (2026-11-21) · plural en carpetas de Tesoros `[FE · Baja · N1]`, 🧍 Lector en el POCO (F18/F19) `[FE · Baja · N2]` (+1 more)
+Nodes (8): assert, { chromium }, DRAGON, fs, os, output, path, theme()
 
 ### Community 248 - "buttonStyles.ts"
 Cohesion: 0.11
-Nodes (22): Button(), ButtonProps, BUTTON_MIN_HEIGHT, buttonColors(), ButtonState, buttonStyle(), ButtonStyleShape, buttonTextColor() (+14 more)
+Nodes (23): Button(), ButtonProps, styles, BUTTON_MIN_HEIGHT, buttonColors(), ButtonState, buttonStyle(), ButtonStyleShape (+15 more)
 
-### Community 249 - "appServices.ts"
-Cohesion: 0.06
-Nodes (10): resolveErrorLog(), OpenWebServicesOptions, WebServices, ExtensionHttpOptions, ExtensionStatusStore, validEntry, validIndex, makeRegistry() (+2 more)
+### Community 249 - "sourcesData.ts"
+Cohesion: 0.04
+Nodes (24): OFFICIAL_REPO_DISMISSAL_SETTING, OFFICIAL_REPO_URL, RECOMMENDED_URL, REPO_NAME, DEFAULT_READER_MODE_SETTING, LANGUAGE_SETTING, READER_MODES, SettingsServiceDeps (+16 more)
 
 ### Community 250 - "exampleScript.ts"
-Cohesion: 0.20
-Nodes (15): attrIn(), attrOf(), createExampleScript(), createHtmlApi(), createJsonApi(), describe(), ExampleScriptSite, lastSegment() (+7 more)
+Cohesion: 0.12
+Nodes (24): StubHttpRoute, CAPABILITIES, fixture(), FIXTURES, HERE, jsonApiRoutes(), makeJsonApi(), attrIn() (+16 more)
 
 ### Community 251 - "web-db/tsconfig.json"
 Cohesion: 0.25
@@ -1147,11 +1137,11 @@ Nodes (11): label, body, attributes, id, type, validations, description, labels 
 
 ### Community 254 - "typography.ts"
 Cohesion: 0.46
-Nodes (4): FontFile, fontLicenses, FontFamily, fonts
+Nodes (4): fontFiles, fontLicenses, FontFamily, fonts
 
 ### Community 255 - "sessionSqlDriver.ts"
-Cohesion: 0.12
-Nodes (8): expo-sqlite@~57.0.4, open(), createExpoSqlDriver(), ExpoDatabaseLike, NO_CHANGES, ONE_CHANGE, Call, expo-sqlite
+Cohesion: 0.10
+Nodes (11): expo-sqlite@~57.0.4, open(), createExpoSqlDriver(), ExpoDatabaseLike, NO_CHANGES, ONE_CHANGE, loadAllEntries(), loadLibraryData() (+3 more)
 
 ### Community 256 - "forgetCookies"
 Cohesion: 0.47
@@ -1170,8 +1160,8 @@ Cohesion: 0.40
 Nodes (4): Licencia del arte de RyuuNest, Nombre y logo, Qué arte cubre, Si reutilizas el código
 
 ### Community 261 - "Storage"
-Cohesion: 0.06
-Nodes (35): readModules(), readRepos(), InstallConfirmation, InstallFlow, InstallFlowOptions, UpdateConfirmation, InstalledPackage, moduleKey() (+27 more)
+Cohesion: 0.05
+Nodes (35): InstallConfirmation, InstallFlow, InstallFlowOptions, InstallPreview, UpdateConfirmation, InstalledPackage, moduleKey(), confirmationReasons() (+27 more)
 
 ### Community 262 - "body.ts"
 Cohesion: 0.38
@@ -1185,49 +1175,73 @@ Nodes (6): dir, OWN_RING, PENDING, raw, rawPressableFiles(), WRAPPER
 Cohesion: 0.52
 Nodes (5): createCatalogPager(), mergeCatalogPage(), DiscoverPage, entry(), page()
 
-### Community 268 - "sources"
-Cohesion: 0.40
-Nodes (4): EXEMPT, sources(), SRC, F42 Portales y Ajustes: permisos y «disponibles» (propuesta de F33, sin aprobar) `[FE · Intermedia · N3]`
+### Community 265 - "UpdateNotices.tsx"
+Cohesion: 0.43
+Nodes (6): NoticeToast(), AppRelease, rememberNotified(), pickNotice(), UpdateNotice, UpdateNotices()
 
-### Community 270 - "SeriesStore.ts"
-Cohesion: 0.06
-Nodes (45): readSeries(), MediaKind, SeriesStatus, browseLibrary(), buildLibraryQuery(), claveDe(), LibraryEntry, LibraryFilter (+37 more)
+### Community 268 - "homeFixtures.ts"
+Cohesion: 0.32
+Nodes (6): EMPTY_HOME_DATA, HomeData, HomeFolder, SAMPLE_HOME_DATA, HomeScreenProps, HomeLoad
+
+### Community 269 - "appInfo.ts"
+Cohesion: 0.29
+Nodes (5): APP_LINKS, APP_VERSION, AppLink, THIRD_PARTY_CREDITS, ThirdPartyCredit
+
+### Community 270 - "🏠 Guarida (Inicio)"
+Cohesion: 0.25
+Nodes (8): F34 Inicio al 200 % del texto del sistema `[FE · Intermedia · N3]`, F40 Estado vacío propio de Inicio y paridad web/nativo (propuesta de F33, sin aprobar) `[FE · Baja · N2]`, F46 Inicio (Guarida) con datos reales locales `[FE · Intermedia · N3]`, F76 Inicio: «Continuar leyendo» con progreso real en el borde de la tarjeta `[FE · Baja · N2]`, F79 Guarida: «Continuar aventura» con datos reales y «Reanudar» exacto `[FE · Intermedia · N3]`, F81 Guarida: «Tesoros guardados» solo con las 3 carpetas con más series `[FE · Baja · N2]`, 🏠 Guarida (Inicio), QAw2 Ruta Inicio: vacío → instalar → leer → continuar leyendo `[FE/QA · Intermedia · N3]`
 
 ### Community 271 - "index.js"
 Cohesion: 0.14
 Nodes (10): eslint@^10.12.0, eslint, ALLOWED_COLOR_KEYWORDS, ALLOWED_NUMBERS, COLOR_KEYS, MEASURE_KEYS, noDesignLiterals, noRawFontFamily (+2 more)
 
+### Community 272 - "adaptiveIcon"
+Cohesion: 0.29
+Nodes (7): backgroundColor, foregroundImage, monochromeImage, adaptiveIcon, package, predictiveBackGestureEnabled, android
+
 ### Community 274 - "scripts"
 Cohesion: 0.25
 Nodes (8): scripts, build, format, format:check, lint, release, test, typecheck
+
+### Community 275 - "packages_core_src_index_http"
+Cohesion: 0.48
+Nodes (3): HttpTiming, moduleHttp(), withTiming()
+
+### Community 276 - "ports/fetchHttp.ts"
+Cohesion: 0.38
+Nodes (3): FetchInitLike, FetchLike, FetchResponseLike
 
 ### Community 277 - "build.mjs"
 Cohesion: 0.29
 Nodes (7): alias, at(), manifest, missing, referenced, root, shared
 
-### Community 278 - "declarativeConfig.test.ts"
-Cohesion: 0.11
-Nodes (14): Builds, Diseño corto: proceso, builds por versión y manual en el README, Enfoques (builds), G2, G4, V2, No objetivos, README, Scrum (solo creación de tareas), Config (+6 more)
+### Community 278 - "cli.test.ts"
+Cohesion: 0.10
+Nodes (5): makeApi(), TestIo, Config, TEMPLATE, ADR-0003
 
 ### Community 279 - "platformImports.test.ts"
 Cohesion: 0.29
-Nodes (4): describePlatformIssue(), SourceTree, BROKEN, FIXED
+Nodes (6): describePlatformIssue(), findPlatformImportIssues(), resolveForPlatform(), SourceTree, BROKEN, FIXED
 
-### Community 282 - "test-site/src/index.ts"
-Cohesion: 0.15
-Nodes (19): cronicasDeMoonlit, dracoDeJade, dragonDeCeniza, findChapter(), findSeries(), FIXTURE_DEFAULTS, FIXTURE_SERIES, FixtureChapter (+11 more)
+### Community 280 - "debounce.ts"
+Cohesion: 0.47
+Nodes (4): createDebouncer(), Debouncer, SEARCH_DEBOUNCE_MS, useDebouncedValue()
+
+### Community 281 - "scripts"
+Cohesion: 0.33
+Nodes (6): scripts, build, dev, preview, test, typecheck
+
+### Community 282 - "extra"
+Cohesion: 0.50
+Nodes (4): projectId, extra, eas, router
 
 ### Community 283 - "DiscoverDataSource"
 Cohesion: 0.22
 Nodes (4): DiscoverDataSource, DiscoverModule, Boot, DiscoverDataDeps
 
-### Community 285 - "deviceSecureLock.ts"
-Cohesion: 0.43
-Nodes (3): createDeviceSecureLock(), LocalAuthLike, createAppSecureLock()
-
 ### Community 292 - "challengeController.ts"
-Cohesion: 0.08
-Nodes (13): ChallengeController, ChallengeControllerDeps, ChallengeState, createChallengeController(), IDLE, createAppClearanceStore(), createAppClearanceStore(), createSecureClearanceStore() (+5 more)
+Cohesion: 0.05
+Nodes (22): appClearances, openAppDatabase(), ChallengeController, ChallengeControllerDeps, ChallengeState, createChallengeController(), IDLE, createAppClearanceStore() (+14 more)
 
 ## Ambiguous Edges - Review These
 - `Tipo and Portal Advanced Filter Dropdowns` → `SFW Content Safety Toggle Badge`  [AMBIGUOUS]
@@ -1238,21 +1252,21 @@ Nodes (13): ChallengeController, ChallengeControllerDeps, ChallengeState, create
 ## Knowledge Gaps
 - **124 isolated node(s):** `fflate`, `@noble/hashes`, `@ryuunest/core`, `@ryuunest/test-site`, `@types/node` (+119 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2289 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **73 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **62 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `ref_node_fs` to `export.ts`, `ModuleError`, `Lint and Package Config`, `seriesFixtures.ts`, `layout.ts`, `mobile/package.json`, `types.ts`, `background/index.ts`, `PackageInstaller.ts`, `renderGallery.ts`, `core/src/index.ts`, `SqlDriver`, `app/_layout.tsx`, `devDependencies`, `mobile/src/screens/discover/DiscoverScreen.tsx`, `release.mjs`, `browserFetch.ts`, `web/src/screens/reader/ReaderScreen.tsx`, `discoverData.ts`, `backupData.ts`, `ui-tokens/src/index.ts`, `useOnboardingData.ts`, `i18n/src/index.ts`, `libraryCardStyles.ts`, `screens/about/AboutScreen.tsx`, `FocusPressable`, `mobile/src/screens/discover/DiscoverScreen.tsx`, `readingSource.ts`, `[source].tsx`, `reportController.ts`, `ui-tokens/src/index.ts`, `screens/diagnostics/DiagnosticsScreen.tsx`, `migrations.ts`, `seriesData.test.ts`, `readerController.ts`, `BottomNav.tsx`, `i18nUsage.test.ts`, `ErrorDialog.tsx`, `report.ts`, `saveFolder.ts`, `packages_ui_tokens_src_index_touchtarget`, `settings/diagnostics/DiagnosticsScreen.tsx`, `mobile/src/screens/reader/useReader.ts`, `sourcesData.ts`, `mobile/src/screens/reader/ReaderScreen.tsx`, `webDatabase.ts`, `mobile/src/screens/library/LibraryScreen.tsx`, `web/src/components/DragonMarker.tsx`, `ReaderPageImage.tsx`, `web/src/shell/AppShell.tsx`, `design-md.test.ts`, `web/tests/e2e/reader.cjs`, `appUpdateRuntime.ts`, `design-md.test.ts`, `settings/about/AboutScreen.tsx`, `mobile/src/screens/settings/useSettingsData.ts`, `useReaderPrefetch.ts`, `extensionHttp.ts`, `ChapterRow.tsx`, `module-sdk/tests/manifest.test.ts`, `createPageQueue`, `ImageCapPanel.tsx`, `ReaderVertical.tsx`, `appIcons.test.ts`, `mobile/src/components/HoldToConfirm.tsx`, `discover.tsx`, `mobile/src/screens/sources/SourcesScreen.tsx`, `seriesFixtures.ts`, `installedMounter.ts`, `2. Hitos`, `mobile/tests/fonts.test.ts`, `buttonStyles.ts`, `typography.ts`, `sessionSqlDriver.ts`, `Storage`, `focusPressableUsage.test.ts`, `catalogPaging.test.ts`, `sources`, `SeriesStore.ts`, `platformImports.test.ts`, `deviceSecureLock.ts`, `safeAreas.test.ts`, `challengeController.ts`?**
-  _High betweenness centrality (0.141) - this node is a cross-community bridge._
+- **Why does `vitest` connect `ref_node_fs` to `FixedClock`, `textStyle`, `export.ts`, `ModuleRuntime.ts`, `💎 Tesoros (Biblioteca)`, `Lint and Package Config`, `seriesFixtures.ts`, `layout.test.ts`, `mobile/package.json`, `background/index.ts`, `PackageInstaller.ts`, `renderGallery.ts`, `SqlDriver`, `devDependencies`, `GalleryScreen`, `ReaderState`, `release.mjs`, `browserFetch.ts`, `web/src/screens/series/SeriesScreen.tsx`, `discoverData.ts`, `backupData.ts`, `ui-tokens/src/index.ts`, `useOnboardingData.ts`, `i18n/src/index.ts`, `FocusPressable`, `web/src/screens/settings/SettingsScreen.tsx`, `packages_ui_tokens_src_index_touchtarget`, `mobile/src/screens/discover/DiscoverScreen.tsx`, `readingSource.ts`, `homeData.ts`, `reportController.ts`, `GalleryScreen.tsx`, `screens/diagnostics/DiagnosticsScreen.tsx`, `LogStore.ts`, `discoverInstalled.test.ts`, `BottomNav.tsx`, `i18nUsage.test.ts`, `ErrorDialog.tsx`, `report.ts`, `saveFolder.ts`, `FolderCard.tsx`, `backupController.ts`, `settings/diagnostics/DiagnosticsScreen.tsx`, `theme.ts`, `mobile/src/screens/reader/ReaderScreen.tsx`, `webDatabase.ts`, `mobile/src/screens/library/LibraryScreen.tsx`, `ReaderPageImage.tsx`, `themeSchema.ts`, `web/tests/e2e/reader.cjs`, `appUpdateRuntime.ts`, `design-md.test.ts`, `settings/about/AboutScreen.tsx`, `🗂️ General (abarca varias secciones o ninguna)`, `mobile/src/screens/settings/useSettingsData.ts`, `useReaderPrefetch.ts`, `BrowserFetchHost.native.tsx`, `web/src/screens/series/SeriesScreen.tsx`, `ChapterRow.tsx`, `module-sdk/tests/manifest.test.ts`, `createPageQueue`, `layout.ts`, `ReaderVertical.tsx`, `openResume.ts`, `sourceGuards.test.mjs`, `fontSources.ts`, `mobile/src/components/HoldToConfirm.tsx`, `layoutForWidth`, `discover.tsx`, `sourcesFixtures.ts`, `colors.ts`, `2. Hitos`, `mobile/tests/fonts.test.ts`, `listSources.ts`, `buttonStyles.ts`, `sourcesData.ts`, `typography.ts`, `sessionSqlDriver.ts`, `Storage`, `focusPressableUsage.test.ts`, `catalogPaging.test.ts`, `packages_core_src_index_http`, `platformImports.test.ts`, `debounce.ts`, `safeAreas.test.ts`, `challengeController.ts`?**
+  _High betweenness centrality (0.151) - this node is a cross-community bridge._
 - **Are the 11 inferred relationships involving `ModuleError` (e.g. with `Anexo A: inventario de la superficie` and `Decisión 1: qué se puede congelar ya`) actually correct?**
   _`ModuleError` has 11 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `fflate`, `@noble/hashes`, `@ryuunest/core` to the rest of the system?**
   _124 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Clock` be split into smaller, more focused modules?**
-  _Cohesion score 0.07686932215234102 - nodes in this community are weakly interconnected._
-- **Why does `3. Decisiones vigentes` connect `ModuleApi` to `Clock`, `ModuleError`, `index.tsx`, `Storage`, `💎 Tesoros (Biblioteca)`, `Folders`, `seriesFixtures.ts`, `BottomNav.tsx`, `i18nUsage.test.ts`, `ErrorDialog.tsx`, `report.ts`, `SeriesStore.ts`, `types.ts`, `useServices`, `t`, `packages_ui_tokens_src_index_touchtarget`, `LogStore.ts`, `mobile/src/screens/reader/useReader.ts`, `DiscoverDataSource`, `seedDb.cjs`, `OptionsApp.tsx`, `sourcesData.ts`, `PackageInstaller.ts`, `mobile/src/screens/library/LibraryScreen.tsx`, `ReaderPageImage.tsx`, `core/src/index.ts`, `SqlDriver`, `design-md.test.ts`, `ReaderState`, `appUpdateRuntime.ts`, `settings/about/AboutScreen.tsx`, `mobile/src/screens/settings/useSettingsData.ts`, `ref_node_fs`, `harness.ts`, `module-sdk/src/index.ts`, `ChapterRow.tsx`, `zoomMath.ts`, `ImageCapPanel.tsx`, `ReaderVertical.tsx`, `web/src/screens/reader/ReaderScreen.tsx`, `discoverData.ts`, `backupData.ts`, `mobile/src/screens/sources/SourcesScreen.tsx`, `ui-tokens/src/index.ts`, `installedMounter.ts`, `2. Hitos`, `libraryCardStyles.ts`, `FocusPressable`, `mobile/src/screens/discover/DiscoverScreen.tsx`, `[source].tsx`, `ui-tokens/src/index.ts`, `screens/diagnostics/DiagnosticsScreen.tsx`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+- **Should `FixedClock` be split into smaller, more focused modules?**
+  _Cohesion score 0.04519918283963228 - nodes in this community are weakly interconnected._
+- **Why does `3. Decisiones vigentes` connect `ModuleApi` to `LogStore.ts`, `FixedClock`, `textStyle`, `ModuleRuntime.ts`, `index.tsx`, `Storage`, `UpdateNotices.tsx`, `seriesFixtures.ts`, `BottomNav.tsx`, `i18nUsage.test.ts`, `ErrorDialog.tsx`, `report.ts`, `types.ts`, `packages_core_src_index_http`, `Lista de tareas — RyuuNest Parte 1 (Back-end / Núcleo)`, `FolderCard.tsx`, `useServices`, `import.ts`, `debounce.ts`, `t`, `test-site/src/index.ts`, `DiscoverDataSource`, `theme.ts`, `OptionsApp.tsx`, `PackageInstaller.ts`, `mobile/src/screens/reader/ReaderScreen.tsx`, `mobile/src/screens/library/LibraryScreen.tsx`, `ReaderPageImage.tsx`, `web/src/screens/reader/useReader.ts`, `SqlDriver`, `GalleryScreen`, `ReaderState`, `useReaderPrefetch.ts`, `ChapterRow.tsx`, `declarativeConfig.ts`, `zoomMath.ts`, `ReaderVertical.tsx`, `openResume.ts`, `backupData.ts`, `layoutForWidth`, `colors.ts`, `ui-tokens/src/index.ts`, `2. Hitos`, `FocusPressable`, `2. Hitos`, `mobile/src/screens/discover/DiscoverScreen.tsx`, `gate.test.ts`, `themes.cjs`, `GalleryScreen.tsx`, `screens/diagnostics/DiagnosticsScreen.tsx`?**
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._
