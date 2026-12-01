@@ -31,8 +31,8 @@ const baseURL = process.env.SHELL_URL || "http://127.0.0.1:8082";
       await page.goto(`${baseURL}/series/m-ejemplo-a/dragon-de-ceniza`);
       await page.getByTestId("screen-series").waitFor({ state: "visible" });
       await page.getByText("Ficha").waitFor({ state: "visible" });
-      await page.getByText("Capítulo 1: Capítulo 1").waitFor({ state: "visible" });
-      await page.getByText("Capítulo 2: Capítulo 2").waitFor({ state: "visible" });
+      await page.getByText("Capítulo 1", { exact: true }).waitFor({ state: "visible" });
+      await page.getByText("Capítulo 2", { exact: true }).waitFor({ state: "visible" });
       await page.getByText("Sin leer").waitFor({ state: "visible" });
       // Progreso de ejemplo de la fuente de lectura: capítulo 2, página 3 de 4 (2 / 4).
       await page.getByText("● 50%").waitFor({ state: "visible" });
@@ -69,7 +69,7 @@ const baseURL = process.env.SHELL_URL || "http://127.0.0.1:8082";
       await page.screenshot({ path: `${process.env.SHOTS_DIR || "."}/f17-release-${width}.png` });
 
       // P-126: el favorito se guarda (con su serie) y no se pierde al salir de la ficha y volver.
-      await page.getByText("Capítulo 1: Capítulo 1").click();
+      await page.getByText("Capítulo 1", { exact: true }).click();
       await page.getByTestId("screen-reader").waitFor({ state: "visible" });
       await page.goBack();
       await page.getByTestId("screen-series").waitFor({ state: "visible" });
