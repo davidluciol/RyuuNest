@@ -88,8 +88,11 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
 - P-215 **Reemplaza P-209** (humano, 2026-11-30): WebView oculto **encendido** (opción b), SPEC §6.4 cambiado. Decisión de implementación del agente, más estrecha que activarlo sin más: solo en el host cuya verificación se terminó **en esa sesión** de la app; no se persiste. En APK, «Listo» sin `cf_clearance` también cuenta. En Expo Go (POCO) el filtro «Adventure» sin texto de M440 **cargó**. Falta la prueba en la APK.
 - P-216 #207 hecho en código: toast neutro de APK nueva (GitHub `releases/latest`, 1/día, una vez por versión, interruptor y «Buscar» en Ajustes; solo Android móvil) y de módulos (último sync, una vez por sesión; banner y punto siguen). RNF-5 con segunda excepción. El aviso solo funciona si cada release se publica con tag `vX.Y.Z` (el script de release no lo publica).
 - P-217 **OTA** (humano, 2026-11-30): se mantiene la búsqueda y descarga automática y se declara como excepción en RNF-5, con lo que envía `expo-updates` (`EAS-Client-ID`, IP, IDs de actualización, último error fatal). Descartadas: solo a petición, o desactivarlo.
+- P-218 #210 hecho en código: recorrido de 9 pasos que conserva añadir repo e instalar (AC-1); se repite desde Ajustes sin instalar; confirmación +18 también en Ajustes; paso en memoria para sobrevivir al cambio de tema; artista sin foto. Faltan las capturas y la prueba de primer uso real. Con #207–#211 implementados, sigue la verificación final en la APK.
 
 ## 4. Pendientes y preguntas abiertas
+
+- ❓ **Textos de privacidad:** «Sin rastreo, sin telemetría y sin publicidad» (`about.privacy`) y el README ya no son exactos con el OTA (P-217). ¿Cómo quieres redactarlo?
 
 
 - 🧍 #209: en la APK, filtro de M440 sin texto (verificar → «Listo» → carga), también tras reiniciar la app, y `adb logcat -s RyuuNestCookie`.

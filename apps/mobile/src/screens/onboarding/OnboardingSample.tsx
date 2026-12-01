@@ -9,6 +9,7 @@ import { createSampleSourcesService } from "../sources/sampleSourcesService";
 import { EMPTY_SOURCES_DATA } from "../sources/sourcesFixtures";
 import OnboardingScreen from "./OnboardingScreen";
 import { useOnboardingSession } from "./useOnboardingData";
+import { useOnboardingSettings } from "./useOnboardingSettings";
 import { useBackupData } from "../settings/backup/useBackupData";
 import { themedStyles } from "../../components/themedStyles";
 
@@ -31,6 +32,7 @@ export default function OnboardingSample() {
   }, []);
   const session = useOnboardingSession({ service, complete });
   const backup = useBackupData();
+  const settings = useOnboardingSettings();
 
   return (
     <View style={styles.wrap} testID="onboarding-sample">
@@ -39,6 +41,7 @@ export default function OnboardingSample() {
       ) : (
         <OnboardingScreen
           step={session.step}
+          settings={settings}
           view={session.view}
           flow={session.flow}
           controller={session.controller}

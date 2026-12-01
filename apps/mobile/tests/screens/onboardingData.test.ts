@@ -4,6 +4,8 @@ import {
   ONBOARDING_COMPLETED_SETTING,
   hasInstalledModule,
   isFirstUseData,
+  onboardingProgress,
+  shouldShowOnboarding,
 } from "../../src/screens/onboarding/onboardingData";
 import {
   EMPTY_SOURCES_DATA,
@@ -42,5 +44,17 @@ describe("hasInstalledModule (F45/V4: «Ir a leer» espera a un módulo)", () =>
     };
     expect(hasInstalledModule(available)).toBe(false);
     expect(hasInstalledModule(SAMPLE_SOURCES_DATA)).toBe(true);
+  });
+});
+
+describe("#210 · el paso sobrevive al remontaje de la raíz (cambiar de tema)", () => {
+  it("con un recorrido en curso sigue siendo primer uso aunque ya haya repositorio", () => {
+    expect(shouldShowOnboarding(SAMPLE_SOURCES_DATA)).toBe(false);
+    onboardingProgress.set("first-use", "themes");
+    expect(shouldShowOnboarding(SAMPLE_SOURCES_DATA)).toBe(true);
+    expect(onboardingProgress.get("first-use")).toBe("themes");
+    expect(onboardingProgress.get("replay")).toBeUndefined();
+    onboardingProgress.delete("first-use");
+    expect(shouldShowOnboarding(SAMPLE_SOURCES_DATA)).toBe(false);
   });
 });

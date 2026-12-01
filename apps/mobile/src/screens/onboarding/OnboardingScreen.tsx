@@ -32,7 +32,9 @@ import {
   moduleStatusBadges,
 } from "../sources/sourcesView";
 import { kindLabel } from "../../components/kindLabel";
-import type { OnboardingController, OnboardingStep } from "./onboardingController";
+import { ONBOARDING_STEPS, type OnboardingController, type OnboardingStep } from "./onboardingController";
+import type { OnboardingMode } from "./onboardingData";
+import OnboardingInfoStep, { type OnboardingSettings } from "./OnboardingInfoSteps";
 import BackupSheets from "../settings/backup/BackupSheets";
 import type { BackupController } from "../settings/backup/backupController";
 import type { BackupFlow } from "../settings/backup/backupFlow";
@@ -40,9 +42,9 @@ import { themedStyles } from "../../components/themedStyles";
 
 /**
  * F12 — pantalla del primer uso (SPEC §11.8, sin diseño en Stitch: wireframe;
- * «sin diseño», P-30). Tres pasos: bienvenida con el dragón grande, añadir
- * repositorio (con la URL del repo oficial ya puesta, P-85) e instalar un
- * módulo con la confirmación de Fuentes (AC-8). Presentacional: los pasos los
+ * «sin diseño», P-30). #210: recorrido de bienvenida que
+ * conserva añadir repositorio (URL oficial ya puesta, P-85) e instalar un módulo con la
+ * confirmación de Fuentes (AC-8), y después explica la app. Con «Atrás» y «Saltar». Presentacional: los pasos los
  * lleva la sesión (`useOnboardingSession`), que le pasa controlador y flujo.
  *
  * F21b: en el paso 2 se ofrece «Importar respaldo» (en web y en TV; en móvil
@@ -81,6 +83,10 @@ function moduleMeta(module: SourceModule): string {
 
 export interface OnboardingScreenProps {
   step: OnboardingStep;
+  /** `replay` (desde Ajustes) informa sin añadir ni instalar nada. */
+  mode?: OnboardingMode;
+  /** Preferencias reales para los pasos de personalización y temas. */
+  settings?: OnboardingSettings | null;
   view: SourcesView;
   flow: SourcesFlow;
   controller: OnboardingController | null;
@@ -96,6 +102,8 @@ export interface OnboardingScreenProps {
 
 export default function OnboardingScreen({
   step,
+  mode = "first-use",
+  settings = null,
   view,
   flow,
   controller,
@@ -137,6 +145,32 @@ export default function OnboardingScreen({
   // F45/V4: con el repo oficial por defecto se muestra su nombre, no la URL.
   const showOfficial = !otherRepo && suggestedUrl !== "" && repoUrl === suggestedUrl;
   const canFinish = hasInstalledModule(view.data);
+  const replay = mode === "replay";
+  const finish = () => {
+    setFinishing(true);
+    void controller?.finish().finally(() => setFinishing(false));
+  };
+  const primary =
+    step === "welcome"
+      ? { label: t("onboarding.start"), onPress: controller?.start, blocked: false }
+      : step === "repo" && !replay
+        ? {
+            label: t("onboarding.repo.continue"),
+            onPress: () => void controller?.submitRepo(repoUrl),
+            blocked: false,
+          }
+        : step === "finale"
+          ? {
+              label: t(replay ? "onboarding.close" : "onboarding.finish"),
+              onPress: finish,
+              blocked: finishing,
+            }
+          : {
+              label: t("onboarding.repo.continue"),
+              onPress: controller?.next,
+              // F45/V4 y AC-1: en el primer uso no se avanza sin un módulo activo (queda «Saltar»).
+              blocked: step === "modules" && !replay && !canFinish,
+            };
 
   return (
     <View style={styles.screen} testID="screen-onboarding">
@@ -148,7 +182,12 @@ export default function OnboardingScreen({
           gap: spacing.lg,
         }}
       >
-        <Text style={styles.stepLabel}>{t("onboarding.step.of", { step })}</Text>
+        <Text style={styles.stepLabel}>
+          {t("onboarding.step.of", {
+            step: ONBOARDING_STEPS.indexOf(step) + 1,
+            total: ONBOARDING_STEPS.length,
+          })}
+        </Text>
 
         {notice !== null ? (
           <View style={styles.notice} accessibilityRole="alert">
@@ -156,8 +195,8 @@ export default function OnboardingScreen({
           </View>
         ) : null}
 
-        {step === 1 ? (
-          <View style={styles.step} testID="onboarding-step-1">
+        {step === "welcome" ? (
+          <View style={styles.step} testID="onboarding-step-welcome">
             <View style={styles.dragonWrap}>
               <DragonMarker size={markers.md} color={colors.accent} />
             </View>
@@ -166,11 +205,12 @@ export default function OnboardingScreen({
           </View>
         ) : null}
 
-        {step === 2 ? (
-          <View style={styles.step} testID="onboarding-step-2">
-            <Text style={styles.title}>{t("sources.add.title")}</Text>
+        {step === "repo" ? (
+          <View style={styles.step} testID="onboarding-step-repo">
+            <Text style={styles.title}>{t("onboarding.repo.title")}</Text>
+            <Text style={styles.message}>{t("onboarding.repo.explain")}</Text>
             <Text style={styles.message}>{t("sources.add.description")}</Text>
-            {showOfficial ? (
+            {replay ? null : showOfficial ? (
               <View style={styles.official} testID="onboarding-official-repo">
                 <Text style={styles.officialName}>{t("onboarding.repo.official")}</Text>
                 <Button
@@ -196,7 +236,7 @@ export default function OnboardingScreen({
                 {stepError}
               </Text>
             ) : null}
-            {backupController !== null ? (
+            {backupController !== null && !replay ? (
               <Button
                 variant="secondary"
                 label={t("settings.backup.import")}
@@ -207,8 +247,8 @@ export default function OnboardingScreen({
           </View>
         ) : null}
 
-        {step === 3 ? (
-          <View style={styles.step} testID="onboarding-step-3">
+        {step === "modules" ? (
+          <View style={styles.step} testID="onboarding-step-modules">
             <Text style={styles.title}>{t("onboarding.modules.title")}</Text>
             <Text style={styles.message}>{t("onboarding.modules.hint")}</Text>
             {view.data.modules.map((module) => {
@@ -232,8 +272,14 @@ export default function OnboardingScreen({
                 />
               );
             })}
-            {canFinish ? null : <Text style={styles.message}>{t("onboarding.finishHint")}</Text>}
+            {canFinish || replay ? null : (
+              <Text style={styles.message}>{t("onboarding.finishHint")}</Text>
+            )}
           </View>
+        ) : null}
+
+        {step !== "welcome" && step !== "repo" && step !== "modules" ? (
+          <OnboardingInfoStep step={step} settings={settings} />
         ) : null}
       </ScrollView>
 
@@ -242,30 +288,21 @@ export default function OnboardingScreen({
         style={[styles.footer, { paddingHorizontal: layout.margin }]}
         testID="onboarding-footer"
       >
-        {step === 1 ? (
+        <Button
+          label={primary.label}
+          onPress={primary.onPress}
+          disabled={controller === null || primary.blocked}
+          testID="onboarding-primary"
+        />
+        {step === "welcome" ? null : (
           <Button
-            label={t("onboarding.start")}
-            onPress={controller?.start}
+            variant="secondary"
+            label={t("actions.back")}
+            onPress={controller?.back}
             disabled={controller === null}
+            testID="onboarding-back"
           />
-        ) : null}
-        {step === 2 ? (
-          <Button
-            label={t("onboarding.repo.continue")}
-            onPress={() => void controller?.submitRepo(repoUrl)}
-            disabled={controller === null}
-          />
-        ) : null}
-        {step === 3 ? (
-          <Button
-            label={t("onboarding.finish")}
-            onPress={() => {
-              setFinishing(true);
-              void controller?.finish().finally(() => setFinishing(false));
-            }}
-            disabled={controller === null || !canFinish || finishing}
-          />
-        ) : null}
+        )}
         <SkipLink onPress={controller?.skip} disabled={controller === null} />
       </View>
 

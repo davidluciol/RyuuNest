@@ -53,6 +53,7 @@ export default function SettingsRoute() {
       onRetry={retry}
       onOpenDiagnostics={() => router.push("/diagnostics")}
       onOpenAbout={() => router.push("/about")}
+      onOpenWelcome={() => router.push("/welcome")}
       updatesSection={SUPPORTS_APP_UPDATE ? <UpdateSettings /> : undefined}
       backupFlow={backupFlow}
       backupController={backupController}
