@@ -80,6 +80,7 @@ export default function ListScreen({
               kind={item.kind ?? undefined}
               title={item.title}
               chapter={item.chapterLabel}
+              blurCover={item.blurCover === true}
               progress={item.pageTotal > 0 ? item.pageIndex / item.pageTotal : 0}
               onPress={() => onItemPress?.(item)}
             />

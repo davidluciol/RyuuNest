@@ -6,7 +6,7 @@ import { StyleSheet, Text, View, type ImageSourcePropType } from "react-native";
 
 import { MoreVertical } from "../icons";
 import { t } from "../i18n";
-import { spacing, touchTarget, typography } from "@ryuunest/ui-tokens";
+import { nsfwCoverBlurRadius, spacing, touchTarget, typography } from "@ryuunest/ui-tokens";
 
 import Badge from "./Badge";
 import {
@@ -56,6 +56,8 @@ export interface LibraryCardProps {
   nsfw?: boolean;
   /** F97 — solo el borde naranja, por etiquetas de la obra, sin afirmar que es +18. */
   nsfwBorder?: boolean;
+  /** RF-36: portada difuminada (obra NSFW con el interruptor apagado). */
+  blurCover?: boolean;
   /** T42 — la portada no cargó; `message` es lo que dijo el motor de imágenes. */
   onCoverError?: (message: string) => void;
 }
@@ -73,6 +75,7 @@ export default function LibraryCard({
   menuLabel,
   nsfw = false,
   nsfwBorder = false,
+  blurCover = false,
   onCoverError,
 }: LibraryCardProps) {
   const [cardFocused, setCardFocused] = useState(false);
@@ -118,6 +121,7 @@ export default function LibraryCard({
             // #182: en listas recicladas, la celda no muestra la portada anterior mientras carga.
             recyclingKey={coverKey(cover)}
             style={styles.cover}
+            blurRadius={blurCover ? nsfwCoverBlurRadius : 0}
             onError={onCoverError ? (event) => onCoverError(event.error) : undefined}
           />
         ) : null}

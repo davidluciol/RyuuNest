@@ -345,13 +345,9 @@ export function seriesInFolder(series: LibrarySeries, folder: LibraryFolder): bo
   return (series.tags ?? []).some((tag) => claves.has(normalizeTitle(tag)));
 }
 
-/** Número de series de la carpeta (las NSFW solo si se piden, RF-35). */
-export function folderCount(
-  series: readonly LibrarySeries[],
-  folder: LibraryFolder,
-  nsfwVisible: boolean,
-): number {
-  return series.filter((s) => (nsfwVisible || !s.nsfw) && seriesInFolder(s, folder)).length;
+/** Número de series de la carpeta (todas, también las NSFW: se muestran difuminadas, RF-36). */
+export function folderCount(series: readonly LibrarySeries[], folder: LibraryFolder): number {
+  return series.filter((s) => seriesInFolder(s, folder)).length;
 }
 
 /**
@@ -379,7 +375,7 @@ export function addSampleFolder(
   // «Mover y crear» (F54): la serie pasa a la carpeta nueva y su recuento se calcula con ella.
   const result = move === undefined ? created : moveSampleSeries(created, move, folder.id);
   const index = result.folders.length - 1;
-  const counted = { ...folder, count: folderCount(result.series, folder, true) };
+  const counted = { ...folder, count: folderCount(result.series, folder) };
   return {
     ok: true,
     data: { ...result, folders: result.folders.map((f, i) => (i === index ? counted : f)) },
@@ -452,7 +448,7 @@ export function updateSampleFolder(
           tags.length > 0
             ? { ...rest, name: name.trim(), tags: [...tags] }
             : { ...rest, name: name.trim() };
-        return { ...edited, count: folderCount(data.series, edited, true) };
+        return { ...edited, count: folderCount(data.series, edited) };
       }),
     },
   };
@@ -481,13 +477,13 @@ export interface LibraryFilters {
   tags: string[];
   /** Carpeta seleccionada; `null` = sin carpeta; `undefined` = cualquiera. */
   folderId?: string | null;
-  /** Mostrar contenido NSFW (RF-34: apagado por defecto). */
-  nsfwVisible: boolean;
+  /** «Solo NSFW»: deja solo las obras NSFW (RF-27). */
+  onlyNsfw: boolean;
   /** Orden (RF-28). */
   order: "name" | "lastRead" | "addedAt";
 }
 
-/** Filtros por defecto: Todo, sin búsqueda, NSFW oculto, orden por nombre. */
+/** Filtros por defecto: Todo, sin búsqueda, orden por nombre. */
 export const DEFAULT_LIBRARY_FILTERS: LibraryFilters = {
   search: "",
   chip: "all",
@@ -495,7 +491,7 @@ export const DEFAULT_LIBRARY_FILTERS: LibraryFilters = {
   moduleIds: [],
   tags: [],
   folderId: undefined,
-  nsfwVisible: false,
+  onlyNsfw: false,
   order: "name",
 };
 
@@ -506,7 +502,8 @@ export function hasActiveFilters(filters: LibraryFilters): boolean {
     filters.kinds.length > 0 ||
     filters.moduleIds.length > 0 ||
     (filters.folderId !== undefined && filters.folderId !== GEMS_FOLDER_ID) ||
-    filters.chip !== "all"
+    filters.chip !== "all" ||
+    filters.onlyNsfw
   );
 }
 
@@ -518,9 +515,9 @@ export function toggleItem<T>(list: readonly T[], item: T): T[] {
   return list.includes(item) ? list.filter((other) => other !== item) : [...list, item];
 }
 
-/** Quita texto y filtros; el orden y el NSFW son preferencias y se respetan. */
+/** Quita texto y filtros; el orden es una preferencia y se respeta. */
 export function clearedFilters(filters: LibraryFilters): LibraryFilters {
-  return { ...DEFAULT_LIBRARY_FILTERS, order: filters.order, nsfwVisible: filters.nsfwVisible };
+  return { ...DEFAULT_LIBRARY_FILTERS, order: filters.order };
 }
 
 /**
@@ -547,9 +544,9 @@ export function filterLibrarySeries(
 ): LibrarySeries[] {
   let result = [...series];
 
-  // NSFW oculto por defecto (RF-35).
-  if (!filters.nsfwVisible) {
-    result = result.filter((s) => !s.nsfw);
+  // «Solo NSFW» (RF-27); si no, todas: las NSFW se ven difuminadas con el interruptor apagado (RF-36).
+  if (filters.onlyNsfw) {
+    result = result.filter((s) => s.nsfw);
   }
 
   // Búsqueda por título (F55): todas las palabras, en cualquier orden, sin tildes ni mayúsculas.

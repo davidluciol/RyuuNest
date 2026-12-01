@@ -2,7 +2,7 @@ import FocusPressable from "./FocusPressable";
 // expo-image: el Image de react-native no envía `source.headers` en Android (F35).
 import { Image } from "expo-image";
 import { StyleSheet, Text, View, type ImageSourcePropType } from "react-native";
-import { spacing, typography } from "@ryuunest/ui-tokens";
+import { nsfwCoverBlurRadius, spacing, typography } from "@ryuunest/ui-tokens";
 
 import Badge from "./Badge";
 import { progressBarStyle } from "./coverCardStyles";
@@ -30,6 +30,8 @@ export interface RecentCardProps {
   progress?: number;
   /** Accesibilidad: nombre completo de la serie. */
   accessibilityLabel?: string;
+  /** RF-36: portada difuminada (obra NSFW con el interruptor apagado). */
+  blurCover?: boolean;
   onPress?: () => void;
 }
 
@@ -40,6 +42,7 @@ export default function RecentCard({
   chapter,
   progress = 0,
   accessibilityLabel,
+  blurCover = false,
   onPress,
 }: RecentCardProps) {
   const colors = recentCardColors();
@@ -66,7 +69,9 @@ export default function RecentCard({
           },
         ]}
       >
-        {cover ? <Image source={cover} style={styles.cover} /> : null}
+        {cover ? (
+          <Image source={cover} style={styles.cover} blurRadius={blurCover ? nsfwCoverBlurRadius : 0} />
+        ) : null}
         {kind ? (
           <View style={styles.badgeWrap}>
             <Badge label={kind} />

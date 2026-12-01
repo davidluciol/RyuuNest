@@ -68,10 +68,9 @@ describe("seriesInFolder / folderCount (carpeta inteligente)", () => {
     expect(seriesInFolder(base, gemas)).toBe(true);
   });
 
-  it("folderCount ignora las NSFW salvo que se pidan", () => {
+  it("folderCount cuenta también las NSFW (se muestran difuminadas, RF-36)", () => {
     const series = [base, { ...base, seriesId: "b", nsfw: true, folderId: "1" }, { ...base, seriesId: "c", folderId: "1" }];
-    expect(folderCount(series, manual, false)).toBe(1);
-    expect(folderCount(series, manual, true)).toBe(2);
+    expect(folderCount(series, manual)).toBe(2);
   });
 });
 
@@ -162,7 +161,7 @@ describe("filtros activos del vacío de búsqueda (F56)", () => {
     expect(hasActiveFilters({ ...DEFAULT_LIBRARY_FILTERS, folderId: GEMS_FOLDER_ID })).toBe(false);
   });
 
-  it("clearedFilters quita los filtros y el texto pero respeta el orden y el NSFW", () => {
+  it("clearedFilters quita los filtros y el texto pero respeta el orden", () => {
     const sucio = {
       ...DEFAULT_LIBRARY_FILTERS,
       search: "x",
@@ -172,13 +171,12 @@ describe("filtros activos del vacío de búsqueda (F56)", () => {
       folderId: "x",
       chip: "reading" as const,
       order: "addedAt" as const,
-      nsfwVisible: true,
+      onlyNsfw: true,
     };
 
     expect(clearedFilters(sucio)).toEqual({
       ...DEFAULT_LIBRARY_FILTERS,
       order: "addedAt",
-      nsfwVisible: true,
     });
   });
 });

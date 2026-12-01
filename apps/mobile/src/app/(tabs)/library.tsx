@@ -18,7 +18,7 @@ export default function LibraryRoute() {
       <LibraryScreen
         key={`library-${settings.nsfwVisible}`}
         data={library.data}
-        initialFilters={{ nsfwVisible: settings.nsfwVisible }}
+        blurNsfw={!settings.nsfwVisible}
         onCreateFolder={library.createFolder}
         seriesActions={library.seriesActions}
         folderActions={library.folderActions}

@@ -32,18 +32,17 @@ describe("libraryGridRows (F34: cuadrícula de Biblioteca sin lista virtualizada
 describe("filterLibrarySeries (F14a/F14b)", () => {
   const all = SAMPLE_LIBRARY_DATA.series;
 
-  it("sin filtros devuelve todas las series SFW (NSFW oculto por defecto, RF-35)", () => {
+  it("sin filtros devuelve todas las series, también la NSFW (se difumina en la tarjeta, RF-36)", () => {
     const result = filterLibrarySeries(all, DEFAULT_LIBRARY_FILTERS);
-    // 12 series en fixtures, 1 es NSFW → 11 visibles.
-    expect(result).toHaveLength(11);
-    expect(result.every((s) => !s.nsfw)).toBe(true);
-  });
-
-  it("con NSFW visible incluye la serie NSFW", () => {
-    const filters: LibraryFilters = { ...DEFAULT_LIBRARY_FILTERS, nsfwVisible: true };
-    const result = filterLibrarySeries(all, filters);
     expect(result).toHaveLength(12);
     expect(result.some((s) => s.nsfw)).toBe(true);
+  });
+
+  it("«Solo NSFW» deja únicamente las obras NSFW (RF-27)", () => {
+    const filters: LibraryFilters = { ...DEFAULT_LIBRARY_FILTERS, onlyNsfw: true };
+    const result = filterLibrarySeries(all, filters);
+    expect(result).toHaveLength(1);
+    expect(result.every((s) => s.nsfw)).toBe(true);
   });
 
   it("búsqueda por título (sin acentos ni mayúsculas)", () => {
@@ -147,7 +146,7 @@ describe("filterLibrarySeries (F14a/F14b)", () => {
     expect(result.length).toBeGreaterThan(0);
     expect(result.every((s) => (s.tags ?? []).some((t) => t.toLowerCase() === "seinen"))).toBe(true);
 
-    const accionOTerror: LibraryFilters = { ...DEFAULT_LIBRARY_FILTERS, tags: ["accion", "TERROR"], nsfwVisible: true };
+    const accionOTerror: LibraryFilters = { ...DEFAULT_LIBRARY_FILTERS, tags: ["accion", "TERROR"] };
     const either = filterLibrarySeries(all, accionOTerror);
     expect(either.length).toBeGreaterThan(result.length > 0 ? 0 : -1);
     expect(either.every((s) => (s.tags ?? []).some((t) => ["acción", "terror"].includes(t.toLowerCase())))).toBe(true);

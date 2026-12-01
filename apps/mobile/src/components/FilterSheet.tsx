@@ -26,13 +26,13 @@ const colors = activeColors;
 /** Tipos de obra (D-13), en el orden en que se muestran. */
 const KINDS: readonly MediaKind[] = ["manga", "manhwa", "manhua", "comic"];
 
-type FilterPatch = Partial<Pick<LibraryFilters, "kinds" | "moduleIds" | "nsfwVisible">>;
+type FilterPatch = Partial<Pick<LibraryFilters, "kinds" | "moduleIds" | "onlyNsfw">>;
 
 export interface FilterSheetProps {
   visible: boolean;
   kinds: readonly MediaKind[];
   moduleIds: readonly string[];
-  nsfwVisible: boolean;
+  onlyNsfw: boolean;
   /** Fuentes de las series guardadas, con su nombre visible. */
   sources: readonly LibrarySource[];
   onChange: (patch: FilterPatch) => void;
@@ -43,7 +43,7 @@ export default function FilterSheet({
   visible,
   kinds,
   moduleIds,
-  nsfwVisible,
+  onlyNsfw,
   sources,
   onChange,
   onClose,
@@ -86,8 +86,8 @@ export default function FilterSheet({
       <View style={styles.chips}>
         <Chip
           label={t("library.filter.sheet.nsfw")}
-          selected={nsfwVisible}
-          onPress={() => onChange({ nsfwVisible: !nsfwVisible })}
+          selected={onlyNsfw}
+          onPress={() => onChange({ onlyNsfw: !onlyNsfw })}
         />
       </View>
 

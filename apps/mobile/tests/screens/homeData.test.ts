@@ -198,7 +198,7 @@ describe("loadHomeData (F46)", () => {
     expect(data.recent[0]?.seriesId).toBe("s7");
   });
 
-  it("el NSFW se oculta salvo que se pida (RF-35)", async () => {
+  it("el NSFW sale difuminado salvo que el ajuste esté encendido (RF-36)", async () => {
     await addSeries(driver, {
       id: "n",
       title: "Adulta",
@@ -206,8 +206,11 @@ describe("loadHomeData (F46)", () => {
       progress: { chapterId: "c", title: "Cap. 1", page: 0, total: 5, at: 1 },
     });
 
-    expect((await loadHomeData(driver)).continueReading).toBeNull();
-    expect((await loadHomeData(driver, { nsfwVisible: true })).continueReading?.seriesId).toBe("n");
+    expect((await loadHomeData(driver)).continueReading).toMatchObject({ seriesId: "n", blurCover: true });
+    expect((await loadHomeData(driver, { nsfwVisible: true })).continueReading).toMatchObject({
+      seriesId: "n",
+      blurCover: false,
+    });
   });
 
   it("sin progreso total ni título de capítulo no inventa datos", async () => {
@@ -323,14 +326,14 @@ describe("loadRecentList (F82)", () => {
     expect((await loadRecentList(driver)).map((item) => item.seriesId)).toEqual(["solo"]);
   });
 
-  it("oculta las series NSFW salvo que se pidan", async () => {
+  it("lista las series NSFW difuminadas salvo que el ajuste esté encendido", async () => {
     await addSeries(driver, {
       id: "nsfw",
       title: "Adulta",
       nsfw: true,
       progress: { chapterId: "c1", title: "Capítulo 1", page: 0, total: 10, at: 5 },
     });
-    expect(await loadRecentList(driver)).toEqual([]);
-    expect(await loadRecentList(driver, { nsfwVisible: true })).toHaveLength(1);
+    expect((await loadRecentList(driver)).map((item) => item.blurCover)).toEqual([true]);
+    expect((await loadRecentList(driver, { nsfwVisible: true })).map((item) => item.blurCover)).toEqual([false]);
   });
 });

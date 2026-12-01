@@ -19,7 +19,7 @@ export const RECENT_LIST_LIMIT = 9;
 const FOLDER_LIMIT = 3;
 
 export interface LoadHomeOptions {
-  /** Con `true` se ven también las series NSFW (RF-35: por defecto no). */
+  /** Con `true` las series NSFW se ven nítidas; apagado (por defecto) se ven difuminadas (RF-36). */
   nsfwVisible?: boolean;
 }
 
@@ -38,7 +38,9 @@ export async function loadHomeData(
   options: LoadHomeOptions = {},
 ): Promise<HomeData> {
   const nsfwVisible = options.nsfwVisible === true;
-  const recent = (await listLastRead(driver, { limit: RECENT_LIMIT, nsfwVisible })).map(toProgress);
+  const recent = (await listLastRead(driver, { limit: RECENT_LIMIT, nsfwVisible: true })).map((entry) =>
+    toProgress(entry, nsfwVisible),
+  );
 
   const module = await driver.get("SELECT 1 AS n FROM module WHERE enabled = 1 LIMIT 1");
 
@@ -46,7 +48,7 @@ export async function loadHomeData(
     continueReading: recent[0] ?? null,
     recent,
     hasModules: module !== undefined,
-    folders: await loadFolders(driver, nsfwVisible),
+    folders: await loadFolders(driver),
   };
 }
 
@@ -57,21 +59,21 @@ export async function loadRecentList(
 ): Promise<HomeProgress[]> {
   const entries = await listLastRead(driver, {
     limit: RECENT_LIST_LIMIT,
-    nsfwVisible: options.nsfwVisible === true,
+    nsfwVisible: true,
   });
-  return entries.map(toProgress);
+  return entries.map((entry) => toProgress(entry, options.nsfwVisible === true));
 }
 
-async function loadFolders(driver: SqlDriver, nsfwVisible: boolean): Promise<HomeFolder[]> {
+async function loadFolders(driver: SqlDriver): Promise<HomeFolder[]> {
   // Más series primero; empate → la que recibió una serie más recientemente. Las vacías no salen.
   const rows = await driver.all<{ folder_id: number; n: number }>(
     `SELECT f.folder_id AS folder_id, COUNT(*) AS n
        FROM favorite f JOIN series s ON s.module_id = f.module_id AND s.series_id = f.series_id
-      WHERE f.folder_id IS NOT NULL AND (? = 1 OR s.nsfw = 0)
+      WHERE f.folder_id IS NOT NULL
       GROUP BY f.folder_id
       ORDER BY n DESC, MAX(f.added_at) DESC, f.folder_id
       LIMIT ?`,
-    [nsfwVisible ? 1 : 0, FOLDER_LIMIT],
+    [FOLDER_LIMIT],
   );
   const folders = new Folders({ driver, clock: { now: () => Date.now() } });
   const names = new Map((await folders.list()).map((folder) => [folder.id, folder.name]));
@@ -81,7 +83,7 @@ async function loadFolders(driver: SqlDriver, nsfwVisible: boolean): Promise<Hom
   });
 }
 
-function toProgress(entry: LastReadEntry): HomeProgress {
+function toProgress(entry: LastReadEntry, nsfwVisible: boolean): HomeProgress {
   // Sin título de capítulo no se muestra su id (suele ser una ruta del módulo).
   const label = entry.chapterTitle ?? t("home.chapter.saved");
   const cover = coverSource(entry.coverUrl, entry.coverHeaders);
@@ -98,6 +100,7 @@ function toProgress(entry: LastReadEntry): HomeProgress {
     pageTotal: entry.pageTotal ?? 0,
     // El nombre visible del módulo vive en su registro; hasta conectarlo, su id (como Tesoros).
     meta: `${entry.moduleId} · ${t(`series.status.${entry.status ?? "unknown"}`)}`,
+    blurCover: entry.nsfw && !nsfwVisible,
   };
 }
 

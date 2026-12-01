@@ -117,7 +117,7 @@ Sincronización entre dispositivos (v2), descargas sin conexión (v2), anime, li
 ### 3.5 Biblioteca, carpetas y filtros
 
 - **RF-26 (M)** Biblioteca única de favoritos con búsqueda por nombre siempre visible y chips: Todo · Leyendo · Carpetas (confirmado por la captura de Biblioteca; «Completado» queda para la v2).
-- **RF-27 (M)** Filtros por tipo, fuente, carpeta y NSFW/SFW. Hoja de filtros con tipo, fuente y NSFW (F57, decisión del humano); chips para la carpeta.
+- **RF-27 (M)** Filtros por tipo, fuente, carpeta y NSFW/SFW. Hoja de filtros con tipo, fuente y «Solo NSFW» (F57; el interruptor global ya no oculta, #221: P-221); chips para la carpeta.
 - **RF-28 (M)** Ordenar por nombre, último leído y fecha de adición.
 - **RF-29 (M)** Crear, renombrar, reordenar y borrar carpetas. Un favorito pertenece a una carpeta o a ninguna (decisión D-12). **Carpetas por defecto (F52, P-161):** «Favoritos» es una carpeta real del sistema (no se borra ni se renombra); «Gemas» no es pertenencia, es la vista de todas las series.
 - **RF-30 (M)** Quitar un favorito no borra su progreso.
@@ -126,13 +126,13 @@ Sincronización entre dispositivos (v2), descargas sin conexión (v2), anime, li
 
 - **RF-31 (M)** Un registro de progreso por serie: capítulo, versión de publicación y página.
 - **RF-32 (M)** Marcar capítulos leídos (tabla `chapter_read`), manualmente o al terminar el capítulo. A mano, con un ojo por capítulo en la ficha y en la lista de capítulos del lector (salvo en el abierto): abierto marca como visto, tachado lo quita (#208). Desmarcar deja el capítulo «Sin leer»: si el progreso de la serie estaba en él, se borra. Importar un respaldo antiguo en modo «combinar» puede devolver la marca.
-- **RF-33 (M)** Inicio muestra "Continuar" con la lectura más reciente y una fila de recientes. Las dos secciones se muestran siempre, haya o no carpetas o historial; sin datos, cada una enseña «el dragón sin tesoros» y «Esperando tu primera gema» (#211). Ambas salen del historial de lectura, en móvil y web, y respetan el ajuste NSFW.
+- **RF-33 (M)** Inicio muestra "Continuar" con la lectura más reciente y una fila de recientes. Las dos secciones se muestran siempre, haya o no carpetas o historial; sin datos, cada una enseña «el dragón sin tesoros» y «Esperando tu primera gema» (#211). Ambas salen del historial de lectura, en móvil y web; las obras NSFW salen con la portada difuminada si el ajuste está apagado (RF-36).
 
 ### 3.7 NSFW
 
 - **RF-34 (M)** Interruptor global "Mostrar contenido NSFW", **apagado por defecto**.
-- **RF-35 (M)** Apagado, el contenido NSFW no aparece en Inicio, Biblioteca ni Descubrir. Un módulo NSFW no aparece en el selector.
-- **RF-36 (M)** Las portadas NSFW se difuminan cuando se muestran en listas con el interruptor encendido y en la vista de apps recientes del sistema.
+- **RF-35 (M)** *(reemplaza la versión anterior, P-221)* Con el interruptor apagado, las obras NSFW **sí aparecen** en Inicio, Tesoros y Aventuras, siempre con la portada difuminada (RF-36); tocarlas abre la ficha, que conserva la portada difuminada. Encendido, se ven nítidas. Un módulo NSFW sigue sin aparecer en el selector.
+- **RF-36 (M)** *(P-221)* Las portadas NSFW se difuminan con `blurRadius` (token `nsfwCoverBlurRadius`) **solo con el interruptor apagado**, en móvil y web. La vista de apps recientes del sistema queda fuera (requiere cambio nativo).
 
 ### 3.8 Respaldo y ajustes
 

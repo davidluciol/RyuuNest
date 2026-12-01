@@ -87,6 +87,8 @@ export interface LibraryScreenProps {
   data?: LibraryData;
   /** Filtros iniciales (para pruebas y estado). */
   initialFilters?: Partial<LibraryFilters>;
+  /** RF-36: difuminar las portadas NSFW (interruptor «Mostrar contenido NSFW» apagado). */
+  blurNsfw?: boolean;
   /** Callback al pulsar una serie. */
   onSeriesPress?: (seriesId: string, moduleId: string) => void;
   /** Callback al pulsar una carpeta. */
@@ -117,6 +119,7 @@ export interface LibraryScreenProps {
 export default function LibraryScreen({
   data = EMPTY_LIBRARY_DATA,
   initialFilters,
+  blurNsfw = false,
   onSeriesPress,
   onFolderPress,
   onManageFolders,
@@ -173,10 +176,8 @@ export default function LibraryScreen({
     [data.series, data.folders, filters, search],
   );
 
-  const totalCount = data.series.filter((s) => !s.nsfw || filters.nsfwVisible).length;
-  const readingCount = data.series.filter(
-    (s) => s.progress !== null && (!s.nsfw || filters.nsfwVisible),
-  ).length;
+  const totalCount = data.series.length;
+  const readingCount = data.series.filter((s) => s.progress !== null).length;
   // «Gemas» es una vista, no una carpeta: no cuenta en «Carpetas (n)».
   const foldersCount = data.folders.filter((f) => f.kind !== "gems").length;
 
@@ -195,6 +196,7 @@ export default function LibraryScreen({
       }
       accessibilityLabel={item.title}
       nsfw={item.nsfw}
+      blurCover={blurNsfw && item.nsfw}
       onPress={() => onSeriesPress?.(item.seriesId, item.moduleId)}
       {...(seriesActions === undefined
         ? {}
@@ -273,8 +275,8 @@ export default function LibraryScreen({
           />
           <Chip
             label={t("library.filter.nsfw")}
-            selected={filters.nsfwVisible}
-            onPress={() => updateFilters({ nsfwVisible: !filters.nsfwVisible })}
+            selected={filters.onlyNsfw}
+            onPress={() => updateFilters({ onlyNsfw: !filters.onlyNsfw })}
           />
           {/* Categorías (F55): etiquetas de las series guardadas; sale la serie con alguna marcada. */}
           {data.tags.map((tag) => (
@@ -421,7 +423,7 @@ export default function LibraryScreen({
         visible={filtering}
         kinds={filters.kinds}
         moduleIds={filters.moduleIds}
-        nsfwVisible={filters.nsfwVisible}
+        onlyNsfw={filters.onlyNsfw}
         sources={data.sources}
         onChange={updateFilters}
         onClose={() => setFiltering(false)}

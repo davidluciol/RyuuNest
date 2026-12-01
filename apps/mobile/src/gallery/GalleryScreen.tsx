@@ -1068,12 +1068,12 @@ export default function GalleryScreen() {
             visible={filterOpen}
             kinds={filterKinds}
             moduleIds={filterModules}
-            nsfwVisible={filterNsfw}
+            onlyNsfw={filterNsfw}
             sources={SAMPLE_LIBRARY_DATA.sources}
             onChange={(patch) => {
               if (patch.kinds !== undefined) setFilterKinds(patch.kinds);
               if (patch.moduleIds !== undefined) setFilterModules(patch.moduleIds);
-              if (patch.nsfwVisible !== undefined) setFilterNsfw(patch.nsfwVisible);
+              if (patch.onlyNsfw !== undefined) setFilterNsfw(patch.onlyNsfw);
             }}
             onClose={() => setFilterOpen(false)}
           />

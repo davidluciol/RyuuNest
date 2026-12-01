@@ -64,7 +64,7 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 ### Web: restos vistos en el #211 `[FE · Intermedia · N3]`
 
-- [ ] No hay desenfoque de portadas NSFW (RF-36) en móvil ni web
+- [ ] Desenfoque de portadas NSFW (RF-36): móvil hecho en Inicio, Tesoros y «Ver todas» (P-221); falta Aventuras y las tres pantallas web
 
 ---
 
