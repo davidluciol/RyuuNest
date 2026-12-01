@@ -1,3 +1,4 @@
+import sweetkllrvane from "../../assets/artists/sweetkllrvane.webp";
 import type { SocialNetwork } from "./socialIcons";
 
 /**
@@ -28,7 +29,24 @@ export interface Artist {
   readonly links: readonly ArtistLink[];
 }
 
-export const ARTISTS: readonly Artist[] = [];
+export const ARTISTS: readonly Artist[] = [
+  {
+    // Foto incluida por decisión del humano (2026-12-01); ver docs/ASSETS.md.
+    id: "sweetkllrvane",
+    name: "Sweetkllrvane",
+    image: sweetkllrvane,
+    bioKey: "about.artists.sweetkllrvane.bio",
+    links: [
+      { network: "web", url: "https://sweetkllrvane.carrd.co/" },
+      { network: "instagram", url: "https://www.instagram.com/sweetkllrvane/" },
+      { network: "tiktok", url: "https://www.tiktok.com/@sweetkllrvane" },
+      { network: "x", url: "https://x.com/SweetKllrVane" },
+      { network: "threads", url: "https://www.threads.net/@sweetkllrvane" },
+      { network: "telegram", url: "https://t.me/SweetKillerVane_Arts" },
+      { network: "twitch", url: "https://www.twitch.tv/sweetkllrvane" },
+    ],
+  },
+];
 
 /** Solo enlaces `https:`: un dato mal escrito no abre otro esquema. */
 export function safeLinks(artist: Artist): ArtistLink[] {

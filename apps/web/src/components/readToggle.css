@@ -1,0 +1,18 @@
+/* Ojo visto / no visto: área táctil mínima y color atenuado. */
+.read-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.chapter-item {
+  display: flex;
+  align-items: center;
+}

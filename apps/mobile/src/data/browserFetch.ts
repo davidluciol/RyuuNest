@@ -14,10 +14,10 @@ import { utf8Encode, type Http, type HttpRequest, type HttpResponse } from "@ryu
  */
 
 /**
- * Apagado: el SPEC §6.5 solo admite el navegador **visible** y por acción del usuario.
- * No encender sin que el humano cambie el SPEC. `false` deja la `Http` nativa tal cual.
+ * Encendido por decisión del humano (#209, SPEC §6.4). Solo actúa en un host que el usuario
+ * verificó en esta sesión (`gatedBrowser`). `false` deja la `Http` nativa tal cual.
  */
-export const BROWSER_FETCH_ENABLED: boolean = false;
+export const BROWSER_FETCH_ENABLED: boolean = true;
 
 /** Tope de espera por petición: por debajo de los 15 s de `ModuleHost` para devolver `BLOCKED`, no `TIMEOUT`. */
 export const BROWSER_FETCH_TIMEOUT_MS = 10_000;
@@ -46,6 +46,20 @@ export const CHALLENGE_TITLE = /^just a moment/i;
 function header(headers: Record<string, string>, name: string): string | undefined {
   const key = Object.keys(headers).find((k) => k.toLowerCase() === name);
   return key === undefined ? undefined : headers[key];
+}
+
+/** Deja pasar al WebView solo los hosts permitidos; el resto se queda con la respuesta original. */
+export function gatedBrowser(
+  browser: BrowserFetchController,
+  allowed: (host: string) => boolean,
+): BrowserFetchController {
+  return {
+    ...browser,
+    request: (url, headers) =>
+      allowed(new URL(url).hostname.toLowerCase())
+        ? browser.request(url, headers)
+        : Promise.resolve(null),
+  };
 }
 
 /** ¿Es el reto de página de Cloudflare? (403/503 con `cf-mitigated` o la página «Just a moment»). */

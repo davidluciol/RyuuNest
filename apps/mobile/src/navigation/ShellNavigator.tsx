@@ -11,6 +11,7 @@ import { resolveSourcesService } from "../screens/sources/useSourcesData";
 import { countUpdates } from "../screens/sources/sourcesView";
 import AppShell from "../shell/AppShell";
 import HeaderModuleSwitcher from "./HeaderModuleSwitcher";
+import UpdateNotices from "./UpdateNotices";
 import { useFirstUseActive } from "./firstUseStore";
 import { destinationLabel, destinationRoutes, shellDestination } from "./routes";
 import { requestOpenUpdates, setUpdateCount, useUpdateCount } from "./updatesStore";
@@ -30,6 +31,10 @@ export default function ShellNavigator() {
   // Una ventana de TV estrecha (solo en web) no tiene sitio para el riel: vuelve la barra.
   const { width } = useWindowDimensions();
   const tv = IS_TV && width >= breakpoints.mobileMax;
+  const viewUpdates = () => {
+    requestOpenUpdates();
+    router.navigate(destinationRoutes.sources);
+  };
   // F99 (RNF-5): solo lee lo ya guardado en SQLite del último sync; no pide nada a la red.
   useEffect(() => {
     void resolveSourcesService()
@@ -55,10 +60,7 @@ export default function ShellNavigator() {
             <UpdatesBanner
               testID="updates-banner"
               count={updates}
-              onView={() => {
-                requestOpenUpdates();
-                router.navigate(destinationRoutes.sources);
-              }}
+              onView={viewUpdates}
             />
           </View>
         ) : null}
@@ -89,6 +91,7 @@ export default function ShellNavigator() {
             />
           ))}
         </Tabs>
+        {firstUse ? null : <UpdateNotices modules={updates} onViewModules={viewUpdates} />}
       </AppShell>
     </SafeAreaView>
   );

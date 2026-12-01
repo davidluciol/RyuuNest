@@ -48,7 +48,7 @@ RyuuNest también es un espacio para reconocer a quienes aportan ilustraciones, 
 **RyuuNest separa el lector de las fuentes.** La app se encarga de tu biblioteca, tus capítulos y tu progreso; los sitios se integran mediante módulos independientes que tú eliges instalar.
 
 - **Sin cuentas ni servidor propio:** tus datos y tu progreso se guardan localmente.
-- **Sin telemetría ni CDN de la app:** no necesitamos rastrear tu lectura.
+- **Sin rastreo, publicidad ni CDN:** además de las fuentes que añadas, la app de Android consulta GitHub y Expo para las actualizaciones (detalle en RNF-5 del [SPEC](docs/SPEC.md)).
 - **Sin fuentes preinstaladas:** tú decides qué repositorios añadir y confirmas cada instalación.
 - **Gratis y de código abierto:** puedes estudiar, contribuir y adaptar el código conforme a su licencia.
 

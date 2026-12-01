@@ -172,12 +172,15 @@ describe("createInstalledDiscoverSource · load", () => {
       moduleId: "m-instalado",
       kind: "manhwa",
     });
-    expect(data.popular.map((entry) => entry.seriesId)).toEqual([
+    // #209: con texto las filas no se ven ni se piden; salen sin consulta.
+    expect(data.popular).toEqual([]);
+    const home = await source.load({ moduleId: "m-instalado", query: "", page: 1 });
+    expect(home.popular.map((entry) => entry.seriesId)).toEqual([
       "dragon-de-ceniza",
       "guardiana-del-nido",
       "cronicas-de-moonlit",
     ]);
-    expect(data.latest.map((entry) => entry.seriesId)).toEqual([
+    expect(home.latest.map((entry) => entry.seriesId)).toEqual([
       "draco-de-jade",
       "noche-de-ambar",
       "cronicas-de-moonlit",
@@ -189,11 +192,12 @@ describe("createInstalledDiscoverSource · load", () => {
     const source = createInstalledDiscoverSource({ driver, http: siteHttp() });
 
     const data = await source.load({ moduleId: "m-instalado", query: "dragon", page: 1 });
+    const home = await source.load({ moduleId: "m-instalado", query: "", page: 1 });
 
     expect(data.catalog.entries[0]?.cover?.uri).toBe(
       `${HTML_SITE_BASE_URL}/img/dragon-de-ceniza.svg`,
     );
-    for (const entry of [...data.popular, ...data.latest]) {
+    for (const entry of [...home.popular, ...home.latest]) {
       expect(entry.cover?.uri).toMatch(/\/img\/.+\.svg$/);
     }
   });

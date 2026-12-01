@@ -51,6 +51,22 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 ## 🏠 Guarida (Inicio)
 
+> ⛔ **Publicación suspendida** (2026-12-01): sin APK, release ni OTA hasta el permiso escrito de Sweetkllrvane. Las tareas «en la APK» esperan.
+
+### #210 Bienvenida: pendientes `[FE/QA · Baja · N2]` 🧍
+
+- [x] Primer uso real con datos limpios en Expo Go (2026-12-01): tema a mitad, instalar ZonaTMO y terminar en Aventuras (P-219)
+- [ ] 🧍 Repetirlo en la APK 1.1.0
+- [ ] 🧍 Revisar los textos del recorrido (`onboarding.*` en `es.json`)
+- [ ] 🧍 Aceptación escrita de Sweetkllrvane (`LICENSE-ART.md`)
+- [ ] Cuando haya capturas reales (datos ficticios, WebP < 60 KB), carrusel de una sección por vista en «Conoce tu guarida»
+
+### Web: restos vistos en el #211 `[FE · Intermedia · N3]`
+
+- [ ] Inicio web no pinta carpetas (móvil sí)
+- [ ] Tesoros web oculta el NSFW aunque el ajuste esté encendido
+- [ ] No hay desenfoque de portadas NSFW (RF-36) en móvil ni web
+
 ### F34 Inicio al 200 % del texto del sistema `[FE · Intermedia · N3]` 🧍
 
 - [ ] 🧍 Comprobar en el S25 con `font_scale 2.0` (el arreglo de código ya está)
@@ -58,6 +74,12 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 ---
 
 ## 🚪 Portales (Fuentes y módulos)
+
+### #207 Avisos: verificar en la APK `[QA · Baja · N2]` 🧍
+
+- [ ] Toast de módulos sobre la barra (hace falta un módulo con actualización) y que «Ver» abra la hoja
+- [ ] Toast de APK: solo se ve cuando haya un release más nuevo que la versión instalada
+- [ ] Publicar cada release con tag `vX.Y.Z`
 
 ### T45 Hitomi.la: buscador limitado `[BE/Ops · Intermedia · N3]` 🧍
 
@@ -71,7 +93,10 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 > Partes 1 y 2 hechas (PR #152, #157). Cloudflare no bloqueó m440 al probar, así que no se vio la hoja ni el WebView.
 
 - [x] **Decidido (humano, 2026-11-29): opción (a)**, dejarlo apagado hasta medir la parte 2 contra un bloqueo real. Prueba del mismo día (Expo Go, M440 en el POCO): la búsqueda «Blue Lock», el filtro «Inicial: D» y una ficha respondieron **sin reto**
-- [ ] 🧍 **Parte 3 (en espera):** repetir los GET con reto por un WebView **oculto** (código listo y apagado, `BROWSER_FETCH_ENABLED`) contradice SPEC §6.5 (solo navegador visible y con confirmación). (a) No activarlo hasta medir la parte 2 (recomendado); (b) activarlo con confirmación por dominio y cambiar §6.5; (c) descartarlo y borrar el código. Sin probar en teléfono ni contra un reto real
+- [x] **Medido (2026-11-30, #209, Expo Go, POCO, «modo tarro»):** M440, filtro «Adventure» sin texto → `BLOCKED`, 403 en `/filterList?page=1&sortBy=name&asc=true&cat=2`. «Reintentar» abrió la hoja y el navegador visible, que mostró la lista **sin pedir comprobación**; tras «Listo», la app volvió a recibir 403. Texto solo y texto + categoría funcionan. No se midió la duración porque nunca se obtuvo un permiso que sirviera
+- [ ] 🧍 Repetir en la APK (`adb logcat -s RyuuNestCookie`): ¿se emite `cf_clearance`? Ojo: en APK, si no la hay, «Listo» no guarda nada
+- [x] **Parte 3 encendida** (humano, 2026-11-30, P-215): solo tras terminar la verificación en esa sesión. Expo Go: el filtro de M440 sin texto cargó
+- [ ] ~~Parte 3 (en espera):~~ histórico: repetir los GET con reto por un WebView **oculto** (código listo y apagado, `BROWSER_FETCH_ENABLED`) contradice SPEC §6.5 (solo navegador visible y con confirmación). (a) No activarlo hasta medir la parte 2 (recomendado); (b) activarlo con confirmación por dominio y cambiar §6.5; (c) descartarlo y borrar el código. Sin probar en teléfono ni contra un reto real
 - [ ] 🧍 Cuando vuelva a bloquear (`m440.in/manga-list`): Expo Go y luego APK; medir si Cloudflare acepta la cookie con la huella TLS del cliente de RN y cuánto dura `cf_clearance` (procedimiento en el PR #157). Vigilar que `onShouldStartLoadWithRequest` no bloquee `challenges.cloudflare.com`
 
 ### F62 Puertos futuros de `legacyModulos/` (deuda) `[BE/Ops · Alta · N4]`
@@ -97,6 +122,7 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 ### 🐞 E2E web rotos en `master` `[QA · Intermedia · N3]`
 
+- [ ] `apps/mobile/tests/e2e/home.cjs`: el aviso de desarrollo de Expo (`#error-toast`) tapa la pestaña «Guarida» y el clic caduca; igual sin los cambios del #211 (2026-11-30)
 - [ ] `apps/mobile/tests/e2e/series.cjs` (no aparece «Capítulo 1: Capítulo 1», línea 34) y `library.cjs` (no encuentra la carpeta «Lectura Nocturna», línea 57) fallan igual en `master` sin los cambios del 2026-11-28, con export web y con Metro. Probable guion desfasado; sin diagnosticar. (`gallery-shell.cjs` solo pasa contra Metro, como dice su cabecera.)
 
 ### VisorManga fuera del índice `[Ops · Baja · N1]` 🧍
@@ -169,6 +195,8 @@ Dep: F22 · `apps/mobile/src/screens/reader/tv/*`
 ### FA3 Alta de artista en «Acerca de» `[Datos · Baja · N1]` 🧍
 
 - [ ] 🧍 Pasar nombre artístico, foto, redes y agradecimiento de cada artista
+- [x] (#210) Sweetkllrvane en `ARTISTS` con los datos del README, sin foto
+- [ ] 🧍 Aceptación escrita de Sweetkllrvane para empaquetar su ilustración (CC BY-NC-ND 4.0)
 - [ ] Foto en `apps/mobile/assets/artists/<id>.webp` importada con `import` (no `require`: la web reutiliza `ARTISTS`), entrada en `ARTISTS`, texto en `es.json` (`about.artists.<id>.bio`), registro en `docs/ASSETS.md`
 - Verif: `tests/about/artists.test.ts` + galería + 🧍 teléfono (cada red abre el navegador)
 

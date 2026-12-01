@@ -8,12 +8,20 @@ import Button from "../../components/Button";
 import Chip from "../../components/Chip";
 import ErrorState from "../../components/ErrorState";
 import LoadingState from "../../components/LoadingState";
+import ReadToggle from "../../components/ReadToggle";
 import TextField from "../../components/TextField";
 import { Heart, HeartOff } from "../../icons";
 import { readerPath } from "../../routes";
 import { useServices } from "../../services/ServicesContext";
 import "./series.css";
-import { chapterStateOf, loadSeries, setPreferredRelease, toggleFavorite, type WebSeriesData } from "./seriesData";
+import {
+  chapterStateOf,
+  loadSeries,
+  setChapterRead,
+  setPreferredRelease,
+  toggleFavorite,
+  type WebSeriesData,
+} from "./seriesData";
 
 /**
  * F25 — ficha de serie web (`/series/:moduleId/:seriesId`): datos reales del
@@ -69,6 +77,22 @@ export default function SeriesScreen() {
             await toggleFavorite(services, moduleId, seriesId, view.data.details);
             retry();
           }}
+          onToggleRead={(chapterId, read) => {
+            const before = view.data;
+            const readChapterIds = new Set(before.readChapterIds);
+            if (read) readChapterIds.add(chapterId);
+            else readChapterIds.delete(chapterId);
+            const dropsProgress = !read && before.progress?.chapterId === chapterId;
+            // Sin `retry()`: la lista cambia al momento, sin volver a montar el módulo.
+            setView({
+              status: "ready",
+              data: { ...before, readChapterIds, progress: dropsProgress ? null : before.progress },
+            });
+            setChapterRead(services, moduleId, seriesId, chapterId, read).catch((error: unknown) => {
+              console.warn("No se pudo cambiar el estado de lectura:", error);
+              setView({ status: "ready", data: before });
+            });
+          }}
           onSelectRelease={async (releaseId) => {
             await setPreferredRelease(services, moduleId, seriesId, releaseId);
             retry();
@@ -84,11 +108,13 @@ function SeriesReady({
   onOpenChapter,
   onToggleFavorite,
   onSelectRelease,
+  onToggleRead,
 }: {
   data: WebSeriesData;
   onOpenChapter: (chapterId: string, releaseId: string | undefined) => void;
   onToggleFavorite: () => void;
   onSelectRelease: (releaseId: string) => void;
+  onToggleRead: (chapterId: string, read: boolean) => void;
 }) {
   const [query, setQuery] = useState("");
   const [ascending, setAscending] = useState(true);
@@ -158,7 +184,7 @@ function SeriesReady({
           {chapters.map((chapter: Chapter) => {
             const state = chapterStateOf(chapter.id, data);
             return (
-              <li key={chapter.id}>
+              <li key={chapter.id} className="chapter-item">
                 <button
                   type="button"
                   className="series-chapter-row"
@@ -170,6 +196,12 @@ function SeriesReady({
                     {t(`series.state.${state === "in-progress" ? "inProgress" : state}`)}
                   </span>
                 </button>
+                <ReadToggle
+                  read={state === "completed"}
+                  chapter={t("series.chapter", { number: chapter.number ?? 0 })}
+                  onToggle={(read) => onToggleRead(chapter.id, read)}
+                  testID={`series-read-${chapter.id}`}
+                />
               </li>
             );
           })}

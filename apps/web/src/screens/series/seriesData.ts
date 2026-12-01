@@ -118,3 +118,17 @@ export async function setPreferredRelease(
     releaseId,
   );
 }
+
+/** Marca o desmarca a mano un capítulo (#208); desmarcar borra su progreso. */
+export async function setChapterRead(
+  services: SeriesServices,
+  moduleId: string,
+  seriesId: string,
+  chapterId: string,
+  read: boolean,
+): Promise<void> {
+  await new ChapterReadStore({ driver: services.driver, clock: { now: () => Date.now() } }).setRead(
+    { moduleId, seriesId, chapterId },
+    read,
+  );
+}

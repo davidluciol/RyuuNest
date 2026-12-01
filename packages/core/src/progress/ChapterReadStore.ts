@@ -50,6 +50,19 @@ export class ChapterReadStore {
     );
   }
 
+  /**
+   * Cambio manual desde la fila (#208). Desmarcar deja el capítulo «Sin leer»: si el progreso
+   * de la serie estaba en él, se borra; el resto de capítulos no se toca.
+   */
+  async setRead(chapter: ChapterRef, read: boolean): Promise<void> {
+    if (read) return this.markRead(chapter);
+    await this.unmarkRead(chapter);
+    await this.#driver.run(
+      "DELETE FROM progress WHERE module_id = ? AND series_id = ? AND chapter_id = ?",
+      [chapter.moduleId, chapter.seriesId, chapter.chapterId],
+    );
+  }
+
   /** ¿Está leído ese capítulo? */
   async isRead(moduleId: string, seriesId: string, chapterId: string): Promise<boolean> {
     const fila = await this.#driver.get<ChapterReadRow>(

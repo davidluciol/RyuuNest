@@ -7,6 +7,7 @@ import { reportDiscoverError } from "./discoverErrors";
 import {
   countHiddenNsfwModules,
   moduleErrorView,
+  countActiveFilters,
   reconcileSelectedModuleId,
   sameDiscoverModules,
   type DiscoverFilterValues,
@@ -228,6 +229,7 @@ export function useDiscoverData(deps: DiscoverDataDeps = {}): {
             reportDiscoverError(reporterRef.current, error, name, { moduleId }),
             boot.modules,
             moduleId,
+            countActiveFilters(request.filters ?? {}) > 0,
           ),
         );
       });

@@ -14,7 +14,9 @@ export default function CoverCard({
   onClick,
   testID,
 }: {
-  entry: LibraryEntry;
+  entry: Pick<LibraryEntry, "title" | "coverUrl"> & {
+    progress: { pageIndex: number; pageTotal: number | null } | null;
+  };
   onClick?: (() => void) | undefined;
   testID?: string | undefined;
 }) {

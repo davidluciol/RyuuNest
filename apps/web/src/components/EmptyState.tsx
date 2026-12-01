@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { defaultTheme } from "@ryuunest/ui-tokens";
 
 import Button from "./Button";
@@ -13,19 +14,28 @@ export interface EmptyStateProps {
   title: string;
   /** Texto de apoyo opcional bajo el título. */
   message?: string | undefined;
-  /** Etiqueta de la acción siguiente (obligatoria: todo vacío lleva una). */
-  actionLabel: string;
+  /** Acción siguiente; solo se omite si otro vacío de la misma pantalla ya la ofrece. */
+  actionLabel?: string | undefined;
+  /** Ilustración propia en lugar del dragón marcador. */
+  illustration?: ReactNode;
   onAction?: (() => void) | undefined;
   testID?: string | undefined;
 }
 
-export default function EmptyState({ title, message, actionLabel, onAction, testID }: EmptyStateProps) {
+export default function EmptyState({
+  title,
+  message,
+  actionLabel,
+  onAction,
+  illustration,
+  testID,
+}: EmptyStateProps) {
   return (
     <div className="empty-state" data-testid={testID}>
-      <DragonMarker size={96} color={defaultTheme.colors.accent} />
+      {illustration ?? <DragonMarker size={96} color={defaultTheme.colors.accent} />}
       <p className="t-headline-sm empty-title">{title}</p>
       {message ? <p className="t-body-md empty-message">{message}</p> : null}
-      <Button label={actionLabel} onClick={onAction} />
+      {actionLabel ? <Button label={actionLabel} onClick={onAction} /> : null}
     </div>
   );
 }

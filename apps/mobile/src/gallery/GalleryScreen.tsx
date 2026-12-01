@@ -26,6 +26,7 @@ import CoverCard from "../components/CoverCard";
 import EmptyState from "../components/EmptyState";
 import ErrorState from "../components/ErrorState";
 import FolderCard from "../components/FolderCard";
+import UpdateCheckCard from "../components/UpdateCheckCard";
 import Header from "../components/Header";
 import LoadingState from "../components/LoadingState";
 import ReaderPagePlaceholder from "../screens/reader/ReaderPagePlaceholder";
@@ -339,6 +340,16 @@ export default function GalleryScreen() {
             percent={42}
           />
           <ChapterRow title={t("gallery.chapter.title", { number: 3 })} state="completed" />
+          {/* Con el ojo, en sus dos acciones. */}
+          <ChapterRow
+            title={t("gallery.chapter.title", { number: 4 })}
+            onToggleRead={() => undefined}
+          />
+          <ChapterRow
+            title={t("gallery.chapter.title", { number: 5 })}
+            state="completed"
+            onToggleRead={() => undefined}
+          />
         </View>
 
         <Text style={styles.groupLabel}>{t("gallery.component.header")}</Text>
@@ -408,6 +419,16 @@ export default function GalleryScreen() {
             selector: ".lista .item",
           }}
           retryLabel={t("actions.retry")}
+          detailLabel={t("actions.showDetail")}
+        />
+
+        {/* Bloqueo del sitio con filtros puestos: reintentar o limpiarlos. */}
+        <ErrorState
+          title={t("state.error.blocked.title")}
+          message={t("state.error.blocked.message")}
+          detail={{ code: "BLOCKED" }}
+          retryLabel={t("actions.retry")}
+          secondaryLabel={t("discover.error.clearFilters")}
           detailLabel={t("actions.showDetail")}
         />
 
@@ -542,6 +563,10 @@ export default function GalleryScreen() {
         <Text style={styles.groupLabel}>{t("gallery.component.homeScreenEmpty")}</Text>
         <View style={styles.shellPreview}>
           <HomeScreen />
+        </View>
+        <Text style={styles.groupLabel}>{t("gallery.component.homeScreenFoldersOnly")}</Text>
+        <View style={styles.shellPreview}>
+          <HomeScreen data={{ ...SAMPLE_HOME_DATA, continueReading: null, recent: [] }} />
         </View>
 
         <Text style={styles.groupLabel}>{t("gallery.component.libraryCard")}</Text>
@@ -736,6 +761,25 @@ export default function GalleryScreen() {
             onToggleProtection={() => {}}
             onRestoreOfficialRepo={() => {}}
           />
+        </View>
+
+        <Text style={styles.groupLabel}>{t("gallery.component.updateNotices")}</Text>
+        <View style={styles.componentColumn}>
+          <Toast
+            severity="neutral"
+            message={t("updates.toast.app", { version: "9.9.9" })}
+            actionLabel={t("sources.updates.banner.view")}
+            onClose={() => undefined}
+          />
+          <UpdateCheckCard version="1.0.0" enabled status={{ kind: "idle" }} />
+          <UpdateCheckCard version="1.0.0" enabled={false} status={{ kind: "checking" }} />
+          <UpdateCheckCard version="1.0.0" enabled status={{ kind: "current" }} />
+          <UpdateCheckCard
+            version="1.0.0"
+            enabled
+            status={{ kind: "available", version: "9.9.9" }}
+          />
+          <UpdateCheckCard version="1.0.0" enabled status={{ kind: "error" }} />
         </View>
 
         <Text style={styles.groupLabel}>{t("gallery.component.onboardingScreen")}</Text>

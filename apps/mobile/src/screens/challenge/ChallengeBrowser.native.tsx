@@ -114,7 +114,8 @@ export default function ChallengeBrowser({ url, host, domains, onFinish }: Chall
   const onDone = async () => {
     if (userAgent === null) return finish(null);
     if (cookies === undefined) return finish({ cfClearance: null, userAgent });
-    if (!(await tryRead())) finish(null);
+    // Sin `cf_clearance` (el sitio no la emitió) cuenta como «modo tarro»: «Listo» es el permiso.
+    if (!(await tryRead())) finish({ cfClearance: null, userAgent });
   };
 
   const onCancel = async () => {

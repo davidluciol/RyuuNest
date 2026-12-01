@@ -174,3 +174,35 @@ describe("ChapterReadStore · terminar el capítulo lo marca solo (RF-32)", () =
     await expect(leidos.readIn(MODULO, SERIE)).resolves.toEqual(new Set(["cap-2"]));
   });
 });
+
+describe("ChapterReadStore · setRead, el ojo de la fila (#208)", () => {
+  const ref = (chapterId: string) => ({ moduleId: MODULO, seriesId: SERIE, chapterId });
+
+  it("marcar y desmarcar un capítulo no toca a los demás", async () => {
+    await leidos.setRead(ref("cap-1"), true);
+    await leidos.setRead(ref("cap-2"), true);
+    await leidos.setRead(ref("cap-1"), false);
+
+    await expect(leidos.readIn(MODULO, SERIE)).resolves.toEqual(new Set(["cap-2"]));
+  });
+
+  it("desmarcar el capítulo en curso borra su progreso: queda «Sin leer», también tras el marcado automático (#181)", async () => {
+    const progreso = new ProgressStore({ driver, clock, chapterRead: leidos });
+    await progreso.save({ ...ref("cap-3"), pageIndex: 9, pageTotal: 10 });
+
+    await leidos.setRead(ref("cap-3"), false);
+
+    await expect(leidos.isRead(MODULO, SERIE, "cap-3")).resolves.toBe(false);
+    await expect(progreso.get(MODULO, SERIE)).resolves.toBeUndefined();
+  });
+
+  it("desmarcar otro capítulo, o marcar, no toca el progreso", async () => {
+    const progreso = new ProgressStore({ driver, clock });
+    await progreso.save({ ...ref("cap-3"), pageIndex: 2, pageTotal: 10 });
+
+    await leidos.setRead(ref("cap-1"), false);
+    await leidos.setRead(ref("cap-3"), true);
+
+    await expect(progreso.get(MODULO, SERIE)).resolves.toMatchObject({ pageIndex: 2 });
+  });
+});

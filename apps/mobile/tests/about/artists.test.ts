@@ -63,6 +63,20 @@ describe("SOCIAL_NETWORKS", () => {
 });
 
 describe("ARTISTS", () => {
+  it("#210: Sweetkllrvane con los enlaces del README y su ilustración empaquetada", () => {
+    const artist = ARTISTS.find((item) => item.id === "sweetkllrvane");
+    expect(artist?.image).toBeDefined();
+    expect(safeLinks(artist as Artist).map((link) => link.url)).toEqual([
+      "https://sweetkllrvane.carrd.co/",
+      "https://www.instagram.com/sweetkllrvane/",
+      "https://www.tiktok.com/@sweetkllrvane",
+      "https://x.com/SweetKllrVane",
+      "https://www.threads.net/@sweetkllrvane",
+      "https://t.me/SweetKillerVane_Arts",
+      "https://www.twitch.tv/sweetkllrvane",
+    ]);
+  });
+
   it("ids únicos y texto de agradecimiento en el catálogo", () => {
     expect(new Set(ARTISTS.map((artist) => artist.id)).size).toBe(ARTISTS.length);
     for (const artist of ARTISTS) expect(t(artist.bioKey)).not.toBe(artist.bioKey);

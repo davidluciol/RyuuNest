@@ -35,7 +35,7 @@ import { themedStyles } from "./themedStyles";
  * mueve el foco de forma nativa; en web lo hacen las flechas).
  */
 
-const DESTINATION_ICONS: Record<BottomNavDestination, LucideIcon> = {
+export const DESTINATION_ICONS: Record<BottomNavDestination, LucideIcon> = {
   home: Castle,
   library: Gem,
   discover: MapIcon,

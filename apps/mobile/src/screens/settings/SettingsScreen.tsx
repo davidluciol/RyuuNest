@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ScrollView, Text, View, useWindowDimensions } from "react-native";
 import type { ReaderMode } from "@ryuunest/core";
 import { activeColors, layoutForWidth, spacing, typography, type Theme } from "@ryuunest/ui-tokens";
@@ -8,6 +9,7 @@ import ConfirmSheet from "../../components/ConfirmSheet";
 import ThemeRow from "../../components/ThemeRow";
 import { contentColumnStyle } from "../../components/cardStyles";
 import NoticeToast from "../../components/NoticeToast";
+import NsfwSwitchRow from "../../components/NsfwSwitchRow";
 import SettingsCard from "../../components/SettingsCard";
 import ErrorState from "../../components/ErrorState";
 import LoadingState from "../../components/LoadingState";
@@ -67,8 +69,12 @@ export interface SettingsScreenProps {
   /** Una operación en curso bloquea los controles. */
   busy?: boolean;
   onRetry?: () => void;
+  /** #207 — sección «Actualizaciones»; solo la pasa Android. */
+  updatesSection?: ReactNode;
   /** F30 — abre Ajustes → Diagnóstico. */
   onOpenDiagnostics?: () => void;
+  /** #210: vuelve a abrir el recorrido de bienvenida; sin él no sale la fila. */
+  onOpenWelcome?: () => void;
   /** Acerca de (AB2): abre Ajustes → Acerca de. */
   onOpenAbout?: () => void;
   /** F21 — flujo de hojas del respaldo (sección «Respaldo»). */
@@ -98,6 +104,8 @@ export default function SettingsScreen({
   onRetry,
   onOpenDiagnostics,
   onOpenAbout,
+  onOpenWelcome,
+  updatesSection,
   backupFlow,
   backupController = null,
   backupNotice = null,
@@ -227,18 +235,11 @@ export default function SettingsScreen({
         <View style={styles.section}>
           <SectionHeader title={t("settings.section.security")} />
           <SettingsCard>
-            <SettingsRow
-              label={t("settings.security.nsfw")}
-              hint={t("settings.security.nsfwHint")}
-              right={
-                <Switch
-                  value={nsfwVisible}
-                  disabled={busy}
-                  onValueChange={(value) => onToggleNsfw?.(value)}
-                  accessibilityLabel={t("settings.security.nsfw")}
-                  testID="settings-nsfw-switch"
-                />
-              }
+            <NsfwSwitchRow
+              value={nsfwVisible}
+              disabled={busy}
+              onChange={onToggleNsfw}
+              testID="settings-nsfw-switch"
             />
             <SettingsRow
               label={t("settings.security.installProtection")}
@@ -303,6 +304,8 @@ export default function SettingsScreen({
           </View>
         ) : null}
 
+        {updatesSection}
+
         <View style={styles.section}>
           <SectionHeader title={t("settings.section.diagnostics")} />
           <SettingsCard>
@@ -318,6 +321,14 @@ export default function SettingsScreen({
         <View style={styles.section}>
           <SectionHeader title={t("settings.section.about")} />
           <SettingsCard>
+            {onOpenWelcome === undefined ? null : (
+              <SettingsRow
+                label={t("settings.welcome.row")}
+                hint={t("settings.welcome.rowHint")}
+                onPress={onOpenWelcome}
+                right={<ChevronRight size={spacing.lg} color={colors.textSecondary} />}
+              />
+            )}
             <SettingsRow
               label={t("settings.about.row")}
               hint={t("settings.about.rowHint")}

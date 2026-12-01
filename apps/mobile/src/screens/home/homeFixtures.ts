@@ -59,16 +59,16 @@ export interface HomeData {
   recent: HomeProgress[];
   /** Carpetas de favoritos (máx. 4 para la cuadrícula 2×2, V6). */
   folders: HomeFolder[];
+  /** Hay algún módulo activo: decide la acción de las secciones vacías (#211). */
+  hasModules: boolean;
 }
 
-/**
- * Datos de ejemplo vacíos: sin progreso ni favoritos. La pantalla muestra
- * el estado vacío (EmptyState) que lleva a añadir un repositorio.
- */
+/** Datos vacíos: sin progreso, carpetas ni módulos; cada sección muestra su vacío (#211). */
 export const EMPTY_HOME_DATA: HomeData = {
   continueReading: null,
   recent: [],
   folders: [],
+  hasModules: false,
 };
 
 /**
@@ -76,6 +76,7 @@ export const EMPTY_HOME_DATA: HomeData = {
  * y 3 carpetas. Cifras coherentes (D1): 24 + 14 + 10 = 48 obras.
  */
 export const SAMPLE_HOME_DATA: HomeData = {
+  hasModules: true,
   continueReading: {
     moduleId: "ejemplo",
     seriesId: "dragon-de-ceniza",

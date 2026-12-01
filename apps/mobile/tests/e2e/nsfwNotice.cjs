@@ -20,6 +20,7 @@ const baseURL = process.env.SHELL_URL || "http://127.0.0.1:8082";
     // Mostrar contenido NSFW desde Ajustes para que el módulo B aparezca en el selector.
     await page.goto(`${baseURL}/settings`);
     await page.getByTestId("settings-nsfw-switch").click();
+    await page.getByTestId("nsfw-adult-confirm").click();
     // Sin recargar: con `goto` la página se recargaba antes de guardar el ajuste.
     await page.getByRole("tab", { name: "Aventuras" }).or(page.getByText("Aventuras", { exact: true })).last().click();
     await page.getByRole("button", { name: "Cambiar de módulo" }).waitFor({ state: "visible" });

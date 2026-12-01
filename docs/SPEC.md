@@ -33,7 +33,7 @@ RyuuNest es solo el **núcleo**: lector, biblioteca, progreso y gestor de paquet
 
 ### 1.4 Fuera de la v1
 
-Sincronización entre dispositivos (v2), descargas sin conexión (v2), anime, libros EPUB, cómics locales y noticias (v3 o después), contador de no leídos y filtro «Completado» (v2), temas alternos (pregunta abierta 7), iOS, publicación en tiendas y cualquier servidor propio. La hoja de ruta completa está en `IDEA.md`, sección 9.
+Sincronización entre dispositivos (v2), descargas sin conexión (v2), anime, libros EPUB, cómics locales y noticias (v3 o después), contador de no leídos y filtro «Completado» (v2), iOS, publicación en tiendas y cualquier servidor propio. La hoja de ruta completa está en `IDEA.md`, sección 9.
 
 ### 1.5 Usuarios y contexto
 
@@ -125,8 +125,8 @@ Sincronización entre dispositivos (v2), descargas sin conexión (v2), anime, li
 ### 3.6 Progreso
 
 - **RF-31 (M)** Un registro de progreso por serie: capítulo, versión de publicación y página.
-- **RF-32 (M)** Marcar capítulos leídos (tabla `chapter_read`), manualmente o al terminar el capítulo.
-- **RF-33 (M)** Inicio muestra "Continuar" con la lectura más reciente y una fila de recientes.
+- **RF-32 (M)** Marcar capítulos leídos (tabla `chapter_read`), manualmente o al terminar el capítulo. A mano, con un ojo por capítulo en la ficha y en la lista de capítulos del lector (salvo en el abierto): abierto marca como visto, tachado lo quita (#208). Desmarcar deja el capítulo «Sin leer»: si el progreso de la serie estaba en él, se borra. Importar un respaldo antiguo en modo «combinar» puede devolver la marca.
+- **RF-33 (M)** Inicio muestra "Continuar" con la lectura más reciente y una fila de recientes. Las dos secciones se muestran siempre, haya o no carpetas o historial; sin datos, cada una enseña «el dragón sin tesoros» y «Esperando tu primera gema» (#211). Ambas salen del historial de lectura, en móvil y web, y respetan el ajuste NSFW.
 
 ### 3.7 NSFW
 
@@ -158,7 +158,7 @@ Sincronización entre dispositivos (v2), descargas sin conexión (v2), anime, li
 | RNF-2 | Memoria del proceso | Sin cierres por memoria en la MiBox 4 (2 GB) leyendo 60 imágenes seguidas; presupuesto medido y registrado en la Fase 0 |
 | RNF-3 | Fluidez | Desplazamiento de listas sin pérdidas visibles de cuadros en el teléfono; en TV, navegación con foco sin retrasos perceptibles |
 | RNF-4 | Almacenamiento | Caché de imágenes con tope configurable (por defecto menor en TV) y botón para vaciarla |
-| RNF-5 | Privacidad | Sin telemetría, sin cuentas, sin servicios de terceros; los datos solo salen del dispositivo por exportación manual. Fuentes e iconos van empaquetados: nunca se cargan desde un CDN (tampoco en la web). Peticiones de red permitidas: los repositorios y módulos que el usuario añade o instala y, como **única excepción** de primera parte, `recommended.json` del repo oficial (RF-2b), solo al abrir Portales o a petición del usuario y nunca en segundo plano |
+| RNF-5 | Privacidad | Sin telemetría, sin cuentas, sin servicios de terceros; los datos solo salen del dispositivo por exportación manual. Fuentes e iconos van empaquetados: nunca se cargan desde un CDN (tampoco en la web). Peticiones de red permitidas: los repositorios y módulos que el usuario añade o instala y, como **única excepción** de primera parte, `recommended.json` del repo oficial (RF-2b), solo al abrir Portales o a petición del usuario y nunca en segundo plano. **Segunda excepción (#207, decisión del humano 2026-11-30):** solo en Android móvil, `GET https://api.github.com/repos/davidluciol/RyuuNest/releases/latest` para saber si hay una APK nueva: al abrir la app como mucho una vez al día (interruptor en Ajustes, encendido por defecto) o al pulsar «Buscar». No envía datos de la app ni del usuario (GitHub ve la IP, como en cualquier petición). Avisa con un toast una vez por versión; «Ver» abre la página del release y **nada se descarga ni se instala solo**. Requiere publicar el release con tag `vX.Y.Z`. El aviso de módulos con actualización usa solo lo guardado en el último sync, sin red. **Tercera excepción: actualizaciones OTA (decisión del humano 2026-11-30; excepción expresa a «sin telemetría» y «sin servicios de terceros»).** En la APK, `expo-updates` consulta Expo (`u.expo.dev`) en cada arranque, descarga sola la actualización de JavaScript si la hay y la aplica en el siguiente arranque. Cada petición lleva: `EAS-Client-ID` (identificador aleatorio por instalación, no derivado del hardware ni de una cuenta), plataforma, versión de ejecución, versiones del protocolo, canal, IDs de la actualización en uso, de la incluida en la APK y de hasta cinco que fallaron, y una vez el texto (hasta 1024 caracteres) del último error que impidió arrancar. Expo guarda ese identificador y la IP, y los usa para contar instalaciones y fallos. La app no añade nombre, correo ni datos de lectura. No ocurre en web ni en Expo Go. Fuente: <https://docs.expo.dev/eas-update/store-privacy-declarations/> |
 | RNF-6 | Seguridad | Modelo de la sección 7; nada se instala sin confirmación |
 | RNF-7 | Accesibilidad | Contraste WCAG AA; áreas táctiles de al menos 48 × 48 dp (con `hitSlop` cuando el elemento visible es menor, como los chips de 36 px o las insignias de 24 px); etiquetas accesibles en botones con icono; estados nunca solo por color; `prefers-reduced-motion` |
 | RNF-8 | Resiliencia | Un módulo roto, lento o bloqueado no tumba la app: tiempo límite, errores contenidos y reintento manual |
@@ -342,7 +342,9 @@ export class ModuleError extends Error {
   details?: { url?: string; status?: number; selector?: string };
 }
 ```
-`BLOCKED` identifica protecciones anti-bot. Se informa al usuario. **Verificación con navegador visible (F100, decisión del humano 2026-11-21; reemplaza «no se intenta resolver», P-8):** si el error trae una URL de los dominios del módulo (`permissions.domains`, solo https), «Reintentar» ofrece abrir esa página en un navegador visible dentro de la app, **solo por acción del usuario y tras una confirmación explícita**. El módulo **no** puede abrirlo (no está en `Host`) ni declara nada nuevo en el manifest. El navegador no expone puente JS, no inyecta scripts, no abre ventanas y no navega fuera de esos dominios; al superarse el reto se guardan solo `cf_clearance` y el User-Agent del navegador, por host exacto y con caducidad, en el almacén seguro del dispositivo (`expo-secure-store`); **nunca** en respaldos ni en diagnóstico. Desde entonces `host.fetch` envía esa cookie y ese User-Agent a ese host (solo https) hasta que caduque. Sirve para el reto de página de Cloudflare, no para retos propios de un sitio. Sin el módulo nativo de cookies (Expo Go) se guarda solo el User-Agent y la cookie queda en el almacén de cookies del sistema.
+`BLOCKED` identifica protecciones anti-bot. Se informa al usuario. **Verificación con navegador visible (F100, decisión del humano 2026-11-21; reemplaza «no se intenta resolver», P-8):** si el error trae una URL de los dominios del módulo (`permissions.domains`, solo https), «Reintentar» ofrece abrir esa página en un navegador visible dentro de la app, **solo por acción del usuario y tras una confirmación explícita**. El módulo **no** puede abrirlo (no está en `Host`) ni declara nada nuevo en el manifest. El navegador no expone puente JS, no inyecta scripts, no abre ventanas y no navega fuera de esos dominios; al superarse el reto se guardan solo `cf_clearance` y el User-Agent del navegador, por host exacto y con caducidad, en el almacén seguro del dispositivo (`expo-secure-store`); **nunca** en respaldos ni en diagnóstico. Desde entonces `host.fetch` envía esa cookie y ese User-Agent a ese host (solo https) hasta que caduque. Sirve para el reto de página de Cloudflare, no para retos propios de un sitio. Sin el módulo nativo de cookies (Expo Go), o si el sitio no emite `cf_clearance`, «Listo» guarda solo el User-Agent y la cookie queda en el almacén de cookies del sistema.
+
+**Navegador oculto (F100 parte 3, decisión del humano 2026-11-30, #209).** Hay sitios que dejan pasar al navegador pero siguen rechazando al cliente HTTP de la app. En un host cuya verificación el usuario **terminó en esta sesión** (la hoja lo avisa antes), si un GET recibe el reto de Cloudflare (403/503 reconocido como reto), la app lo repite con `fetch()` dentro de un WebView oculto abierto en ese mismo origen. Límites: solo GET, https y texto; mismo origen (una respuesta que acabe en otro se descarta); cabeceras de una lista blanca; cuerpo y tiempo acotados; solo se inyectan scripts propios; sin ventanas nuevas y sin salir del host. El permiso vive en memoria y **se retira al cerrar la app**; el módulo no puede pedirlo ni usar el WebView directamente. No resuelve comprobaciones interactivas: esas siguen en el navegador visible.
 
 Un módulo script no puede importar `ModuleError` (solo recibe `host`), así que lanza un `Error` con `name === "ModuleError"`, un `code` del contrato y, opcional, `details`; el runtime lo convierte en un `ModuleError` real. Cualquier otro error del módulo llega como `INTERNAL`.
 
@@ -681,17 +683,16 @@ Patrón: etiqueta estructural en mayúsculas (`label-sm`, con tracking) y títul
 
 ### 11.8 Wireframes de pantallas sin diseño
 
-**Primer uso (3 pasos)**
-```text
- 1/3  Bienvenida                2/3  Añadir repositorio          3/3  Instalar un módulo
-┌──────────────────────┐     ┌──────────────────────────┐     ┌──────────────────────────┐
-│     [dragón grande]   │     │ Pega la URL del repo      │     │ Módulos disponibles       │
-│  RyuuNest no trae     │     │ [ https://…          ][📋]│     │ [✓] Módulo A  declarativo │
-│  fuentes: las añades  │     │                           │     │ [ ] Módulo B  script ⚠    │
-│  tú.                  │     │ [ Importar respaldo ]     │     │                           │
-│     [ Empezar ]      │     │       [ Continuar ]       │     │    [ Ir a leer ]          │
-└──────────────────────┘     └──────────────────────────┘     └──────────────────────────┘
-```
+**Bienvenida y primer uso (#210, solo app móvil; la web no la tiene)**
+
+Pasos (8, revisión UI/UX del 2026-12-01): 1 bienvenida · 2 temas, con vista previa en miniatura (Dragon Night, Medianoche, Brasa, Amatista e importados) · 3 «Abre tus portales»: el repositorio oficial se registra solo al llegar (P-85), campo opcional para uno propio y lista de módulos con instalación confirmada a mano (AC-1, AC-8; en TV, «Importar respaldo») · 4 un consejo sobre la verificación de algunos portales, en una frase (el detalle, incluido el navegador oculto, está en la hoja de F100) · 5 conoce tu guarida: filas compactas con el icono de cada pestaña y el lector · 6 «Tú decides qué ver y qué se instala»: NSFW (apagado en instalaciones nuevas; encenderlo confirma la mayoría de edad, también en Ajustes) y protección de instalación (apagada por defecto) · 7 artistas y comunidad (`ARTISTS`, agradecimiento arriba, foto y redes solo con icono) · 8 cierre.
+
+- Progreso por segmentos, flecha para volver desde el segundo paso y un botón principal. «Saltar» está en todos menos el último y termina sin instalar nada. En el primer uso, el paso 3 no continúa sin un módulo activo y el botón final «Descubrir mi primera historia» abre Aventuras.
+- Cada paso entra con opacidad y desplazamiento (180 ms, `ease-out`); con «reducir movimiento», sin animación.
+- Sale solo en instalaciones nuevas (sin módulos instalados ni repositorios propios; el oficial no cuenta). Quien completó o saltó el recorrido no lo vuelve a ver.
+- Ajustes → «Ver la bienvenida» lo repite con las fuentes, preferencias y temas reales: deja avanzar sin instalar y toda instalación sigue pidiendo confirmación. El último botón es «Cerrar».
+- El paso en curso sobrevive al cambio de tema (que vuelve a montar la app), pero no a cerrarla.
+- La app no tiene servidor propio: un repositorio es la lista de módulos, y los módulos corren en el dispositivo.
 
 **TV:** riel lateral con foco a la izquierda, filas horizontales de portadas con anillo de foco visible, sin barra inferior; el primer uso prioriza «Importar respaldo».
 
@@ -785,7 +786,7 @@ Rige `docs/DESIGN_RULES.md` completo. Las que se comprueban de forma automática
 - Sin sombras, degradados, brillos ni vidrio esmerilado; la profundidad sale de los niveles de superficie.
 - Sin emojis ni glifos de texto como iconos; un solo conjunto (Lucide).
 - Sin texto claro sobre `accent` ni `progress`.
-- Una etiqueta por concepto, igual en todas las pantallas; sin tarjetas-mascota ni textos de ambiente.
+- Una etiqueta por concepto, igual en todas las pantallas; sin tarjetas-mascota ni textos de ambiente. **Excepción (#210):** el recorrido de bienvenida usa tono temático.
 - Datos de ejemplo ficticios y coherentes entre pantallas (13); nada que un módulo no pueda dar.
 - Sin pantallas, componentes ni textos de relleno inventados.
 - Movimiento: transiciones cortas; nada animado en el lector; se respeta `prefers-reduced-motion`.
@@ -802,7 +803,7 @@ Rige `docs/DESIGN_RULES.md` completo. Las que se comprueban de forma automática
 | Carga breve | Acción corta | Pequeño |
 | Lector | Ninguno | Ninguno |
 
-Todo estado vacío o de error lleva una acción siguiente (añadir repo, reintentar, ver detalle). Las cadenas viven en el archivo de traducciones.
+Todo estado vacío o de error lleva una acción siguiente (añadir repo, reintentar, ver detalle). Excepción (#211): en Inicio, con dos secciones vacías, la acción sale una sola vez: «Ir a Aventuras», o «Añadir repositorio» si no hay módulos activos. Las cadenas viven en el archivo de traducciones.
 
 ---
 
@@ -912,7 +913,7 @@ La v2 y la v3 están en `IDEA.md`, sección 9.
 4. **Un favorito en varias carpetas:** hoy una sola (D-12); reevaluar si hace falta.
 5. **Búsqueda con filtros de género o tipo dentro de un módulo:** fuera de la v1; decidir si entra en la v2. **Actualización (T43, 2026-11-14):** los módulos ya declaran sus filtros (`filters()` y `search(query, page, filters)`, §6.3); falta la UI.
 6. **Nombre:** verificación de disponibilidad pendiente (sección 15).
-7. **Temas:** el selector de Ajustes y el PRD muestran 4 temas (Dragon Night, Ember Hearth, Arcane Vault, Moonlit Frost), pero solo Dragon Night tiene las 7 pantallas (Lector incluido). Propuesta: la v1 trae solo Dragon Night, con tokens semánticos que permitan añadir temas, y el selector no se muestra hasta que existan dos. Decide el autor.
+7. **Temas (resuelta: la app trae Dragon Night, Medianoche, Brasa y Amatista y permite importar temas; Ember Hearth, Arcane Vault y Moonlit Frost no existen en la app).** Texto histórico: el selector de Ajustes y el PRD muestran 4 temas (Dragon Night, Ember Hearth, Arcane Vault, Moonlit Frost), pero solo Dragon Night tiene las 7 pantallas (Lector incluido). Propuesta: la v1 trae solo Dragon Night, con tokens semánticos que permitan añadir temas, y el selector no se muestra hasta que existan dos. Decide el autor.
 8. **Tipos de obra:** el diseño filtra por Manga, Manhwa y Cómic; el SPEC y `IDEA.md` incluyen manhua. El contrato admite los cuatro (D-13); decidir si los filtros muestran los cuatro.
 9. **Violeta `accent-alt`:** `docs/DESIGN.md` lo reserva para descubrimiento, pero `docs/DESIGN_RULES.md` V1 limita el color de acento. Regla provisional: no se usa en la v1.
 10. **Pantallas sin diseño (11.5):** decidir cuáles se generan en Stitch antes de la Fase 6b.

@@ -5,7 +5,7 @@ import { activeColors, spacing, touchTarget } from "@ryuunest/ui-tokens";
 
 import { textStyle } from "./textStyle";
 import {
-  type ErrorSeverity,
+  type ToastSeverity,
   severityColor,
   TOAST_DURATION_MS,
   toastActionStyle,
@@ -32,7 +32,7 @@ export interface ToastProps {
   /** Mensaje del aviso, completo y sin «…» (T7). */
   message: string;
   /** Severidad: fija el color del borde y de la acción. */
-  severity?: ErrorSeverity;
+  severity?: ToastSeverity;
   /** Etiqueta de la acción opcional (p. ej. «Reintentar»). */
   actionLabel?: string;
   onAction?: () => void;
@@ -49,7 +49,7 @@ export default function Toast({
   onClose,
   testID,
 }: ToastProps) {
-  const accent = severityColor(severity);
+  const accent = severity === "neutral" ? colors.textPrimary : severityColor(severity);
 
   useEffect(() => {
     const timer = setTimeout(onClose, TOAST_DURATION_MS);
