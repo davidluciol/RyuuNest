@@ -158,7 +158,8 @@ export async function loadFromApi(
     !catalogOnly &&
     query.trim() === "" &&
     !filtering;
-  const rows = !inSection && !catalogOnly;
+  // #209: con texto o filtros las filas no se ven; no se piden (M440 limita y bloquea).
+  const rows = !inSection && !catalogOnly && query.trim() === "" && !filtering;
   // Los grupos se leen antes de buscar: de ellos depende cómo viaja cada selección.
   const filterGroups: DiscoverFilter[] =
     !inSection && flags.hasFilters === true && api.filters

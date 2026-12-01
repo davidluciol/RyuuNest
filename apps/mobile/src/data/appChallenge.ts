@@ -6,6 +6,7 @@ import { createChallengeController } from "./challengeController";
 import {
   BROWSER_FETCH_ENABLED,
   createBrowserFetchController,
+  gatedBrowser,
   withBrowserFallback,
 } from "./browserFetch";
 
@@ -49,5 +50,9 @@ export const appBrowserFetch = createBrowserFetchController();
 
 /** La `Http` de los módulos con el respaldo del WebView si el interruptor está activo. */
 export function withAppBrowserFallback(http: Http): Http {
-  return BROWSER_FETCH_ENABLED ? withBrowserFallback(http, appBrowserFetch) : http;
+  if (!BROWSER_FETCH_ENABLED) return http;
+  return withBrowserFallback(
+    http,
+    gatedBrowser(appBrowserFetch, (host) => appChallenge.allowsHiddenBrowser(host)),
+  );
 }

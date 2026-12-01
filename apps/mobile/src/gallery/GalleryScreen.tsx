@@ -421,6 +421,16 @@ export default function GalleryScreen() {
           detailLabel={t("actions.showDetail")}
         />
 
+        {/* Bloqueo del sitio con filtros puestos: reintentar o limpiarlos. */}
+        <ErrorState
+          title={t("state.error.blocked.title")}
+          message={t("state.error.blocked.message")}
+          detail={{ code: "BLOCKED" }}
+          retryLabel={t("actions.retry")}
+          secondaryLabel={t("discover.error.clearFilters")}
+          detailLabel={t("actions.showDetail")}
+        />
+
         <Text style={styles.groupLabel}>{t("gallery.component.loadingState")}</Text>
         <LoadingState
           title={t("state.loading.title")}

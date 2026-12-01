@@ -33,6 +33,11 @@ export interface ChallengeController {
   finish(solution: ChallengeSolution | null): void;
   /** Pregunta, abre el navegador y guarda la verificación. Devuelve si quedó guardada. */
   verify(moduleId: string, url: string): Promise<boolean>;
+  /**
+   * ¿El usuario terminó la verificación de ese host exacto en esta sesión? Es el permiso del
+   * navegador oculto: vive en memoria, así que se retira al cerrar la app.
+   */
+  allowsHiddenBrowser(host: string): boolean;
 }
 
 const IDLE: ChallengeState = { phase: "idle" };
@@ -43,6 +48,7 @@ export function createChallengeController(deps: ChallengeControllerDeps): Challe
   let pendingAnswer: ((accepted: boolean) => void) | null = null;
   let pendingSolution: ((solution: ChallengeSolution | null) => void) | null = null;
   const listeners = new Set<() => void>();
+  const verified = new Set<string>();
 
   const set = (next: ChallengeState) => {
     state = next;
@@ -51,6 +57,7 @@ export function createChallengeController(deps: ChallengeControllerDeps): Challe
 
   return {
     getState: () => state,
+    allowsHiddenBrowser: (host) => verified.has(host),
     subscribe(listener) {
       listeners.add(listener);
       return () => {
@@ -83,7 +90,7 @@ export function createChallengeController(deps: ChallengeControllerDeps): Challe
               set({ phase: "browse", host: new URL(target).hostname, url: target, domains });
             }),
         };
-        return await solveChallenge(url, {
+        const saved = await solveChallenge(url, {
           domains,
           browser,
           store,
@@ -94,6 +101,8 @@ export function createChallengeController(deps: ChallengeControllerDeps): Challe
               set({ phase: "confirm", host });
             }),
         });
+        if (saved) verified.add(new URL(url).hostname.toLowerCase());
+        return saved;
       } catch {
         // URL fuera de los dominios del módulo o fallo del almacén: no se verifica.
         return false;

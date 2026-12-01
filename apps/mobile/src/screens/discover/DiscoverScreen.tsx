@@ -30,6 +30,7 @@ import {
   countActiveFilters,
   hasNsfwBorder,
   showDiscoverRows,
+  moduleErrorCopy,
   visibleDiscoverEntries,
   visibleDiscoverFilters,
   visibleDiscoverModules,
@@ -168,8 +169,13 @@ export default function DiscoverScreen({
         ) : null}
         <View style={styles.stateWrap}>
           <ErrorState
-            title={t("state.error.module.title")}
-            message={view.error.cause}
+            {...moduleErrorCopy(view.error)}
+            {...(view.canClearFilters
+              ? {
+                  secondaryLabel: t("discover.error.clearFilters"),
+                  onSecondary: () => onApplyFilters?.({}),
+                }
+              : {})}
             detail={{
               ...(view.error.moduleName === "" ? {} : { module: view.error.moduleName }),
               url: view.error.url,
