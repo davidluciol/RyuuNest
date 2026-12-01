@@ -99,6 +99,7 @@ export default function HomeScreen({
                 ? t("home.action.continueChapter", { number: data.continueReading.chapterNumber })
                 : t("home.action.resume")
             }
+            blurCover={data.continueReading.blurCover === true}
             onPress={() => onContinue?.(data.continueReading!)}
           />
         ) : (
@@ -128,6 +129,7 @@ export default function HomeScreen({
                 {...(item.cover === undefined ? {} : { cover: item.cover })}
                 chapter={item.chapterLabel}
                 progress={item.pageTotal > 0 ? item.pageIndex / item.pageTotal : 0}
+                blurCover={item.blurCover === true}
                 onPress={() => onRecentPress?.(item)}
               />
             ))}

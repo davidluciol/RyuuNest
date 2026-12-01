@@ -33,6 +33,8 @@ export interface HomeProgress {
   pageTotal: number;
   /** Metadatos superiores (fuente · estado). */
   meta: string;
+  /** RF-36: portada difuminada (obra NSFW con el interruptor apagado). */
+  blurCover?: boolean;
 }
 
 /** Datos de una carpeta de favoritos para Inicio. */

@@ -12,6 +12,7 @@ export { fontFiles, fontLicenses, type FontFile } from "./fonts";
 export { spacing, type SpacingToken } from "./spacing";
 export { markers, type MarkerToken } from "./markers";
 export { radii, type RadiusToken } from "./radii";
+export { nsfwCoverBlurRadius } from "./blur";
 export {
   breakpoints,
   contentMaxWidth,

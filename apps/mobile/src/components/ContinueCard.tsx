@@ -2,7 +2,7 @@
 import { Image } from "expo-image";
 import { Text, View, type ImageSourcePropType } from "react-native";
 import { Play } from "../icons";
-import { activeColors, radii, spacing, typography } from "@ryuunest/ui-tokens";
+import { activeColors, nsfwCoverBlurRadius, radii, spacing, typography } from "@ryuunest/ui-tokens";
 
 import Badge from "./Badge";
 import Button from "./Button";
@@ -41,6 +41,8 @@ export interface ContinueCardProps {
   pageTotal: number;
   /** Etiqueta del botón primario (p. ej. «Continuar cap. 41»). */
   actionLabel: string;
+  /** RF-36: portada difuminada (obra NSFW con el interruptor apagado). */
+  blurCover?: boolean;
   onPress?: () => void;
 }
 
@@ -53,6 +55,7 @@ export default function ContinueCard({
   pageIndex,
   pageTotal,
   actionLabel,
+  blurCover = false,
   onPress,
 }: ContinueCardProps) {
   const colors = continueCardColors();
@@ -64,7 +67,9 @@ export default function ContinueCard({
   return (
     <View style={[styles.container, shape]}>
       <View style={[styles.coverWrap, { width: CONTINUE_CARD_COVER_WIDTH, height: coverHeight }]}>
-        {cover ? <Image source={cover} style={styles.cover} /> : null}
+        {cover ? (
+          <Image source={cover} style={styles.cover} blurRadius={blurCover ? nsfwCoverBlurRadius : 0} />
+        ) : null}
         {kind ? (
           <View style={styles.badgeWrap}>
             <Badge label={kind} />
