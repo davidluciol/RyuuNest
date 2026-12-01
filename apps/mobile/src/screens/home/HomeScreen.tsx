@@ -2,6 +2,9 @@ import { useWindowDimensions, ScrollView, View } from "react-native";
 import { Flame, History, Gem } from "../../icons";
 import { activeColors, gridMaxWidth, layoutForWidth, spacing } from "@ryuunest/ui-tokens";
 
+import { cardCapacity, cardWidth } from "../../components/cardCapacity";
+import { FOLDER_CARD_MIN_WIDTH } from "../../components/folderCardStyles";
+
 import { contentColumnStyle } from "../../components/cardStyles";
 import ContinueCard from "../../components/ContinueCard";
 import DragonTreasure from "../../components/DragonTreasure";
@@ -52,6 +55,14 @@ export default function HomeScreen({
 }: HomeScreenProps) {
   const { width } = useWindowDimensions();
   const layout = layoutForWidth(width);
+  // #212: cuántas carpetas caben enteras según el ancho útil (tope del contenido menos márgenes).
+  const folderAvailable = Math.min(width, gridMaxWidth) - 2 * layout.margin;
+  const folderColumns = cardCapacity({
+    available: folderAvailable,
+    gap: layout.gap,
+    minCardWidth: FOLDER_CARD_MIN_WIDTH,
+  });
+  const folderWidth = cardWidth(folderAvailable, layout.gap, folderColumns);
 
   // #211: las dos secciones de lectura salen siempre; una sola acción en toda la pantalla.
   const emptyAction = {
@@ -149,13 +160,14 @@ export default function HomeScreen({
           />
           <View style={[styles.folderGrid, { gap: layout.gap }]}>
             {data.folders.map((folder) => (
-              <FolderCard
-                key={folder.id}
-                name={folder.name}
-                {...(folder.description === undefined ? {} : { description: folder.description })}
-                count={folder.count}
-                onPress={() => onFolderPress?.(folder.id)}
-              />
+              <View key={folder.id} style={{ width: folderWidth }}>
+                <FolderCard
+                  name={folder.name}
+                  {...(folder.description === undefined ? {} : { description: folder.description })}
+                  count={folder.count}
+                  onPress={() => onFolderPress?.(folder.id)}
+                />
+              </View>
             ))}
           </View>
         </View>
