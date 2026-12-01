@@ -275,6 +275,18 @@ describe("loadHomeData (F46)", () => {
   });
 });
 
+describe("#211 — hasModules (la acción del vacío)", () => {
+  it("sin módulos activos es false; con uno, true", async () => {
+    expect((await loadHomeData(driver)).hasModules).toBe(false);
+    await driver.run(
+      "INSERT INTO module (id, version, runtime, kinds, enabled, installed_at) VALUES ('m', '1.0.0', 'declarative', '[]', 0, 1)",
+    );
+    expect((await loadHomeData(driver)).hasModules).toBe(false);
+    await driver.run("UPDATE module SET enabled = 1");
+    expect((await loadHomeData(driver)).hasModules).toBe(true);
+  });
+});
+
 describe("loadRecentList (F82)", () => {
   it("da como máximo 9 series, la más reciente primero, una por serie", async () => {
     for (let i = 0; i < 11; i += 1) {

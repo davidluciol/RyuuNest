@@ -62,15 +62,29 @@ describe("loadLibraryWeb / loadHomeWeb", () => {
     expect(data.entries.find((e) => e.seriesId === "s-2")?.nsfw).toBe(true);
   });
 
-  it("Inicio: «continuar» = series con progreso; vacío real si no hay favoritos", async () => {
+  it("Inicio sale del historial (no solo de favoritos) y sin lecturas queda vacío (#211)", async () => {
     const driver = await openMigratedDriver();
     const empty = await loadHomeWeb(driver);
-    expect(empty.continueReading).toEqual([]);
-    expect(empty.isEmpty).toBe(true);
+    expect(empty).toEqual({ continueReading: [], recent: [], hasModules: false });
 
     await seed(driver);
+    await driver.run(
+      "INSERT INTO progress (module_id, series_id, chapter_id, page_index, page_total, updated_at) VALUES ('demo', 'suelta', 'c1', 1, 5, 2000)",
+    );
     const home = await loadHomeWeb(driver);
-    expect(home.continueReading.map((e) => e.seriesId)).toEqual(["s-1"]);
-    expect(home.isEmpty).toBe(false);
+    expect(home.continueReading.map((e) => e.seriesId)).toEqual(["suelta", "s-1"]);
+    expect(home.recent).toEqual(home.continueReading);
+    expect(home.continueReading[1]?.progress).toMatchObject({ chapterId: "ch-2", pageIndex: 3, pageTotal: 10 });
+  });
+
+  it("Inicio oculta el NSFW salvo que el ajuste esté encendido (RF-35)", async () => {
+    const driver = await openMigratedDriver();
+    await seed(driver);
+    await driver.run(
+      "INSERT INTO progress (module_id, series_id, chapter_id, page_index, page_total, updated_at) VALUES ('demo', 's-2', 'c1', 1, 5, 2000)",
+    );
+    expect((await loadHomeWeb(driver)).recent.map((e) => e.seriesId)).toEqual(["s-1"]);
+    await driver.run("INSERT INTO setting (key, value) VALUES ('settings.nsfwVisible', 'true')");
+    expect((await loadHomeWeb(driver)).recent.map((e) => e.seriesId)).toEqual(["s-2", "s-1"]);
   });
 });

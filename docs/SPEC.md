@@ -126,7 +126,7 @@ Sincronización entre dispositivos (v2), descargas sin conexión (v2), anime, li
 
 - **RF-31 (M)** Un registro de progreso por serie: capítulo, versión de publicación y página.
 - **RF-32 (M)** Marcar capítulos leídos (tabla `chapter_read`), manualmente o al terminar el capítulo.
-- **RF-33 (M)** Inicio muestra "Continuar" con la lectura más reciente y una fila de recientes.
+- **RF-33 (M)** Inicio muestra "Continuar" con la lectura más reciente y una fila de recientes. Las dos secciones se muestran siempre, haya o no carpetas o historial; sin datos, cada una enseña «el dragón sin tesoros» y «Esperando tu primera gema» (#211). Ambas salen del historial de lectura, en móvil y web, y respetan el ajuste NSFW.
 
 ### 3.7 NSFW
 
@@ -802,7 +802,7 @@ Rige `docs/DESIGN_RULES.md` completo. Las que se comprueban de forma automática
 | Carga breve | Acción corta | Pequeño |
 | Lector | Ninguno | Ninguno |
 
-Todo estado vacío o de error lleva una acción siguiente (añadir repo, reintentar, ver detalle). Las cadenas viven en el archivo de traducciones.
+Todo estado vacío o de error lleva una acción siguiente (añadir repo, reintentar, ver detalle). Excepción (#211): en Inicio, con dos secciones vacías, la acción sale una sola vez: «Ir a Aventuras», o «Añadir repositorio» si no hay módulos activos. Las cadenas viven en el archivo de traducciones.
 
 ---
 

@@ -19,8 +19,8 @@ export interface EmptyStateProps {
   title: string;
   /** Texto de apoyo opcional bajo el título. */
   message?: string;
-  /** Etiqueta de la acción siguiente (obligatoria: todo vacío lleva una). */
-  actionLabel: string;
+  /** Acción siguiente: toda pantalla vacía lleva una; solo se omite si otro vacío de la misma pantalla ya la ofrece. */
+  actionLabel?: string;
   onAction?: () => void;
   /** Escala del dragón: mediano por defecto (§11.12). */
   scale?: StateScale;
@@ -44,7 +44,7 @@ export default function EmptyState({
         {title}
       </Text>
       {message ? <Text style={[styles.message, { color: colors.message }]}>{message}</Text> : null}
-      <Button label={actionLabel} onPress={onAction} />
+      {actionLabel ? <Button label={actionLabel} onPress={onAction} /> : null}
     </View>
   );
 }

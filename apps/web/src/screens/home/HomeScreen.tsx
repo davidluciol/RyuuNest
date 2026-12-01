@@ -4,6 +4,7 @@ import { useNavigate } from "react-router";
 import { t } from "@ryuunest/i18n";
 
 import CoverCard from "../../components/CoverCard";
+import DragonTreasure from "../../components/DragonTreasure";
 import EmptyState from "../../components/EmptyState";
 import ErrorState from "../../components/ErrorState";
 import LoadingState from "../../components/LoadingState";
@@ -15,8 +16,9 @@ import { loadHomeWeb, type HomeWebData } from "../library/libraryData";
 
 /**
  * F25 — Inicio web: «Continuar la Aventura» (series con progreso, reanuda en el
- * capítulo y página guardados), «Lecturas Recientes» y carpetas, todo sobre la
- * base real. Sin datos de ejemplo: vacío real si no hay favoritos.
+ * capítulo y página guardados), y «Lecturas
+ * Recientes» sobre el historial real (sin carpetas aún). #211: cada sección sale
+ * siempre, con su propio estado vacío.
  */
 export default function HomeScreen() {
   const services = useServices();
@@ -56,56 +58,59 @@ export default function HomeScreen() {
           testID="home-error"
         />
       )}
-      {view.status === "ready" &&
-        (view.data.isEmpty ? (
-          <EmptyState
-            title={t("state.empty.home.title")}
-            message={t("state.empty.home.message")}
-            actionLabel={t("actions.addRepository")}
-            onAction={() => navigate("/sources")}
-            testID="home-empty"
-          />
-        ) : (
-          <div className="home-content">
-            {view.data.continueReading.length > 0 && (
-              <section className="home-section">
-                <h2 className="t-title-lg">{t("home.section.continue")}</h2>
-                <ul className="home-row" data-testid="home-continue">
-                  {view.data.continueReading.map((entry) => (
-                    <li key={`${entry.moduleId}:${entry.seriesId}`}>
-                      <CoverCard
-                        entry={entry}
-                        onClick={() =>
-                          entry.progress !== null &&
-                          navigate(
-                            readerPath(entry.moduleId, entry.seriesId, entry.progress.chapterId),
-                          )
-                        }
-                        testID={`home-continue-${entry.seriesId}`}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </section>
+      {view.status === "ready" && (
+        <div className="home-content">
+          <section className="home-section">
+            <h2 className="t-title-lg">{t("home.section.continue")}</h2>
+            {view.data.continueReading.length > 0 ? (
+              <ul className="home-row" data-testid="home-continue">
+                {view.data.continueReading.map((entry) => (
+                  <li key={`${entry.moduleId}:${entry.seriesId}`}>
+                    <CoverCard
+                      entry={entry}
+                      onClick={() =>
+                        navigate(readerPath(entry.moduleId, entry.seriesId, entry.chapterId))
+                      }
+                      testID={`home-continue-${entry.seriesId}`}
+                    />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <EmptyState
+                title={t("home.empty.title")}
+                illustration={<DragonTreasure />}
+                actionLabel={t(view.data.hasModules ? "actions.goToDiscover" : "actions.addRepository")}
+                onAction={() => navigate(view.data.hasModules ? "/discover" : "/sources")}
+                testID="home-continue-empty"
+              />
             )}
-            {view.data.recent.length > 0 && (
-              <section className="home-section">
-                <h2 className="t-title-lg">{t("home.section.recent")}</h2>
-                <ul className="home-row" data-testid="home-recent">
-                  {view.data.recent.map((entry) => (
-                    <li key={`${entry.moduleId}:${entry.seriesId}`}>
-                      <CoverCard
-                        entry={entry}
-                        onClick={() => navigate(seriesPath(entry.moduleId, entry.seriesId))}
-                        testID={`home-recent-${entry.seriesId}`}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </section>
+          </section>
+          <section className="home-section">
+            <h2 className="t-title-lg">{t("home.section.recent")}</h2>
+            {view.data.recent.length > 0 ? (
+              <ul className="home-row" data-testid="home-recent">
+                {view.data.recent.map((entry) => (
+                  <li key={`${entry.moduleId}:${entry.seriesId}`}>
+                    <CoverCard
+                      entry={entry}
+                      onClick={() => navigate(seriesPath(entry.moduleId, entry.seriesId))}
+                      testID={`home-recent-${entry.seriesId}`}
+                    />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              // Las dos salen del mismo historial: la acción ya está en «Continuar».
+              <EmptyState
+                title={t("home.empty.title")}
+                illustration={<DragonTreasure />}
+                testID="home-recent-empty"
+              />
             )}
-          </div>
-        ))}
+          </section>
+        </div>
+      )}
     </div>
   );
 }

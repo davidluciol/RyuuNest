@@ -40,9 +40,12 @@ export async function loadHomeData(
   const nsfwVisible = options.nsfwVisible === true;
   const recent = (await listLastRead(driver, { limit: RECENT_LIMIT, nsfwVisible })).map(toProgress);
 
+  const module = await driver.get("SELECT 1 AS n FROM module WHERE enabled = 1 LIMIT 1");
+
   return {
     continueReading: recent[0] ?? null,
     recent,
+    hasModules: module !== undefined,
     folders: await loadFolders(driver, nsfwVisible),
   };
 }

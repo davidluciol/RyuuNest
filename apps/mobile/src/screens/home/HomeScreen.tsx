@@ -4,6 +4,7 @@ import { activeColors, gridMaxWidth, layoutForWidth, spacing } from "@ryuunest/u
 
 import { contentColumnStyle } from "../../components/cardStyles";
 import ContinueCard from "../../components/ContinueCard";
+import DragonTreasure from "../../components/DragonTreasure";
 import EmptyState from "../../components/EmptyState";
 import FolderCard from "../../components/FolderCard";
 import RecentCard from "../../components/RecentCard";
@@ -17,8 +18,8 @@ import { themedStyles } from "../../components/themedStyles";
  * F13 — pantalla Inicio (RF-14, RF-33, RF-41, SPEC §11.5): máximo 4
  * secciones — Continuar (hero), Lecturas Recientes (carrusel) y Tesoros
  * Guardados (carpetas). Sin «Novedades de Portales» ni tarjeta de estado
- * del nido (fuera de la v1, anotado en DIFFS.md). Estado vacío cuando no
- * hay favoritos ni progreso.
+ * del nido (fuera de la v1, anotado en DIFFS.md). #211: «Continuar» y
+ * recientes salen siempre, cada una con su propio estado vacío.
  */
 
 const colors = activeColors;
@@ -36,8 +37,8 @@ export interface HomeScreenProps {
   onSeeAllRecent?: () => void;
   /** Callback de la acción «Ver todas» de carpetas. */
   onSeeAllFolders?: () => void;
-  /** Callback del estado vacío (añadir repositorio). */
-  onEmptyAction?: () => void;
+  /** Acción de las secciones vacías: a Aventuras si hay módulos; si no, a Portales. */
+  onEmptyAction?: (hasModules: boolean) => void;
 }
 
 export default function HomeScreen({
@@ -52,21 +53,14 @@ export default function HomeScreen({
   const { width } = useWindowDimensions();
   const layout = layoutForWidth(width);
 
-  const hasContent =
-    data.continueReading !== null || data.recent.length > 0 || data.folders.length > 0;
-
-  if (!hasContent) {
-    return (
-      <View style={styles.emptyWrap} testID="screen-home">
-        <EmptyState
-          title={t("state.empty.home.title")}
-          message={t("state.empty.home.message")}
-          actionLabel={t("actions.addRepository")}
-          onAction={onEmptyAction}
-        />
-      </View>
-    );
-  }
+  // #211: las dos secciones de lectura salen siempre; una sola acción en toda la pantalla.
+  const emptyAction = {
+    actionLabel: t(data.hasModules ? "actions.goToDiscover" : "actions.addRepository"),
+    onAction: () => onEmptyAction?.(data.hasModules),
+  };
+  const emptySection = (action: Partial<typeof emptyAction>) => (
+    <EmptyState title={t("home.empty.title")} scale="sm" illustration={<DragonTreasure />} {...action} />
+  );
 
   return (
     <ScrollView
@@ -78,14 +72,18 @@ export default function HomeScreen({
         { paddingHorizontal: layout.margin, gap: layout.gap * 2 },
       ]}
     >
-      {data.continueReading ? (
-        <View style={styles.section}>
-          <SectionHeader
-            title={t("home.section.continue")}
-            icon={Flame}
-            actionLabel={t("home.action.resume")}
-            onAction={() => onContinue?.(data.continueReading!)}
-          />
+      <View style={styles.section}>
+        <SectionHeader
+          title={t("home.section.continue")}
+          icon={Flame}
+          {...(data.continueReading
+            ? {
+                actionLabel: t("home.action.resume"),
+                onAction: () => onContinue?.(data.continueReading!),
+              }
+            : {})}
+        />
+        {data.continueReading ? (
           <ContinueCard
             kind={data.continueReading.kind ?? undefined}
             title={data.continueReading.title}
@@ -103,17 +101,20 @@ export default function HomeScreen({
             }
             onPress={() => onContinue?.(data.continueReading!)}
           />
-        </View>
-      ) : null}
+        ) : (
+          emptySection(emptyAction)
+        )}
+      </View>
 
-      {data.recent.length > 0 ? (
-        <View style={styles.section}>
-          <SectionHeader
-            title={t("home.section.recent")}
-            icon={History}
-            actionLabel={t("home.action.seeAll")}
-            onAction={onSeeAllRecent}
-          />
+      <View style={styles.section}>
+        <SectionHeader
+          title={t("home.section.recent")}
+          icon={History}
+          {...(data.recent.length > 0
+            ? { actionLabel: t("home.action.seeAll"), onAction: onSeeAllRecent }
+            : {})}
+        />
+        {data.recent.length > 0 ? (
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -131,8 +132,10 @@ export default function HomeScreen({
               />
             ))}
           </ScrollView>
-        </View>
-      ) : null}
+        ) : (
+          emptySection(data.continueReading ? emptyAction : {})
+        )}
+      </View>
 
       {data.folders.length > 0 ? (
         <View style={styles.section}>
@@ -169,11 +172,6 @@ const styles = themedStyles(() => ({
   },
   section: {
     gap: spacing.sm,
-  },
-  emptyWrap: {
-    flex: 1,
-    justifyContent: "center",
-    backgroundColor: colors.bg,
   },
   folderGrid: {
     flexDirection: "row",

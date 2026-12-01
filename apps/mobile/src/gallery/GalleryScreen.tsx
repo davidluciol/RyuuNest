@@ -543,6 +543,10 @@ export default function GalleryScreen() {
         <View style={styles.shellPreview}>
           <HomeScreen />
         </View>
+        <Text style={styles.groupLabel}>{t("gallery.component.homeScreenFoldersOnly")}</Text>
+        <View style={styles.shellPreview}>
+          <HomeScreen data={{ ...SAMPLE_HOME_DATA, continueReading: null, recent: [] }} />
+        </View>
 
         <Text style={styles.groupLabel}>{t("gallery.component.libraryCard")}</Text>
         <View style={styles.row}>

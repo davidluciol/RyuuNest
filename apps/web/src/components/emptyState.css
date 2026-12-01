@@ -17,3 +17,21 @@
   color: var(--color-text-secondary);
   max-width: 48ch;
 }
+
+/* Guarida vacía — ilustración del dragón sin tesoros: solo tokens del tema. */
+.dragon-treasure-pile {
+  fill: var(--color-elevated);
+  stroke: var(--color-border);
+}
+
+.dragon-treasure-gems {
+  fill: var(--color-accent);
+}
+
+.dragon-treasure-dragon {
+  fill: var(--color-text-secondary);
+}
+
+.dragon-treasure-lens {
+  stroke: var(--color-text-secondary);
+}
