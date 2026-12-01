@@ -14,6 +14,7 @@
 
   "actions.addRepository": "Añadir repositorio",
   "actions.exploreAgain": "Explorar de nuevo",
+  "actions.goToDiscover": "Ir a Aventuras",
   "actions.retry": "Reintentar",
   "actions.showDetail": "Ver detalle",
   "actions.showTechnicalDetail": "Ver detalle técnico",
@@ -100,8 +101,6 @@
 
   "state.empty.library.title": "Tus tesoros están vacíos",
   "state.empty.library.message": "Añade un repositorio e instala un módulo para empezar.",
-  "state.empty.home.title": "Tu guarida está vacía",
-  "state.empty.home.message": "Añade un repositorio e instala un módulo para empezar a leer.",
   "state.empty.search.title": "Buscó por todas partes",
   "state.empty.search.message": "Ningún resultado para «{query}».",
   "state.error.module.title": "El módulo falló",
@@ -113,6 +112,7 @@
   "state.loading.title": "Cargando…",
   "state.loading.message": "Página {page} de {total}",
 
+  "home.empty.title": "Esperando tu primera gema",
   "home.section.continue": "Continuar la Aventura",
   "home.section.recent": "Lecturas Recientes",
   "home.section.folders": "Tesoros Guardados",
@@ -170,6 +170,7 @@
   "gallery.component.continueCard": "tarjeta hero (continuar)",
   "gallery.component.recentCard": "tarjeta de recientes",
   "gallery.component.homeScreenEmpty": "pantalla de inicio vacía",
+  "gallery.component.homeScreenFoldersOnly": "pantalla de inicio con carpetas y sin historial",
   "gallery.component.listScreen": "pantalla de lista (Ver todas)",
   "gallery.component.listScreenEmpty": "pantalla de lista vacía",
   "gallery.component.folderCard": "tarjeta de carpeta",

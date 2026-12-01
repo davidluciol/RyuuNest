@@ -31,7 +31,7 @@ import { themedStyles } from "../../components/themedStyles";
  * en TV (SPEC §11.8: el primer uso en TV lo prioriza) y, para poder probarlo
  * en web, también en la galería; en el móvil nativo queda en Ajustes.
  */
-/** F46 — Inicio con lo guardado en el dispositivo; el vacío lleva a Portales (P-141). */
+/** F46 — Inicio con lo guardado en el dispositivo; el vacío lleva a Aventuras o Portales (#211). */
 function HomeContent() {
   const settings = useSettingsPreferences();
   const home = useHomeData(settings.nsfwVisible);
@@ -45,7 +45,9 @@ function HomeContent() {
         onSeeAllRecent={() => router.push("/list/recent")}
         onFolderPress={() => router.push(destinationRoutes.library)}
         onSeeAllFolders={() => router.push(destinationRoutes.library)}
-        onEmptyAction={() => router.push(destinationRoutes.sources)}
+        onEmptyAction={(hasModules) =>
+          router.push(hasModules ? destinationRoutes.discover : destinationRoutes.sources)
+        }
       />
     );
   }

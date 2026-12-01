@@ -1,9 +1,12 @@
 import {
   Folders,
   browseLibrary,
+  listLastRead,
+  type LastReadEntry,
   type LibraryEntry,
   type SqlDriver,
 } from "@ryuunest/core";
+import { CONTENT_VISIBLE_SETTING } from "@ryuunest/mobile-src/screens/settings/settingsData";
 
 /**
  * F25 — Biblioteca e Inicio web sobre la base real (sql.js + IndexedDB), sin
@@ -45,33 +48,22 @@ export async function loadLibraryWeb(driver: SqlDriver): Promise<LibraryWebData>
   };
 }
 
+export type HomeWebEntry = LastReadEntry & { progress: LastReadEntry };
+
 export interface HomeWebData {
-  /** «Continuar la Aventura»: series con progreso, por último leído (máx. 4, V6). */
-  continueReading: LibraryEntry[];
-  /** «Lecturas Recientes»: favoritos recientes (V6). */
-  recent: LibraryEntry[];
-  folders: LibraryWebData["folders"];
-  isEmpty: boolean;
+  /** «Continuar la Aventura»: historial, por último leído (máx. 4, V6). */
+  continueReading: HomeWebEntry[];
+  /** «Lecturas Recientes»: el mismo historial que en móvil (RF-33; máx. 8). */
+  recent: HomeWebEntry[];
+  hasModules: boolean;
 }
 
 export async function loadHomeWeb(driver: SqlDriver): Promise<HomeWebData> {
-  const reading = await browseLibrary(driver, {
-    limit: 4,
-    reading: true,
-    nsfwVisible: true,
-    order: "lastRead",
-  });
-  const recentPage = await browseLibrary(driver, {
-    limit: 8,
-    nsfwVisible: true,
-    order: "lastRead",
-  });
-  const { folders } = await loadLibraryWeb(driver);
-  const all = await browseLibrary(driver, { limit: PAGE_SIZE, nsfwVisible: true, order: "name" });
-  return {
-    continueReading: reading.items,
-    recent: recentPage.items,
-    folders,
-    isEmpty: all.items.length === 0,
-  };
+  const setting = await driver.get<{ value: string }>("SELECT value FROM setting WHERE key = ?", [
+    CONTENT_VISIBLE_SETTING,
+  ]);
+  const history = await listLastRead(driver, { limit: 8, nsfwVisible: setting?.value === "true" });
+  const recent = history.map((entry) => ({ ...entry, progress: entry }));
+  const module = await driver.get("SELECT 1 AS n FROM module WHERE enabled = 1 LIMIT 1");
+  return { continueReading: recent.slice(0, 4), recent, hasModules: module !== undefined };
 }

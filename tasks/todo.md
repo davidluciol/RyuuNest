@@ -51,6 +51,12 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 ## 🏠 Guarida (Inicio)
 
+### Web: restos vistos en el #211 `[FE · Intermedia · N3]`
+
+- [ ] Inicio web no pinta carpetas (móvil sí)
+- [ ] Tesoros web oculta el NSFW aunque el ajuste esté encendido
+- [ ] No hay desenfoque de portadas NSFW (RF-36) en móvil ni web
+
 ### F34 Inicio al 200 % del texto del sistema `[FE · Intermedia · N3]` 🧍
 
 - [ ] 🧍 Comprobar en el S25 con `font_scale 2.0` (el arreglo de código ya está)
@@ -97,6 +103,7 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 ### 🐞 E2E web rotos en `master` `[QA · Intermedia · N3]`
 
+- [ ] `apps/mobile/tests/e2e/home.cjs`: el aviso de desarrollo de Expo (`#error-toast`) tapa la pestaña «Guarida» y el clic caduca; igual sin los cambios del #211 (2026-11-30)
 - [ ] `apps/mobile/tests/e2e/series.cjs` (no aparece «Capítulo 1: Capítulo 1», línea 34) y `library.cjs` (no encuentra la carpeta «Lectura Nocturna», línea 57) fallan igual en `master` sin los cambios del 2026-11-28, con export web y con Metro. Probable guion desfasado; sin diagnosticar. (`gallery-shell.cjs` solo pasa contra Metro, como dice su cabecera.)
 
 ### VisorManga fuera del índice `[Ops · Baja · N1]` 🧍
