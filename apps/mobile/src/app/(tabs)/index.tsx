@@ -18,7 +18,6 @@ import type { BackupController } from "../../screens/settings/backup/backupContr
 import type { BackupFlow } from "../../screens/settings/backup/backupFlow";
 import { useBackupData } from "../../screens/settings/backup/useBackupData";
 import { setFirstUseActive } from "../../navigation/firstUseStore";
-import { OFFICIAL_REPO_URL } from "../../data/officialRepo";
 import { isNativePlatform } from "../../data/backupFilesPort";
 import { themedStyles } from "../../components/themedStyles";
 
@@ -117,8 +116,10 @@ function FirstUseOnboarding({
       flow={session.flow}
       controller={session.controller}
       notice={session.notice}
+      noticeKind={session.noticeKind}
       settings={settings}
-      suggestedUrl={OFFICIAL_REPO_URL}
+      // El botón final invita a la primera historia; «Saltar» deja en Guarida.
+      onFinished={() => router.push("/discover")}
       onRetry={session.retry}
       {...backup}
     />

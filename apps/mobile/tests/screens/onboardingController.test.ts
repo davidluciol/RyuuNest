@@ -1,5 +1,5 @@
 import { ModuleError } from "@ryuunest/core";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   ONBOARDING_STEPS,
@@ -19,7 +19,7 @@ import {
 import type { SourcesService } from "../../src/screens/sources/sourcesData";
 
 /**
- * F12 — controlador del primer uso (SPEC §11.8): pasos 1→2→3, añadir el repo
+ * F12 — controlador del primer uso (SPEC §11.8): recorrido, añadir el repo
  * con validación de URL e instalar módulos con la **misma confirmación de
  * Fuentes** (hoja y mantener pulsado, AC-8). Sin React: la sesión real le da
  * servicio, flujo y recarga.
@@ -86,51 +86,70 @@ describe("createOnboardingController · recorrido (#210)", () => {
     const { controller, flow } = harness();
     controller.next();
     controller.next();
+    controller.next();
     controller.back();
     expect(flow().sheet).toBe("add-repo");
   });
 
-  it("conserva añadir el repo y activar un módulo antes de la información (AC-1)", () => {
-    expect(ONBOARDING_STEPS.slice(0, 3)).toEqual(["welcome", "repo", "modules"]);
-    expect(ONBOARDING_STEPS.at(-1)).toBe("finale");
+  it("temas va segundo y el paso de repo (con sus módulos) antes de la información (AC-1)", () => {
+    expect(ONBOARDING_STEPS).toEqual([
+      "welcome",
+      "themes",
+      "repo",
+      "sources",
+      "tour",
+      "preferences",
+      "community",
+      "finale",
+    ]);
   });
 });
 
 describe("createOnboardingController · repositorio (SPEC §11.8)", () => {
-  it("«Empezar» pasa a «repo» y deja el flujo listo para los errores de la URL", () => {
-    const { controller, steps, flow } = harness();
+  it("al llegar al paso se añade solo el repo oficial, sin instalar nada", async () => {
+    const { service, controller } = harness();
+    controller.next();
+    controller.next();
 
-    controller.start();
-
-    expect(steps).toEqual(["repo"]);
-    expect(flow().sheet).toBe("add-repo");
+    await vi.waitFor(async () => expect((await service.load()).repos).toHaveLength(1));
+    expect((await service.load()).modules.every((m) => m.status !== "installed")).toBe(true);
   });
 
-  it("una URL no válida no avanza y deja su error en el paso 2", async () => {
+  it("«Empezar» pasa a los temas", () => {
+    const { controller, steps } = harness();
+
+    controller.start();
+
+    expect(steps).toEqual(["themes"]);
+  });
+
+  it("una URL no válida no avanza y deja su error en el paso", async () => {
     const { controller, steps, flow } = harness();
     controller.start();
+    controller.next();
 
     await controller.submitRepo("no-es-una-url");
 
-    expect(steps).toEqual(["repo"]);
+    expect(steps).toEqual(["themes", "repo"]);
     const rejected = flow();
     expect(rejected.sheet).toBe("add-repo");
     if (rejected.sheet !== "add-repo") throw new Error("unreachable");
     expect(rejected.error).toBe("Esa URL no es válida.");
   });
 
-  it("añade el repo sugerido y pasa al paso 3", async () => {
+  it("añade el repo y se queda en el paso, listo para otro", async () => {
     const { service, controller, steps, flow } = harness();
     controller.start();
+    controller.next();
 
-    await controller.submitRepo(REPO_URL);
+    await expect(controller.submitRepo(REPO_URL)).resolves.toBe(true);
 
-    expect(steps).toEqual(["repo", "modules"]);
-    expect(flow().sheet).toBe("none");
+    expect(steps).toEqual(["themes", "repo"]);
+    expect(flow().sheet).toBe("add-repo");
     expect((await service.load()).repos).toHaveLength(1);
   });
 
-  it("si añadir el repo falla, el error queda en el paso 2 y no avanza", async () => {
+  it("si añadir el repo falla, el error queda en el paso y no avanza", async () => {
     const sample = createSampleSourcesService(EMPTY_SOURCES_DATA);
     const failing: SourcesService = {
       ...sample,
@@ -140,10 +159,11 @@ describe("createOnboardingController · repositorio (SPEC §11.8)", () => {
     };
     const { controller, steps, flow } = harness(failing);
     controller.start();
+    controller.next();
 
     await controller.submitRepo(REPO_URL);
 
-    expect(steps).toEqual(["repo"]);
+    expect(steps).toEqual(["themes", "repo"]);
     const failed = flow();
     if (failed.sheet !== "add-repo") throw new Error("unreachable");
     expect(failed.error).toBe("Sin red para descargar el índice");
@@ -154,6 +174,7 @@ describe("createOnboardingController · instalar con la confirmación de Fuentes
   it("cancelar la hoja no instala nada; confirmar sí (RF-4, AC-8)", async () => {
     const { service, controller, flow } = harness();
     controller.start();
+    controller.next();
     await controller.submitRepo(REPO_URL);
 
     await controller.openInstall(SAMPLE_REPO_ID, "portal-duna");
@@ -179,6 +200,7 @@ describe("createOnboardingController · instalar con la confirmación de Fuentes
   it("un módulo script exige la confirmación reforzada de Fuentes", async () => {
     const { service, controller, flow } = harness();
     controller.start();
+    controller.next();
     await controller.submitRepo(REPO_URL);
 
     await controller.openInstall(SAMPLE_REPO_ID, "portal-cenit");
@@ -216,6 +238,7 @@ describe("createOnboardingController · terminar", () => {
   it("«Ir a leer» completa el primer uso tras instalar", async () => {
     const session = harness();
     session.controller.start();
+    session.controller.next();
     await session.controller.submitRepo(REPO_URL);
 
     await session.controller.finish();

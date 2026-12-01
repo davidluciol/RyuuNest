@@ -1,17 +1,32 @@
 import { router } from "expo-router";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import SafeScreen from "../components/SafeScreen";
 import OnboardingScreen from "../screens/onboarding/OnboardingScreen";
 import { useOnboardingSession } from "../screens/onboarding/useOnboardingData";
 import { useOnboardingSettings } from "../screens/onboarding/useOnboardingSettings";
 import { createSampleSourcesService } from "../screens/sources/sampleSourcesService";
+import type { SourcesService } from "../screens/sources/sourcesData";
 import { EMPTY_SOURCES_DATA } from "../screens/sources/sourcesFixtures";
+import { resolveSourcesService } from "../screens/sources/useSourcesData";
 
-/** #210 — el recorrido abierto desde Ajustes: informa; no añade repositorios ni instala. */
+/** #210 — el recorrido abierto desde Ajustes: no exige instalar; usa las fuentes reales. */
 export default function WelcomeRoute() {
-  // Servicio vacío en memoria: en este modo la pantalla no ofrece ninguna acción sobre él.
-  const [service] = useState(() => createSampleSourcesService(EMPTY_SOURCES_DATA));
+  // Mientras abre la base, un servicio vacío en memoria.
+  const [service, setService] = useState<SourcesService>(() =>
+    createSampleSourcesService(EMPTY_SOURCES_DATA),
+  );
+  useEffect(() => {
+    let cancelled = false;
+    resolveSourcesService()
+      .then((resolved) => {
+        if (!cancelled) setService(resolved);
+      })
+      .catch((error: unknown) => console.warn("No se pudieron abrir las fuentes:", error));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const complete = useCallback(async () => {
     if (router.canGoBack()) router.back();
     else router.replace("/");
@@ -29,6 +44,8 @@ export default function WelcomeRoute() {
         view={session.view}
         flow={session.flow}
         controller={session.controller}
+        notice={session.notice}
+      noticeKind={session.noticeKind}
         settings={settings}
         onRetry={session.retry}
       />

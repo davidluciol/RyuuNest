@@ -1,7 +1,7 @@
 // F12 — el flujo de primer uso en la galería (Montaje interactivo sobre el
-// servicio de ejemplo, vacío al empezar): bienvenida → añadir el repo oficial
-// (URL ya puesta) → instalar un módulo con la confirmación de Fuentes (AC-8:
-// cancelar no instala) → pasos informativos (#210) → «Ir a leer». Y «Saltar» termina sin instalar nada.
+// servicio de ejemplo, vacío al empezar): bienvenida → temas → portales
+// (repo oficial ya añadido) → instalar un módulo con la confirmación de Fuentes (AC-8:
+// cancelar no instala) → pasos informativos (#210) → «Descubrir mi primera historia». Y «Saltar» termina sin instalar nada.
 // Sin errores de consola ni dominios externos (RNF-5). Corre contra Metro:
 // node apps/mobile/tests/e2e/onboarding.cjs
 const assert = require("node:assert/strict");
@@ -56,17 +56,20 @@ async function prepare(page) {
       await page.waitForTimeout(600);
       await page.screenshot({ path: path.join(output, `bienvenida-${width}.png`), fullPage: true });
 
-      // Paso 2: la URL del repo oficial ya puesta; Continuar añade el repo.
+      // Paso 2: temas, con la miniatura de la app.
       await scope.getByRole("button", { name: "Empezar" }).click();
-      await scope.getByTestId("onboarding-step-repo").waitFor({ state: "visible" });
-      // F45/V4: con el repo oficial por defecto se ve su nombre, no la URL.
-      await scope.getByTestId("onboarding-official-repo").waitFor({ state: "visible" });
-      await scope.getByText("Repositorio oficial de RyuuNest").waitFor({ state: "visible" });
-      await scope.getByRole("button", { name: "Usar otro repositorio" }).click();
-      const urlField = scope.getByLabel("Enlace del repositorio");
-      assert.match(await urlField.inputValue(), /^https:\/\/.*index\.json$/, `URL sugerida @${width}`);
+      await scope.getByTestId("onboarding-step-themes").waitFor({ state: "visible" });
+      await scope.getByTestId("onboarding-theme-preview").waitFor();
+      await page.screenshot({ path: path.join(output, `themes-${width}.png`) });
+      await scope.getByTestId("onboarding-primary").click();
 
-      // F21b: «Importar respaldo» se ofrece en el paso 2 (en web/galería
+      // Paso 3: el repo oficial llega solo, con sus módulos; el propio es opcional.
+      await scope.getByTestId("onboarding-step-repo").waitFor({ state: "visible" });
+      await scope.getByLabel("Enlace del repositorio").waitFor({ state: "visible" });
+      assert.equal(await scope.getByLabel("Enlace del repositorio").inputValue(), "");
+      await scope.getByTestId("onboarding-module-portal-duna").waitFor({ state: "visible" });
+
+      // F21b: «Importar respaldo» se ofrece en el paso de portales (en web/galería
       // siempre; en TV, donde el primer uso lo prioriza, SPEC §11.8).
       const importButton = scope.getByTestId("onboarding-import-backup");
       await importButton.waitFor({ state: "visible" });
@@ -89,18 +92,14 @@ async function prepare(page) {
       const suggestions = page.getByTestId("sheet-backup-suggestions");
       await suggestions.waitFor({ state: "visible" });
       await suggestions.getByText("Cerrar").click();
-      // El primer uso sigue en el paso 2: importar no lo completa.
+      // El primer uso sigue en el mismo paso: importar no lo completa.
       await scope.getByTestId("onboarding-step-repo").waitFor({ state: "visible" });
 
-      await page.screenshot({ path: path.join(output, `paso2-${width}.png`), fullPage: true });
-      await scope.getByRole("button", { name: "Continuar", exact: true }).click();
-      await scope.getByTestId("onboarding-step-modules").waitFor({ state: "visible" });
       // F45/V4: sin módulo instalado, «Continuar» espera.
       assert.equal(await scope.getByTestId("onboarding-primary").isDisabled(), true);
+      await page.screenshot({ path: path.join(output, `portales-${width}.png`), fullPage: true });
 
-      // Paso 3: instalar con la confirmación de Fuentes (AC-8).
-      await scope.getByTestId("onboarding-module-portal-duna").waitFor({ state: "visible" });
-      await page.screenshot({ path: path.join(output, `paso3-${width}.png`), fullPage: true });
+      // Instalar con la confirmación de Fuentes (AC-8).
       await scope
         .getByTestId("onboarding-module-portal-duna")
         .getByRole("button", { name: "Instalar" })
@@ -116,7 +115,7 @@ async function prepare(page) {
         .getByRole("button", { name: "Instalar" })
         .waitFor({ state: "visible" });
 
-      // Confirmar instala y la fila pasa a gestionarse.
+      // Confirmar instala y la fila deja de ofrecerlo.
       await scope
         .getByTestId("onboarding-module-portal-duna")
         .getByRole("button", { name: "Instalar" })
@@ -126,11 +125,11 @@ async function prepare(page) {
       await page.getByTestId("sheet-install").waitFor({ state: "detached" });
       await scope
         .getByTestId("onboarding-module-portal-duna")
-        .getByRole("button", { name: "Gestionar" })
-        .waitFor({ state: "visible" });
+        .getByRole("button", { name: "Instalar" })
+        .waitFor({ state: "detached" });
 
-      // #210: pasos informativos; «Atrás» vuelve y cada paso cabe sin desbordar.
-      for (const step of ["sources", "tour", "preferences", "themes", "community", "finale"]) {
+      // #210: pasos informativos; la flecha vuelve y cada paso cabe sin desbordar.
+      for (const step of ["sources", "tour", "preferences", "community", "finale"]) {
         await scope.getByTestId("onboarding-primary").click();
         await scope.getByTestId(`onboarding-step-${step}`).waitFor({ state: "visible" });
         await page.screenshot({ path: path.join(output, `${step}-${width}.png`) });
@@ -149,13 +148,15 @@ async function prepare(page) {
           assert.equal(await nsfw.getAttribute("aria-checked"), "false");
         }
       }
+      // El último paso no ofrece «Saltar».
+      assert.equal(await scope.getByTestId("onboarding-skip").count(), 0);
       await scope.getByTestId("onboarding-back").click();
       await scope.getByTestId("onboarding-step-community").waitFor({ state: "visible" });
       await scope.getByText("Sweetkllrvane").waitFor({ state: "visible" });
       await scope.getByTestId("onboarding-primary").click();
 
-      // «Ir a leer» completa el primer uso.
-      await scope.getByRole("button", { name: "Ir a leer" }).click();
+      // El botón final completa el primer uso.
+      await scope.getByRole("button", { name: "Descubrir mi primera historia" }).click();
       await page.getByText("Primer uso completado").waitFor({ state: "visible" });
 
       assert.equal(

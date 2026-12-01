@@ -1,3 +1,4 @@
+import { OFFICIAL_REPO_URL } from "../../data/officialRepo";
 import type { SourcesData } from "../sources/sourcesData";
 import type { OnboardingStep } from "./onboardingController";
 
@@ -11,14 +12,18 @@ import type { OnboardingStep } from "./onboardingController";
 export const ONBOARDING_COMPLETED_SETTING = ["onboarding", "completed"].join(".");
 
 /**
- * Primer uso: nada añadido aún — sin repos y sin módulos instalados (RF-1). Un
+ * Primer uso: sin módulos instalados y sin repos propios (RF-1). El oficial no cuenta
+ * porque lo añade el propio recorrido: cerrar la app a medias no lo da por terminado. Un
  * usuario con módulos huérfanos ya usó la app y no vuelve a ver el flujo.
  */
 export function isFirstUseData(data: SourcesData): boolean {
-  return data.repos.length === 0 && data.modules.every((module) => module.status !== "installed");
+  return (
+    data.repos.every((repo) => repo.url === OFFICIAL_REPO_URL) &&
+    data.modules.every((module) => module.status !== "installed")
+  );
 }
 
-/** `replay` es el recorrido abierto desde Ajustes: informa, no instala. */
+/** `replay` es el recorrido abierto desde Ajustes: no exige instalar nada para avanzar. */
 export type OnboardingMode = "first-use" | "replay";
 
 /**
@@ -34,4 +39,9 @@ export function shouldShowOnboarding(data: SourcesData): boolean {
 /** F45/V4: «Ir a leer» solo sirve cuando ya hay un módulo instalado. */
 export function hasInstalledModule(data: SourcesData): boolean {
   return data.modules.some((module) => module.status === "installed");
+}
+
+/** Orden de la lista del recorrido: los módulos para adultos, al final. */
+export function onboardingModules(data: SourcesData): SourcesData["modules"] {
+  return [...data.modules].sort((a, b) => Number(a.nsfw) - Number(b.nsfw));
 }

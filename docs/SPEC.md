@@ -685,11 +685,12 @@ Patrón: etiqueta estructural en mayúsculas (`label-sm`, con tracking) y títul
 
 **Bienvenida y primer uso (#210, solo app móvil; la web no la tiene)**
 
-Pasos: 1 bienvenida · 2 portales y scraping (añadir repositorio, URL oficial ya puesta; en TV, «Importar respaldo») · 3 instalar un módulo, con confirmación manual (AC-1, AC-8) · 4 consejos sobre fuentes (verificación F100 y navegador oculto, sin garantía) · 5 conoce tu guarida (Guarida, Tesoros, Aventuras, Portales, Ajustes y lector, con capturas de datos ficticios; sin captura, dragón marcador) · 6 personalización (NSFW, apagado en instalaciones nuevas y con confirmación de mayoría de edad al encenderlo, también en Ajustes; protección de instalación, apagada por defecto y recomendada) · 7 temas integrados (Dragon Night, Medianoche, Brasa y Amatista) e importados · 8 artistas y comunidad (`ARTISTS`; sin foto mientras no haya aceptación escrita) · 9 cierre.
+Pasos (8, revisión UI/UX del 2026-12-01): 1 bienvenida · 2 temas, con vista previa en miniatura (Dragon Night, Medianoche, Brasa, Amatista e importados) · 3 «Abre tus portales»: el repositorio oficial se registra solo al llegar (P-85), campo opcional para uno propio y lista de módulos con instalación confirmada a mano (AC-1, AC-8; en TV, «Importar respaldo») · 4 un consejo sobre la verificación de algunos portales, en una frase (el detalle, incluido el navegador oculto, está en la hoja de F100) · 5 conoce tu guarida: filas compactas con el icono de cada pestaña y el lector · 6 «Tú decides qué ver y qué se instala»: NSFW (apagado en instalaciones nuevas; encenderlo confirma la mayoría de edad, también en Ajustes) y protección de instalación (apagada por defecto) · 7 artistas y comunidad (`ARTISTS`, agradecimiento arriba, foto y redes solo con icono) · 8 cierre.
 
-- Cada paso tiene un botón principal, «Volver» desde el segundo y «Saltar», que termina todo sin instalar nada. En el paso 3 no se continúa sin un módulo activo.
-- Sale solo en instalaciones nuevas (sin repositorios ni módulos). Quien actualiza la app no lo ve.
-- Ajustes → «Ver la bienvenida» lo repite como información: no añade repositorios ni instala; las preferencias y temas son los reales.
+- Progreso por segmentos, flecha para volver desde el segundo paso y un botón principal. «Saltar» está en todos menos el último y termina sin instalar nada. En el primer uso, el paso 3 no continúa sin un módulo activo y el botón final «Descubrir mi primera historia» abre Aventuras.
+- Cada paso entra con opacidad y desplazamiento (180 ms, `ease-out`); con «reducir movimiento», sin animación.
+- Sale solo en instalaciones nuevas (sin módulos instalados ni repositorios propios; el oficial no cuenta). Quien completó o saltó el recorrido no lo vuelve a ver.
+- Ajustes → «Ver la bienvenida» lo repite con las fuentes, preferencias y temas reales: deja avanzar sin instalar y toda instalación sigue pidiendo confirmación. El último botón es «Cerrar».
 - El paso en curso sobrevive al cambio de tema (que vuelve a montar la app), pero no a cerrarla.
 - La app no tiene servidor propio: un repositorio es la lista de módulos, y los módulos corren en el dispositivo.
 

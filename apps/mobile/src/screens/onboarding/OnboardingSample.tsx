@@ -4,7 +4,6 @@ import { activeColors, spacing, typography } from "@ryuunest/ui-tokens";
 
 import { textStyle } from "../../components/textStyle";
 import { t } from "../../i18n";
-import { OFFICIAL_REPO_URL } from "../../data/officialRepo";
 import { createSampleSourcesService } from "../sources/sampleSourcesService";
 import { EMPTY_SOURCES_DATA } from "../sources/sourcesFixtures";
 import OnboardingScreen from "./OnboardingScreen";
@@ -20,7 +19,7 @@ import { themedStyles } from "../../components/themedStyles";
  * terminar («Saltar» o «Ir a leer») muestra el texto de completado.
  *
  * F21b: monta también el flujo de respaldo de Ajustes para el botón
- * «Importar respaldo» del paso 2 (en la app solo se ofrece en TV; en la
+ * «Importar respaldo» del paso «repo» (en la app solo se ofrece en TV; en la
  * galería se enseña siempre).
  */
 
@@ -46,7 +45,7 @@ export default function OnboardingSample() {
           flow={session.flow}
           controller={session.controller}
           notice={session.notice}
-          suggestedUrl={OFFICIAL_REPO_URL}
+      noticeKind={session.noticeKind}
           onRetry={session.retry}
           backupFlow={backup.flow}
           backupController={backup.controller}

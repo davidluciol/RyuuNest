@@ -5,6 +5,7 @@ import { createSampleSourcesService } from "../sources/sampleSourcesService";
 import { EMPTY_SOURCES_DATA, type SourcesView } from "../sources/sourcesFixtures";
 import { type SourcesService } from "../sources/sourcesData";
 import { createNativeSourcesService } from "../sources/useSourcesData";
+import type { NoticeKind } from "../sources/sourcesController";
 import { INITIAL_SOURCES_FLOW, sourcesFlowReducer, type SourcesFlow } from "../sources/sourcesFlow";
 import {
   createOnboardingController,
@@ -23,8 +24,8 @@ import {
  *
  * - `useOnboardingSession` monta el flujo sobre cualquier `SourcesService`
  *   (el real en el dispositivo; el de ejemplo en la galería, `OnboardingSample`).
- *   El repo del paso 2 lo añade el usuario con su confirmación (AC-8), sin el
- *   auto-registro de Fuentes (P-85).
+ *   El paso «repo» registra el oficial como Fuentes (P-85); instalar sigue
+ *   pidiendo confirmación (AC-8).
  * - `useOnboardingData` decide si Inicio muestra el flujo: primer uso solo si
  *   no se completó y no hay nada añadido (RF-1). En web nunca hay primer uso
  *   (datos de ejemplo, P-79).
@@ -35,6 +36,7 @@ export interface OnboardingSession {
   view: SourcesView;
   flow: SourcesFlow;
   notice: string | null;
+  noticeKind: NoticeKind;
   controller: OnboardingController | null;
   retry: () => void;
 }
@@ -49,6 +51,11 @@ export function useOnboardingSession(deps: {
   const [view, setView] = useState<SourcesView>({ status: "loading" });
   const [flow, dispatch] = useReducer(sourcesFlowReducer, INITIAL_SOURCES_FLOW);
   const [notice, setNotice] = useState<string | null>(null);
+  const [noticeKind, setNoticeKind] = useState<NoticeKind>("error");
+  const notify = useCallback((message: string | null, kind: NoticeKind = "error") => {
+    setNoticeKind(kind);
+    setNotice(message);
+  }, []);
   const [step, setStepState] = useState<OnboardingStep>(
     () => (mode && onboardingProgress.get(mode)) || "welcome",
   );
@@ -98,7 +105,7 @@ export function useOnboardingSession(deps: {
         getFlow: () => flowRef.current,
         dispatch,
         reload,
-        notify: setNotice,
+        notify,
         getStep: () => stepRef.current,
         setStep,
         complete: () => {
@@ -106,12 +113,12 @@ export function useOnboardingSession(deps: {
           return complete();
         },
       }),
-    [service, reload, complete, setStep, mode],
+    [service, reload, notify, complete, setStep, mode],
   );
 
   const retry = useCallback(() => setNonce((value) => value + 1), []);
 
-  return { step, view, flow, notice, controller, retry };
+  return { step, view, flow, notice, noticeKind, controller, retry };
 }
 
 export type OnboardingPhase =

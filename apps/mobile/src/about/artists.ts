@@ -1,3 +1,4 @@
+import sweetkllrvane from "../../assets/artists/sweetkllrvane.webp";
 import type { SocialNetwork } from "./socialIcons";
 
 /**
@@ -30,9 +31,10 @@ export interface Artist {
 
 export const ARTISTS: readonly Artist[] = [
   {
-    // Sin foto hasta tener su licencia y aceptación por escrito (docs/ASSETS.md).
+    // Foto incluida por decisión del humano (2026-12-01); ver docs/ASSETS.md.
     id: "sweetkllrvane",
     name: "Sweetkllrvane",
+    image: sweetkllrvane,
     bioKey: "about.artists.sweetkllrvane.bio",
     links: [
       { network: "web", url: "https://sweetkllrvane.carrd.co/" },

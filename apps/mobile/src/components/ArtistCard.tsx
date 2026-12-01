@@ -24,10 +24,12 @@ const colors = activeColors;
 
 export interface ArtistCardProps {
   artist: Artist;
+  /** Bienvenida: redes solo con icono, para que no compitan con el artista. */
+  compactLinks?: boolean;
   testID?: string;
 }
 
-export default function ArtistCard({ artist, testID }: ArtistCardProps) {
+export default function ArtistCard({ artist, compactLinks = false, testID }: ArtistCardProps) {
   return (
     <View style={styles.card} testID={testID}>
       {artist.image !== undefined ? (
@@ -41,20 +43,20 @@ export default function ArtistCard({ artist, testID }: ArtistCardProps) {
         {artist.name}
       </Text>
       <Text style={styles.bio}>{t(artist.bioKey)}</Text>
-      <View style={styles.links}>
+      <View style={compactLinks ? styles.iconLinks : styles.links}>
         {safeLinks(artist).map((link) => {
           const network = t(SOCIAL_NETWORKS[link.network].labelKey);
           return (
             <FocusPressable
               key={link.url}
-              style={styles.link}
+              style={compactLinks ? styles.iconLink : styles.link}
               accessibilityRole="link"
               accessibilityLabel={t("about.social.openA11y", { network, name: artist.name })}
               onPress={() => void Linking.openURL(link.url)}
               testID={`${testID ?? "artist"}-link-${link.network}`}
             >
               <SocialIcon network={link.network} size={spacing.lg} color={colors.accent} />
-              <Text style={styles.linkLabel}>{network}</Text>
+              {compactLinks ? null : <Text style={styles.linkLabel}>{network}</Text>}
             </FocusPressable>
           );
         })}
@@ -70,5 +72,8 @@ const styles = themedStyles(() => ({
   bio: { ...textStyle(typography.bodyMd), color: colors.textSecondary, textAlign: "center" },
   links: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: spacing.xs },
   link: { ...artistLinkStyle(), flexDirection: "row", gap: spacing.xs, backgroundColor: colors.elevated },
+  // Sin separación: las siete redes (48 dp cada una) caben en una fila.
+  iconLinks: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center" },
+  iconLink: artistLinkStyle(),
   linkLabel: { ...textStyle(typography.labelLg), color: colors.textPrimary },
 }));

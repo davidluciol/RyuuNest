@@ -1,4 +1,4 @@
-/** #210 — secciones de «Conoce tu guarida». */
+/** #210 — secciones de «Conoce tu guarida»; cada una usa el icono de su pestaña. */
 export const TOUR_SECTIONS = [
   "home",
   "library",
@@ -7,9 +7,3 @@ export const TOUR_SECTIONS = [
   "settings",
   "reader",
 ] as const;
-
-/**
- * Capturas empaquetadas por sección (las toma el humano; ver `assets/onboarding/README.md`).
- * Se añaden con `import`, nunca con una URL (RNF-5). Sin ella se muestra el dragón marcador.
- */
-export const TOUR_SHOTS: Partial<Record<(typeof TOUR_SECTIONS)[number], number>> = {};
