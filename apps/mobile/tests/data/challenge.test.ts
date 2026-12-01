@@ -168,3 +168,30 @@ describe("createSecureClearanceStore", () => {
     expect(await store.get("m440.in")).toBeUndefined();
   });
 });
+
+describe("permiso del navegador oculto (#209)", () => {
+  async function run(accept: boolean, finish: boolean) {
+    const { controller } = setup();
+    const result = controller.verify("m440", "https://m440.in/lista");
+    await phase(controller, "confirm");
+    expect(controller.allowsHiddenBrowser("m440.in")).toBe(false);
+    controller.answer(accept);
+    if (accept) {
+      await phase(controller, "browse");
+      controller.finish(finish ? { cfClearance: null, userAgent: UA } : null);
+    }
+    await result;
+    return controller;
+  }
+
+  it("solo lo da aceptar y terminar con «Listo», y solo para ese host", async () => {
+    const ok = await run(true, true);
+    expect(ok.allowsHiddenBrowser("m440.in")).toBe(true);
+    expect(ok.allowsHiddenBrowser("cdn.m440.in")).toBe(false);
+  });
+
+  it("rechazar o cerrar el navegador no lo da", async () => {
+    expect((await run(false, false)).allowsHiddenBrowser("m440.in")).toBe(false);
+    expect((await run(true, false)).allowsHiddenBrowser("m440.in")).toBe(false);
+  });
+});

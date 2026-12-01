@@ -6,6 +6,7 @@ import {
   BROWSER_FETCH_ENABLED,
   createBrowserFetchController,
   fetchScript,
+  gatedBrowser,
   isCloudflareChallenge,
   parseResult,
   parseTitle,
@@ -112,8 +113,17 @@ describe("withBrowserFallback", () => {
 });
 
 describe("límites del respaldo", () => {
-  it("apagado hasta que el SPEC admita un WebView oculto (§6.5)", () => {
-    expect(BROWSER_FETCH_ENABLED).toBe(false);
+  it("encendido: el SPEC §6.4 admite el WebView oculto tras la confirmación (#209)", () => {
+    expect(BROWSER_FETCH_ENABLED).toBe(true);
+  });
+
+  it("sin permiso del usuario para ese host, el WebView no recibe la petición", async () => {
+    const { browser, calls } = fakeBrowser({ status: 200, contentType: "", url: "", body: "ok" });
+    const gated = gatedBrowser(browser, (host) => host === "s.test");
+
+    await expect(gated.request("https://otro.test/a")).resolves.toBeNull();
+    expect(calls).toEqual([]);
+    await expect(gated.request("https://s.test/a")).resolves.toMatchObject({ body: "ok" });
   });
 
   it("descarta una respuesta que acabó en otro origen (redirección)", async () => {
