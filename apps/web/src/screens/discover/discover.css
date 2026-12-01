@@ -104,3 +104,8 @@
   border-radius: var(--radius-cover);
   background: var(--color-elevated);
 }
+
+/* RF-36: obra NSFW con el interruptor apagado. */
+.discover-card-cover-blur {
+  filter: blur(var(--nsfw-cover-blur));
+}

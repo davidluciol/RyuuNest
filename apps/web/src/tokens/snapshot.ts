@@ -2,6 +2,7 @@ import {
   breakpoints,
   defaultTheme,
   fontFiles,
+  nsfwCoverBlurRadius,
   progressBarHeight,
   radii,
   readerMaxWidth,
@@ -31,5 +32,6 @@ export function uiTokensSnapshot(): TokensSnapshot {
     touchMin: touchTarget.min,
     readerMaxWidth,
     progressBarHeight,
+    nsfwCoverBlurRadius,
   };
 }

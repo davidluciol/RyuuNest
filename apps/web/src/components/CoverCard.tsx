@@ -12,12 +12,15 @@ import "./coverCard.css";
 export default function CoverCard({
   entry,
   onClick,
+  blur = false,
   testID,
 }: {
   entry: Pick<LibraryEntry, "title" | "coverUrl"> & {
     progress: { pageIndex: number; pageTotal: number | null } | null;
   };
   onClick?: (() => void) | undefined;
+  /** RF-36: portada difuminada (obra NSFW con el interruptor apagado). */
+  blur?: boolean;
   testID?: string | undefined;
 }) {
   const percent =
@@ -27,7 +30,7 @@ export default function CoverCard({
 
   return (
     <button type="button" className="cover-card" onClick={onClick} data-testid={testID}>
-      <span className="cover-card-cover">
+      <span className={blur ? "cover-card-cover cover-card-cover-blur" : "cover-card-cover"}>
         {entry.coverUrl !== null ? (
           <img src={entry.coverUrl} alt="" loading="lazy" />
         ) : (

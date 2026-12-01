@@ -316,12 +316,9 @@ export function discoverCardMarks(entry: DiscoverEntry): { nsfw: boolean; nsfwBo
   return { nsfw: entry.nsfw, nsfwBorder: hasNsfwBorder(entry) };
 }
 
-/** Lo mismo para las filas de series que devuelve un módulo. */
-export function visibleDiscoverEntries(
-  entries: readonly DiscoverEntry[],
-  nsfwVisible: boolean,
-): DiscoverEntry[] {
-  return nsfwVisible ? [...entries] : entries.filter((entry) => !entry.nsfw);
+/** RF-36: la portada de una serie NSFW se difumina con el interruptor apagado. */
+export function blursDiscoverCover(entry: DiscoverEntry, nsfwVisible: boolean): boolean {
+  return entry.nsfw && !nsfwVisible;
 }
 
 /**

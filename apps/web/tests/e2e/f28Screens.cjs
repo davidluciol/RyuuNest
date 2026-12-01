@@ -454,10 +454,22 @@ async function installDemo(page) {
             status: "ongoing",
             updatedAt: now,
           },
+          {
+            moduleId: "demo",
+            seriesId: "s-3",
+            title: "Obra Adulta",
+            // GIF 1×1 en datos: hay `<img>` que difuminar sin pedir nada a la red.
+            coverUrl: "data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+            kind: "manga",
+            nsfw: true,
+            status: "ongoing",
+            updatedAt: now,
+          },
         ],
         favorites: [
           { moduleId: "demo", seriesId: "s-1", folderId: 1, addedAt: now, updatedAt: now },
           { moduleId: "demo", seriesId: "s-2", folderId: null, addedAt: now, updatedAt: now },
+          { moduleId: "demo", seriesId: "s-3", folderId: null, addedAt: now, updatedAt: now },
         ],
         progress: [
           {
@@ -526,6 +538,11 @@ async function installDemo(page) {
       await page.getByTestId("library-grid").waitFor({ state: "visible" });
       await page.getByTestId("library-card-s-1").waitFor({ state: "visible" });
       await page.getByTestId("library-card-s-2").waitFor({ state: "visible" });
+      // RF-36: con el interruptor apagado la obra NSFW sale, con la portada difuminada.
+      const blurred = page.getByTestId("library-card-s-3").locator("img");
+      await blurred.waitFor({ state: "attached" });
+      assert.match(await blurred.evaluate((el) => getComputedStyle(el).filter), /blur\(/, "portada NSFW difuminada");
+      assert.equal(await page.getByTestId("library-card-s-2").locator("img").count(), 0, "las demás sin imagen que difuminar");
       await snap(page, W.library, "library");
 
       await page.getByTestId("destination-settings").click();

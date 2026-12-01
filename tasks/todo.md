@@ -34,6 +34,7 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 > **Una sola sesión** en el POCO con Expo Go; aquí van todas las comprobaciones en teléfono (ya hechas en código y en Playwright). Marcar cada línea al verla.
 
+- [ ] **NSFW difuminado (P-221):** con el interruptor apagado las portadas NSFW salen difuminadas en Guarida, Tesoros, «Ver todas» y Aventuras; encendido, nítidas; el chip de Tesoros es «Solo NSFW»
 - [ ] **Guarida y Tesoros:** primer arranque sin datos: carpetas por defecto, barra oculta e «Ir a leer» deshabilitado (F52, F45); portadas de ZonaTMO, M440 y YupManga (F47); borde NSFW (F94, F97, F98) e insignia «18+» solo en obras NSFW (#220); banner y punto de actualizaciones de módulo (F99); aviso neutro de éxito (F42)
 - [ ] **Ficha y lector:** ojo de visto/no visto, incluido desmarcar el capítulo en curso (#208); hoja «Elegir grupo» con un módulo de ≥ 2 grupos (F17, P-147); error por página del lector y su reporte (F103)
 - [ ] **Módulos:** FanFox y E-Hentai de punta a punta; Luscious pasa Cloudflare; el primer toque tras instalar no se pierde; una instalación no se cuelga; no vuelve «cannot start a transaction within a transaction» (P-186); M440: filtro «Adventure» sin texto (#209); quitar del S25 el repo de prueba `…/audit-release/index.json` y reinstalar desde `main`
@@ -64,7 +65,7 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 ### Web: restos vistos en el #211 `[FE · Intermedia · N3]`
 
-- [ ] Desenfoque de portadas NSFW (RF-36): móvil hecho en Inicio, Tesoros y «Ver todas» (P-221); falta Aventuras y las tres pantallas web
+- [ ] Desenfoque de portadas NSFW (RF-36, P-221): hecho en Inicio, Tesoros, «Ver todas» y Aventuras (móvil) y en Inicio, Tesoros y Descubrir (web). Falta la **ficha** (móvil y web): portada difuminada con el interruptor apagado, y Portales/Recomendados si se decide
 
 ---
 

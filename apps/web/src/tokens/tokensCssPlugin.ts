@@ -27,6 +27,7 @@ function snapshotFromPackage(mod: typeof uiTokens): TokensSnapshot {
     touchMin: mod.touchTarget.min,
     readerMaxWidth: mod.readerMaxWidth,
     progressBarHeight: mod.progressBarHeight,
+    nsfwCoverBlurRadius: mod.nsfwCoverBlurRadius,
   };
 }
 

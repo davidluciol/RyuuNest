@@ -96,13 +96,12 @@ function LibraryReady({
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     return data.entries.filter((entry) => {
-      if (entry.nsfw && !data.nsfwVisible) return false; // RF-35: NSFW oculto salvo que el ajuste esté encendido
       if (kind !== "all" && entry.kind !== kind) return false;
       if (reading === "reading" && entry.progress === null) return false;
       if (q !== "" && !entry.title.toLowerCase().includes(q)) return false;
       return true;
     });
-  }, [data.entries, data.nsfwVisible, query, kind, reading]);
+  }, [data.entries, query, kind, reading]);
 
   if (data.entries.length === 0) {
     return (
@@ -136,6 +135,7 @@ function LibraryReady({
             <li key={`${entry.moduleId}:${entry.seriesId}`}>
               <CoverCard
                 entry={entry}
+                blur={entry.nsfw && !data.nsfwVisible}
                 onClick={() => onOpenSeries(entry.moduleId, entry.seriesId)}
                 testID={`library-card-${entry.seriesId}`}
               />
