@@ -57,6 +57,8 @@ export interface ReadingSource {
   toggleFavorite(moduleId: string, seriesId: string, details: SeriesDetails): Promise<boolean>;
   /** Recuerda la release elegida (por su grupo; sin grupo, por su id) para toda la serie (F17). */
   setPreferredRelease(moduleId: string, seriesId: string, release: Release): Promise<void>;
+  /** Marca o desmarca a mano un capítulo (#208); desmarcar borra su progreso. */
+  setChapterRead(moduleId: string, seriesId: string, chapterId: string, read: boolean): Promise<void>;
   /** Páginas de un capítulo en una edición, con las cabeceras del módulo (RF-24). */
   loadPages(moduleId: string, chapterId: string, releaseId: string): Promise<ReaderPages>;
 }
@@ -125,6 +127,10 @@ export function createReadingSource(deps: ReadingSourceDeps): ReadingSource {
 
     async setPreferredRelease(moduleId, seriesId, release) {
       await prefs.setPreferredGroup(moduleId, seriesId, release.group ?? release.id);
+    },
+
+    async setChapterRead(moduleId, seriesId, chapterId, read) {
+      await chaptersRead.setRead({ moduleId, seriesId, chapterId }, read);
     },
 
     async loadPages(moduleId, chapterId, releaseId) {

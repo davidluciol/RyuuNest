@@ -125,7 +125,7 @@ Sincronización entre dispositivos (v2), descargas sin conexión (v2), anime, li
 ### 3.6 Progreso
 
 - **RF-31 (M)** Un registro de progreso por serie: capítulo, versión de publicación y página.
-- **RF-32 (M)** Marcar capítulos leídos (tabla `chapter_read`), manualmente o al terminar el capítulo.
+- **RF-32 (M)** Marcar capítulos leídos (tabla `chapter_read`), manualmente o al terminar el capítulo. A mano, con un ojo por capítulo en la ficha y en la lista de capítulos del lector (salvo en el abierto): abierto marca como visto, tachado lo quita (#208). Desmarcar deja el capítulo «Sin leer»: si el progreso de la serie estaba en él, se borra. Importar un respaldo antiguo en modo «combinar» puede devolver la marca.
 - **RF-33 (M)** Inicio muestra "Continuar" con la lectura más reciente y una fila de recientes. Las dos secciones se muestran siempre, haya o no carpetas o historial; sin datos, cada una enseña «el dragón sin tesoros» y «Esperando tu primera gema» (#211). Ambas salen del historial de lectura, en móvil y web, y respetan el ajuste NSFW.
 
 ### 3.7 NSFW

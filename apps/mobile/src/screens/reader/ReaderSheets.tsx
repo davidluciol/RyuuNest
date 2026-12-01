@@ -47,6 +47,7 @@ export interface ReaderChaptersSheetProps {
   chapters: readonly ReaderChapterItem[];
   currentId: string;
   onSelect: (chapter: ReaderChapterItem) => void;
+  onToggleRead?: ((chapterId: string, read: boolean) => void) | undefined;
   onClose: () => void;
 }
 
@@ -55,6 +56,7 @@ export function ReaderChaptersSheet({
   chapters,
   currentId,
   onSelect,
+  onToggleRead,
   onClose,
 }: ReaderChaptersSheetProps) {
   return (
@@ -71,6 +73,10 @@ export function ReaderChaptersSheet({
           state={chapter.state}
           {...(chapter.id === currentId ? { hint: t("reader.chapters.current") } : {})}
           onPress={() => onSelect(chapter)}
+          // El abierto no lleva ojo: el lector volvería a guardar su progreso (#208).
+          {...(onToggleRead && chapter.id !== currentId
+            ? { onToggleRead: (read: boolean) => onToggleRead(chapter.id, read) }
+            : {})}
         />
       ))}
     </SheetModal>

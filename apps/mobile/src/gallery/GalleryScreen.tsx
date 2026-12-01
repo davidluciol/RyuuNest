@@ -339,6 +339,16 @@ export default function GalleryScreen() {
             percent={42}
           />
           <ChapterRow title={t("gallery.chapter.title", { number: 3 })} state="completed" />
+          {/* Con el ojo, en sus dos acciones. */}
+          <ChapterRow
+            title={t("gallery.chapter.title", { number: 4 })}
+            onToggleRead={() => undefined}
+          />
+          <ChapterRow
+            title={t("gallery.chapter.title", { number: 5 })}
+            state="completed"
+            onToggleRead={() => undefined}
+          />
         </View>
 
         <Text style={styles.groupLabel}>{t("gallery.component.header")}</Text>
