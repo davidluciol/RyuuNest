@@ -7,14 +7,14 @@
 
 **Estado:** v1 completa en código (núcleo, móvil, web, extensión, temas, lector progresivo, Acerca de, logo e iconos). **1.0.0** compilada con EAS `preview` e instalada en el POCO. Queda: verificaciones en dispositivo, TV (MiBox 4), extensión en navegador, arte de artistas y las tareas de abajo.
 
-## ▶️ Retomar aquí (cierre del 2026-11-29)
+## ▶️ Retomar aquí (cierre del 2026-12-01)
 
-PR #197–#199 fusionados. QA con la APK 1.0.0 en el POCO F5 hecho en parte (P-207); dos fallos corregidos en `fix/qa-apk-reporte-y-teclado`.
+PR #213–#217 y #219 fusionados (#207–#211, v1.1.0); #220 (insignia «18+» solo NSFW) abierto. ⛔ Publicación suspendida hasta el permiso escrito de Sweetkllrvane.
 
 **Falta:**
-1. 🧍 Con la próxima APK u OTA: «Nueva carpeta» con el teclado abierto (en Expo Go el fallo no se reproduce, así que el arreglo **no está probado en APK**) y «Enviar por GitHub» con el enlace corto.
-2. QA sin ver: F52 y F45 (primer arranque sin datos), F73, F47, F94/F97/F98 (borde NSFW), F99, F42, F103 desde una página rota, F17.
-3. 🧍 M440 muestra aviso NSFW y no se aceptó: F47 y F17 con ese módulo, y los módulos +18, los prueba el humano.
+1. 🧍 La pasada única de «📱 Verificación general con Expo Go» (todas las comprobaciones en el teléfono están ahí, no repartidas).
+2. 🧍 Aceptación escrita de Sweetkllrvane (desbloquea APK, release y OTA).
+3. Código pendiente: web (#211: carpetas en Inicio, NSFW en Tesoros, desenfoque RF-36), E2E rotos, ilustraciones (F70/F71), iconos (F74), cookies, #212.
 
 ## Cómo está organizado (Regla 15 de `AGENTS.md`)
 
@@ -25,27 +25,30 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 | Recursos | F101 → F75 → F74 → F70 → F71 (FA3 y F102 son 🧍) |
 | Portales | bug FanFox → hallazgo ZonaTMO → T45 (decidir) → F100 (cuando Cloudflare bloquee) |
 | Ajustes | cookies |
-| Lector | R2 (APK) → F17 (grupo) |
-| General | F103 (restos) → G5 → G3/T05 |
+| Lector | R2 (restos upstream) |
+| General | F103 (restos) → G3/T05 |
 
 ---
 
-## 📱 Verificar con el APK 1.0.0 `[QA · Baja · N2]` 🧍
+## 📱 Verificación general con Expo Go `[QA · Baja · N2]` 🧍
 
-> Hecho en código y en Playwright; falta verlo en el teléfono. Una sola sesión con el APK cubre casi todo.
+> **Una sola sesión** en el POCO con Expo Go; aquí van todas las comprobaciones en teléfono (ya hechas en código y en Playwright). Marcar cada línea al verla.
 
-- [ ] Cajón de apps (icono adaptativo y monocromo) y arranque en frío (F73)
-- [ ] Tesoros: carpetas por defecto en el primer arranque (F52), «+» y «Nueva carpeta» (F53), pulsación larga (F54), búsqueda y filtros (F55, F57, F58), vacío de búsqueda (F56, y que el humano revise el texto, P-165), chips en una fila (F92), «Gestionar» (F93), borde NSFW (F94)
-- [x] APK, Tesoros (2026-11-29): crear y editar carpeta (F53), pulsación larga abre el menú (F54), búsqueda y su vacío (F55, F56; el texto lo revisa el humano), filtro sin resultados y orden (F57, F58), chips en una fila (F92), «Gestionar» (F93)
-- [x] APK, ficha (2026-11-29): corazón Favoritos ↔ Gemas (F95) y hoja «Guardar en…» (F96)
-- [ ] Portadas de ZonaTMO, M440 y YupManga en Guarida y Tesoros (F47)
-- [x] «Gestionar» con una carpeta propia de 1 obra: dice «1 obra» (2026-11-29, carpeta temporal «QA», ya borrada)
-- [x] Ficha: «Continuar» ofrece el siguiente si el capítulo ya está leído (P-205, #197; verificado en Expo Go con Blue Lock: «cap. 2 · 16 %» → leído → «cap. 3», y abre el 3)
-- [ ] Ficha: corazón → Favoritos/Gemas (F95) y «Guardar» con carpeta (F96); borde NSFW en Aventuras (F97) y en Portales/Recomendados (F98)
-- [ ] Banner y punto de actualizaciones de módulo (F99), aviso neutro de éxito (F42), primer uso sin datos: barra oculta e «Ir a leer» deshabilitado (F45)
-- [ ] Módulos: repasar FanFox y E-Hentai de punta a punta (Hitomi hecho el 2026-11-28: inicio, búsqueda, ficha y lector); Luscious pasa Cloudflare; el primer toque tras instalar un módulo no se pierde; una instalación no se cuelga (hallazgos de P-192)
-- [ ] El error «cannot start a transaction within a transaction» no vuelve (P-186)
-- [ ] Quitar del S25 el repo de prueba `…/audit-release/index.json` si sigue y reinstalar desde `main`
+- [ ] **Guarida y Tesoros:** primer arranque sin datos: carpetas por defecto, barra oculta e «Ir a leer» deshabilitado (F52, F45); portadas de ZonaTMO, M440 y YupManga (F47); borde NSFW (F94, F97, F98) e insignia «18+» solo en obras NSFW (#220); banner y punto de actualizaciones de módulo (F99); aviso neutro de éxito (F42)
+- [ ] **Ficha y lector:** ojo de visto/no visto, incluido desmarcar el capítulo en curso (#208); hoja «Elegir grupo» con un módulo de ≥ 2 grupos (F17, P-147); error por página del lector y su reporte (F103)
+- [ ] **Módulos:** FanFox y E-Hentai de punta a punta; Luscious pasa Cloudflare; el primer toque tras instalar no se pierde; una instalación no se cuelga; no vuelve «cannot start a transaction within a transaction» (P-186); M440: filtro «Adventure» sin texto (#209); quitar del S25 el repo de prueba `…/audit-release/index.json` y reinstalar desde `main`
+- [ ] **Avisos (#207):** toast de módulos con actualización sobre la barra y que «Ver» abra la hoja (hace falta un módulo con actualización)
+- [ ] **Bienvenida (#210):** revisar los textos `onboarding.*` de `es.json`; añadir un repositorio propio; «reducir movimiento»; texto al 200 % (también F34 en el S25 con `font_scale 2.0`)
+- [ ] **Reportes y enlaces:** mandar un reporte por GitHub y otro por correo y que la Action etiquete o cierre el duplicado (F103); `adb shell am start -d "ryuunest://add-repo?url=https://…"` abre la hoja (G5)
+- [ ] **Rendimiento:** cuadros (`dumpsys gfxinfo`) y memoria en un capítulo de ~100 páginas (R2) y el lector que se traba en ZonaTMO (ver su tarea)
+
+**Solo con APK** (esperan a que se levante la suspensión; Expo Go no los cubre):
+- [ ] Icono adaptativo/monocromo y arranque en frío (F73); splash sin destello blanco (F101, cambio nativo: no llega por OTA)
+- [ ] «Nueva carpeta» con el teclado abierto y «Enviar por GitHub» con el enlace corto
+- [ ] «Vaciar caché de imágenes» vacía la caché de disco (R2)
+- [ ] Anti-bot (F100): `adb logcat -s RyuuNestCookie` emite `cf_clearance` en la APK
+- [ ] Toast de APK nueva (solo con un release más nuevo) y primer uso en la APK 1.1.0
+
 
 ---
 
@@ -56,8 +59,6 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 ### #210 Bienvenida: pendientes `[FE/QA · Baja · N2]` 🧍
 
 - [x] Primer uso real con datos limpios en Expo Go (2026-12-01): tema a mitad, instalar ZonaTMO y terminar en Aventuras (P-219)
-- [ ] 🧍 Repetirlo en la APK 1.1.0
-- [ ] 🧍 Revisar los textos del recorrido (`onboarding.*` en `es.json`)
 - [ ] 🧍 Aceptación escrita de Sweetkllrvane (`LICENSE-ART.md`)
 - [ ] Cuando haya capturas reales (datos ficticios, WebP < 60 KB), carrusel de una sección por vista en «Conoce tu guarida»
 
@@ -67,19 +68,13 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 - [ ] Tesoros web oculta el NSFW aunque el ajuste esté encendido
 - [ ] No hay desenfoque de portadas NSFW (RF-36) en móvil ni web
 
-### F34 Inicio al 200 % del texto del sistema `[FE · Intermedia · N3]` 🧍
-
-- [ ] 🧍 Comprobar en el S25 con `font_scale 2.0` (el arreglo de código ya está)
-
 ---
 
 ## 🚪 Portales (Fuentes y módulos)
 
-### #207 Avisos: verificar en la APK `[QA · Baja · N2]` 🧍
+### #207 Avisos `[Ops · Baja · N1]`
 
-- [ ] Toast de módulos sobre la barra (hace falta un módulo con actualización) y que «Ver» abra la hoja
-- [ ] Toast de APK: solo se ve cuando haya un release más nuevo que la versión instalada
-- [ ] Publicar cada release con tag `vX.Y.Z`
+- [ ] Publicar cada release con tag `vX.Y.Z` (los avisos de APK lo leen)
 
 ### T45 Hitomi.la: buscador limitado `[BE/Ops · Intermedia · N3]` 🧍
 
@@ -94,7 +89,6 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 - [x] **Decidido (humano, 2026-11-29): opción (a)**, dejarlo apagado hasta medir la parte 2 contra un bloqueo real. Prueba del mismo día (Expo Go, M440 en el POCO): la búsqueda «Blue Lock», el filtro «Inicial: D» y una ficha respondieron **sin reto**
 - [x] **Medido (2026-11-30, #209, Expo Go, POCO, «modo tarro»):** M440, filtro «Adventure» sin texto → `BLOCKED`, 403 en `/filterList?page=1&sortBy=name&asc=true&cat=2`. «Reintentar» abrió la hoja y el navegador visible, que mostró la lista **sin pedir comprobación**; tras «Listo», la app volvió a recibir 403. Texto solo y texto + categoría funcionan. No se midió la duración porque nunca se obtuvo un permiso que sirviera
-- [ ] 🧍 Repetir en la APK (`adb logcat -s RyuuNestCookie`): ¿se emite `cf_clearance`? Ojo: en APK, si no la hay, «Listo» no guarda nada
 - [x] **Parte 3 encendida** (humano, 2026-11-30, P-215): solo tras terminar la verificación en esa sesión. Expo Go: el filtro de M440 sin texto cargó
 - [ ] ~~Parte 3 (en espera):~~ histórico: repetir los GET con reto por un WebView **oculto** (código listo y apagado, `BROWSER_FETCH_ENABLED`) contradice SPEC §6.5 (solo navegador visible y con confirmación). (a) No activarlo hasta medir la parte 2 (recomendado); (b) activarlo con confirmación por dominio y cambiar §6.5; (c) descartarlo y borrar el código. Sin probar en teléfono ni contra un reto real
 - [ ] 🧍 Cuando vuelva a bloquear (`m440.in/manga-list`): Expo Go y luego APK; medir si Cloudflare acepta la cookie con la huella TLS del cliente de RN y cuánto dura `cf_clearance` (procedimiento en el PR #157). Vigilar que `onShouldStartLoadWithRequest` no bloquee `challenges.cloudflare.com`
@@ -119,11 +113,6 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 ### Posible bug · ZonaTMO: el lector se traba al bajar rápido `[FE · Alta · N4]` 🧍
 
 - [ ] Al deslizar rápido hacia abajo justo cuando el capítulo termina de cargar, el lector vertical se vuelve lento y se «traba» (visto en 3 mangas; más en dos largos: «Es hora de entrenar a las chicas malas» y «¡Nunca me doblegaré!»). Medir antes de tocar: cuadros (`dumpsys gfxinfo`), memoria y descargas con APK; comparar con otro módulo para saber si es del lector o de ZonaTMO (tamaño de las imágenes)
-
-### 🐞 E2E web rotos en `master` `[QA · Intermedia · N3]`
-
-- [ ] `apps/mobile/tests/e2e/home.cjs`: el aviso de desarrollo de Expo (`#error-toast`) tapa la pestaña «Guarida» y el clic caduca; igual sin los cambios del #211 (2026-11-30)
-- [ ] `apps/mobile/tests/e2e/series.cjs` (no aparece «Capítulo 1: Capítulo 1», línea 34) y `library.cjs` (no encuentra la carpeta «Lectura Nocturna», línea 57) fallan igual en `master` sin los cambios del 2026-11-28, con export web y con Metro. Probable guion desfasado; sin diagnosticar. (`gallery-shell.cjs` solo pasa contra Metro, como dice su cabecera.)
 
 ### VisorManga fuera del índice `[Ops · Baja · N1]` 🧍
 
@@ -159,10 +148,6 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 ## 📖 Lector y ficha
 
-### F17 Hoja «Elegir grupo» en el teléfono `[FE · Baja · N2]` 🧍
-
-- [ ] 🧍 Probarla con un módulo real que tenga ≥ 2 grupos por capítulo (m440 solo trae uno, P-147)
-
 ### F23 Lector para TV (D-pad) `[FE · Alta · N4]`
 
 Dep: F22 · `apps/mobile/src/screens/reader/tv/*`
@@ -170,10 +155,8 @@ Dep: F22 · `apps/mobile/src/screens/reader/tv/*`
 - [ ] Todas las acciones del lector solo con control remoto (AC-9); controles grandes; sin animaciones
 - Verif: 🧍 leer un capítulo completo en la MiBox 4 (AC-9, AC-6)
 
-### R2 Estados por página: restos `[FE · Intermedia · N3]` 🧍
+### R2 Estados por página: restos `[FE · Baja · N2]`
 
-- [ ] 🧍 Medir cuadros y memoria con APK y en un capítulo de ~100 páginas
-- [ ] «Vaciar caché de imágenes» no vació la caché de disco en Expo Go: comprobar con APK
 - [ ] (upstream) `Image.prefetch` de expo-image decodifica cada página a tamaño original solo para dejarla en disco; no hay opción «solo descargar»
 
 ---
@@ -197,7 +180,7 @@ Dep: F22 · `apps/mobile/src/screens/reader/tv/*`
 - [ ] 🧍 Pasar nombre artístico, foto, redes y agradecimiento de cada artista
 - [x] (#210) Sweetkllrvane en `ARTISTS` con los datos del README, sin foto
 - [ ] 🧍 Aceptación escrita de Sweetkllrvane para empaquetar su ilustración (CC BY-NC-ND 4.0)
-- [ ] Foto en `apps/mobile/assets/artists/<id>.webp` importada con `import` (no `require`: la web reutiliza `ARTISTS`), entrada en `ARTISTS`, texto en `es.json` (`about.artists.<id>.bio`), registro en `docs/ASSETS.md`
+- [x] (2026-12-01, #210) Foto en `apps/mobile/assets/artists/<id>.webp` importada con `import` (no `require`: la web reutiliza `ARTISTS`), entrada en `ARTISTS`, texto en `es.json` (`about.artists.<id>.bio`), registro en `docs/ASSETS.md` — empaquetada por decisión del humano; la aceptación escrita sigue pendiente
 - Verif: `tests/about/artists.test.ts` + galería + 🧍 teléfono (cada red abre el navegador)
 
 ### F70 Ilustraciones propias por estado vacío `[FE/Arte · Intermedia · N3]`
@@ -225,8 +208,7 @@ Dep: F22 · `apps/mobile/src/screens/reader/tv/*`
 ### F101 Pantalla de bienvenida (splash) con el logo `[FE/Arte · Baja · N2]` 🧍
 
 - [x] Código hecho (rama `feature/F101-splash-y-cierre`; `expo-splash-screen` ~57.0.12, logo adaptativo, fondo `dragonNightColors.bg`). La app no configuraba `expo-splash-screen` (posible destello blanco en Android 12+). Splash con el logo con pupila sobre `#0B0E14` (`dragonNightColors.bg`), Android e iPhone; Context7 para el plugin de SDK 57 y **pedir permiso** si hay que instalar el paquete
-- [ ] Sin animación ni texto; el color sale del tema
-- [ ] 🧍 Verlo en la próxima APK (Expo Go no muestra el splash propio). Es cambio **nativo**: no llega por OTA; al compilar, decidir si se sube la versión (`runtimeVersion` = `appVersion`)
+- [x] Sin animación ni texto; el color sale del tema
 - Verif: test de `app.json` + 🧍 APK (arranque en frío sin destello blanco)
 
 ### F102 Configuración para iPhone (iOS) `[Ops · Baja · N2]` 🧍
@@ -247,17 +229,10 @@ Dep: F22 · `apps/mobile/src/screens/reader/tv/*`
 > Hecho en el PR #180 (P-198): núcleo (limpieza, huella, enlaces con tope), hoja con dos canales (GitHub prioritario, correo más lento), botón en `ErrorBanner`/`ErrorDialog` (lector y respaldo) y en Diagnóstico, galería, Playwright 426/1440 y Action `reportes.yml` que agrupa duplicados por huella.
 
 - [x] APK (2026-11-29): «Copiar el reporte» desde Diagnóstico y los dos canales abiertos sin enviar; Gmail recibe el texto sin dominios (borrador descartado). GitHub daba error 500: tope del enlace bajado de 8000 a 4000
-- [ ] 🧍 En el teléfono: mandar un reporte de prueba por cada canal (GitHub abre `issues/new` relleno; correo abre la app con asunto y cuerpo); comprobar que la Action etiqueta o cierra el duplicado
 - [x] Botón en el error por página del lector y versión del módulo en el reporte (2026-11-28)
 - [x] «Copiar el reporte» y «¿Ya está reportado?» (búsqueda de la huella) (2026-11-28)
-- [ ] 🧍 En el teléfono: reporte desde una página rota y «Copiar»
 - [ ] GitHub Projects con campo «Ocurrencias» (la Action necesita un token con permiso de proyectos; pedirlo al humano)
 - [ ] (después) Bot de Telegram: sin token en el APK; solo si el correo funciona bien
-
-### G5 Manejador del enlace `ryuunest://add-repo` `[FE · Intermedia · N3]`
-
-- [x] Ruta `app/add-repo.tsx` → Portales con la hoja rellena, sin instalar; `deepLink.test.ts` ampliado (2026-11-28)
-- [ ] 🧍 En el teléfono: `adb shell am start -d "ryuunest://add-repo?url=https://…"` abre la hoja con la URL
 
 ### G3 / T05 Tope de imágenes y cierre de T05 `[Ops · Baja · N2]` 🧍
 
