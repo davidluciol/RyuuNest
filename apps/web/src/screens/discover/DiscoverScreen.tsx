@@ -21,6 +21,7 @@ import LoadingState from "../../components/LoadingState";
 import TextField from "../../components/TextField";
 import { createWebScriptLoader } from "../../data/webScriptLoader";
 import { seriesPath } from "../../routes";
+import { loadNsfwVisible } from "../library/libraryData";
 import { useServices } from "../../services/ServicesContext";
 import "./discover.css";
 
@@ -44,6 +45,10 @@ export default function DiscoverScreen() {
     source,
     reporter: services.reporter,
   });
+  const [nsfwVisible, setNsfwVisible] = useState(false);
+  useEffect(() => {
+    void loadNsfwVisible(services.driver).then(setNsfwVisible, () => setNsfwVisible(false));
+  }, [services]);
   const navigate = useNavigate();
   // F60: la búsqueda de la cabecera llega como `q`; `ts` cambia en cada envío.
   const [params] = useSearchParams();
@@ -103,6 +108,7 @@ export default function DiscoverScreen() {
           onSearch={search}
           onNextPage={nextPage}
           onPrevPage={prevPage}
+          nsfwVisible={nsfwVisible}
           onOpenSeries={(moduleId, seriesId) => navigate(seriesPath(moduleId, seriesId))}
         />
       )}
@@ -116,9 +122,11 @@ function DiscoverReady({
   onSearch,
   onNextPage,
   onPrevPage,
+  nsfwVisible,
   onOpenSeries,
 }: {
   view: DiscoverReady;
+  nsfwVisible: boolean;
   onSelectModule: (id: string) => void;
   onSearch: (query: string) => void;
   onNextPage: () => void;
@@ -169,19 +177,19 @@ function DiscoverReady({
       {view.sections.map((section) => (
         <section className="discover-section" key={section.id}>
           <h2 className="t-title-lg">{section.title}</h2>
-          <EntryGrid entries={section.entries} selectedModuleId={view.selectedModuleId} onOpenSeries={onOpenSeries} />
+          <EntryGrid entries={section.entries} selectedModuleId={view.selectedModuleId} nsfwVisible={nsfwVisible} onOpenSeries={onOpenSeries} />
         </section>
       ))}
       {view.latest.length > 0 && (
         <section className="discover-section">
           <h2 className="t-title-lg">{t("discover.section.latest")}</h2>
-          <EntryGrid entries={view.latest} selectedModuleId={view.selectedModuleId} onOpenSeries={onOpenSeries} />
+          <EntryGrid entries={view.latest} selectedModuleId={view.selectedModuleId} nsfwVisible={nsfwVisible} onOpenSeries={onOpenSeries} />
         </section>
       )}
       {view.popular.length > 0 && (
         <section className="discover-section">
           <h2 className="t-title-lg">{t("discover.section.popular")}</h2>
-          <EntryGrid entries={view.popular} selectedModuleId={view.selectedModuleId} onOpenSeries={onOpenSeries} />
+          <EntryGrid entries={view.popular} selectedModuleId={view.selectedModuleId} nsfwVisible={nsfwVisible} onOpenSeries={onOpenSeries} />
         </section>
       )}
       <section className="discover-section">
@@ -191,7 +199,7 @@ function DiscoverReady({
             {view.query === "" ? "" : t("state.empty.search.message", { query: view.query })}
           </p>
         ) : (
-          <EntryGrid entries={view.catalog.entries} selectedModuleId={view.selectedModuleId} onOpenSeries={onOpenSeries} />
+          <EntryGrid entries={view.catalog.entries} selectedModuleId={view.selectedModuleId} nsfwVisible={nsfwVisible} onOpenSeries={onOpenSeries} />
         )}
         <div className="discover-pager">
           <Button
@@ -218,10 +226,12 @@ function DiscoverReady({
 function EntryGrid({
   entries,
   selectedModuleId,
+  nsfwVisible,
   onOpenSeries,
 }: {
   entries: readonly DiscoverEntry[];
   selectedModuleId: string;
+  nsfwVisible: boolean;
   onOpenSeries: (moduleId: string, seriesId: string) => void;
 }) {
   return (
@@ -235,7 +245,14 @@ function EntryGrid({
             data-testid={`discover-entry-${entry.seriesId}`}
           >
             {entry.cover !== undefined && (
-              <img className="discover-card-cover" src={entry.cover.uri} alt="" loading="lazy" />
+              <img
+                className={
+                  entry.nsfw && !nsfwVisible ? "discover-card-cover discover-card-cover-blur" : "discover-card-cover"
+                }
+                src={entry.cover.uri}
+                alt=""
+                loading="lazy"
+              />
             )}
             <span className="t-body-md discover-card-title">{entry.title}</span>
             <span className="discover-card-meta">

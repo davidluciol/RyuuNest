@@ -68,7 +68,7 @@ describe("loadLibraryWeb / loadHomeWeb", () => {
   it("Inicio sale del historial (no solo de favoritos) y sin lecturas queda vacío (#211)", async () => {
     const driver = await openMigratedDriver();
     const empty = await loadHomeWeb(driver);
-    expect(empty).toEqual({ continueReading: [], recent: [], folders: [], hasModules: false });
+    expect(empty).toEqual({ continueReading: [], recent: [], folders: [], nsfwVisible: false, hasModules: false });
 
     await seed(driver);
     await driver.run(
@@ -80,7 +80,7 @@ describe("loadLibraryWeb / loadHomeWeb", () => {
     expect(home.continueReading[1]?.progress).toMatchObject({ chapterId: "ch-2", pageIndex: 3, pageTotal: 10 });
   });
 
-  it("Inicio lista las carpetas con obras, la más llena primero, y oculta las solo NSFW (#211)", async () => {
+  it("Inicio lista las carpetas con obras, la más llena primero, también las solo NSFW (RF-36)", async () => {
     const driver = await openMigratedDriver();
     await seed(driver);
     const folders = new Folders({ driver, clock: { now: () => 1_000 } });
@@ -89,19 +89,20 @@ describe("loadLibraryWeb / loadHomeWeb", () => {
     await folders.create("Vacía");
     await driver.run("UPDATE favorite SET folder_id = ? WHERE series_id = 's-1'", [epicas]);
     await driver.run("UPDATE favorite SET folder_id = ? WHERE series_id = 's-2'", [ocultas]);
-    expect((await loadHomeWeb(driver)).folders).toEqual([{ id: String(epicas), name: "Épicas", count: 1 }]);
-    await driver.run("INSERT INTO setting (key, value) VALUES ('settings.nsfwVisible', 'true')");
     expect((await loadHomeWeb(driver)).folders.map((f) => f.name)).toEqual(["Épicas", "Ocultas"]);
   });
 
-  it("Inicio oculta el NSFW salvo que el ajuste esté encendido (RF-35)", async () => {
+  it("Inicio incluye el NSFW y avisa si el ajuste está apagado, para difuminarlo (RF-36)", async () => {
     const driver = await openMigratedDriver();
     await seed(driver);
     await driver.run(
       "INSERT INTO progress (module_id, series_id, chapter_id, page_index, page_total, updated_at) VALUES ('demo', 's-2', 'c1', 1, 5, 2000)",
     );
-    expect((await loadHomeWeb(driver)).recent.map((e) => e.seriesId)).toEqual(["s-1"]);
+    const off = await loadHomeWeb(driver);
+    expect(off.recent.map((e) => e.seriesId)).toEqual(["s-2", "s-1"]);
+    expect(off.recent[0]?.nsfw).toBe(true);
+    expect(off.nsfwVisible).toBe(false);
     await driver.run("INSERT INTO setting (key, value) VALUES ('settings.nsfwVisible', 'true')");
-    expect((await loadHomeWeb(driver)).recent.map((e) => e.seriesId)).toEqual(["s-2", "s-1"]);
+    expect((await loadHomeWeb(driver)).nsfwVisible).toBe(true);
   });
 });

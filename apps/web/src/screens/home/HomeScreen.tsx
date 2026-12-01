@@ -73,6 +73,7 @@ export default function HomeScreen() {
                   <li key={`${entry.moduleId}:${entry.seriesId}`}>
                     <CoverCard
                       entry={entry}
+                      blur={entry.nsfw && !view.data.nsfwVisible}
                       onClick={() =>
                         navigate(readerPath(entry.moduleId, entry.seriesId, entry.chapterId))
                       }
@@ -99,6 +100,7 @@ export default function HomeScreen() {
                   <li key={`${entry.moduleId}:${entry.seriesId}`}>
                     <CoverCard
                       entry={entry}
+                      blur={entry.nsfw && !view.data.nsfwVisible}
                       onClick={() => navigate(seriesPath(entry.moduleId, entry.seriesId))}
                       testID={`home-recent-${entry.seriesId}`}
                     />

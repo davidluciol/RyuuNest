@@ -4,6 +4,7 @@ import {
   breakpoints,
   dragonNightColors,
   fontFiles,
+  nsfwCoverBlurRadius,
   radii,
   spacing,
   touchTarget,
@@ -35,6 +36,7 @@ describe("emitTokensCss (F24)", () => {
     expect(css).toContain(`--rail-desktop: ${breakpoints.desktopRail}px;`);
     expect(css).toContain(`--margin-desktop: ${breakpoints.margin.desktop}px;`);
     expect(css).toContain(`--touch-min: ${touchTarget.min}px;`);
+    expect(css).toContain(`--nsfw-cover-blur: ${nsfwCoverBlurRadius}px;`);
   });
 
   it("emite un @font-face local por archivo de fuente, sin ninguna URL remota (RNF-5)", () => {

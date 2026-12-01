@@ -31,7 +31,7 @@ import {
   discoverCardMarks,
   showDiscoverRows,
   moduleErrorCopy,
-  visibleDiscoverEntries,
+  blursDiscoverCover,
   visibleDiscoverFilters,
   visibleDiscoverModules,
   type DiscoverEntry,
@@ -249,12 +249,7 @@ function DiscoverReady({
 
   const modules = visibleDiscoverModules(ready.modules, nsfwVisible);
   const selected = modules.find((module) => module.id === ready.selectedModuleId) ?? modules[0];
-  const latest = visibleDiscoverEntries(ready.latest, nsfwVisible);
-  const popular = visibleDiscoverEntries(ready.popular, nsfwVisible);
-  const catalog = {
-    ...ready.catalog,
-    entries: visibleDiscoverEntries(ready.catalog.entries, nsfwVisible),
-  };
+  const { latest, popular, catalog } = ready;
   const selectedModule = ready.modules.find((module) => module.id === selected?.id);
   const rows = showDiscoverRows(ready.query, ready.activeFilters);
   const activeCount = countActiveFilters(ready.activeFilters);
@@ -262,12 +257,7 @@ function DiscoverReady({
   const [filtersOpen, setFiltersOpen] = useState(false);
   // F59: con `home()` las secciones del módulo sustituyen a latest/popular.
   const sections = rows
-    ? ready.sections
-        .map((section) => ({
-          ...section,
-          entries: visibleDiscoverEntries(section.entries, nsfwVisible),
-        }))
-        .filter((section) => section.entries.length > 0)
+    ? ready.sections.filter((section) => section.entries.length > 0)
     : [];
   const hasHome = sections.length > 0;
   const showLatest = rows && !hasHome && (selectedModule?.hasLatest ?? false) && latest.length > 0;
@@ -292,7 +282,9 @@ function DiscoverReady({
       <FlashList
         data={chunk(catalog.entries, CATALOG_COLUMNS)}
         keyExtractor={(row) => row[0]?.seriesId ?? ""}
-        renderItem={({ item }) => <CatalogRow row={item} onSeriesPress={onSeriesPress} />}
+        renderItem={({ item }) => (
+          <CatalogRow row={item} nsfwVisible={nsfwVisible} onSeriesPress={onSeriesPress} />
+        )}
         ItemSeparatorComponent={() => <View style={{ height: gap }} />}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ paddingHorizontal: sidePadding, paddingBottom: spacing.xl }}
@@ -385,7 +377,7 @@ function DiscoverReady({
                 >
                   {section.entries.map((entry) => (
                     <View key={entry.seriesId} style={{ width: ROW_CARD_WIDTH }}>
-                      <DiscoverCard entry={entry} onPress={onSeriesPress} />
+                      <DiscoverCard entry={entry} nsfwVisible={nsfwVisible} onPress={onSeriesPress} />
                     </View>
                   ))}
                 </ScrollView>
@@ -395,7 +387,7 @@ function DiscoverReady({
             {showLatest ? (
               <View style={styles.section}>
                 <SectionHeader title={t("discover.section.latest")} />
-                <CoverGrid entries={latest} gap={gap} onSeriesPress={onSeriesPress} />
+                <CoverGrid entries={latest} gap={gap} nsfwVisible={nsfwVisible} onSeriesPress={onSeriesPress} />
                 <MoreRowFooter
                   hasNext={ready.latestMore?.hasNext ?? false}
                   status={rowMore.latest}
@@ -407,7 +399,7 @@ function DiscoverReady({
             {showPopular ? (
               <View style={styles.section}>
                 <SectionHeader title={t("discover.section.popular")} />
-                <CoverGrid entries={popular} gap={gap} onSeriesPress={onSeriesPress} />
+                <CoverGrid entries={popular} gap={gap} nsfwVisible={nsfwVisible} onSeriesPress={onSeriesPress} />
                 <MoreRowFooter
                   hasNext={ready.popularMore?.hasNext ?? false}
                   status={rowMore.popular}
@@ -445,16 +437,18 @@ function DiscoverReady({
 function CoverGrid({
   entries,
   gap,
+  nsfwVisible,
   onSeriesPress,
 }: {
   entries: readonly DiscoverEntry[];
   gap: number;
+  nsfwVisible: boolean;
   onSeriesPress?: ((entry: DiscoverEntry) => void) | undefined;
 }) {
   return (
     <View style={{ gap }}>
       {chunk(entries, CATALOG_COLUMNS).map((row, rowIndex) => (
-        <CatalogRow key={rowIndex} row={row} onSeriesPress={onSeriesPress} />
+        <CatalogRow key={rowIndex} row={row} nsfwVisible={nsfwVisible} onSeriesPress={onSeriesPress} />
       ))}
     </View>
   );
@@ -463,16 +457,18 @@ function CoverGrid({
 /** Una fila de la rejilla; la última se rellena para no deformar las tarjetas. */
 function CatalogRow({
   row,
+  nsfwVisible,
   onSeriesPress,
 }: {
   row: readonly DiscoverEntry[];
+  nsfwVisible: boolean;
   onSeriesPress?: ((entry: DiscoverEntry) => void) | undefined;
 }) {
   return (
     <View style={styles.catalogRow}>
       {row.map((entry) => (
         <View key={entry.seriesId} style={styles.catalogItem}>
-          <DiscoverCard entry={entry} onPress={onSeriesPress} />
+          <DiscoverCard entry={entry} nsfwVisible={nsfwVisible} onPress={onSeriesPress} />
         </View>
       ))}
       {Array.from({ length: CATALOG_COLUMNS - row.length }).map((_, i) => (
@@ -550,9 +546,11 @@ function CatalogFooter({
 
 function DiscoverCard({
   entry,
+  nsfwVisible,
   onPress,
 }: {
   entry: DiscoverEntry;
+  nsfwVisible: boolean;
   onPress?: (entry: DiscoverEntry) => void;
 }) {
   return (
@@ -562,6 +560,7 @@ function DiscoverCard({
       title={entry.title}
       meta={entryMeta(entry)}
       {...discoverCardMarks(entry)}
+      blurCover={blursDiscoverCover(entry, nsfwVisible)}
       onCoverError={(message) => {
         const cover = entry.cover;
         if (cover === undefined) return;

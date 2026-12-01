@@ -19,7 +19,7 @@ import {
   reconcileSelectedModuleId,
   resolveSelectedModuleId,
   SAMPLE_DISCOVER_MODULES,
-  visibleDiscoverEntries,
+  blursDiscoverCover,
   visibleDiscoverFilters,
   visibleDiscoverModules,
   type DiscoverEntry,
@@ -131,11 +131,12 @@ describe("resolveSelectedModuleId (RF-9: se recuerda el último)", () => {
   });
 });
 
-describe("visibleDiscoverEntries (RF-35 en las listas)", () => {
-  it("apagado el filtro, las series NSFW no se muestran", () => {
-    const entries = [entry({ seriesId: "ok" }), entry({ seriesId: "plus", nsfw: true })];
-    expect(visibleDiscoverEntries(entries, false).map((e) => e.seriesId)).toEqual(["ok"]);
-    expect(visibleDiscoverEntries(entries, true)).toHaveLength(2);
+describe("blursDiscoverCover (RF-36 en las listas)", () => {
+  it("apagado el interruptor, las series NSFW se ven difuminadas; encendido, nítidas", () => {
+    const plus = entry({ seriesId: "plus", nsfw: true });
+    expect(blursDiscoverCover(plus, false)).toBe(true);
+    expect(blursDiscoverCover(plus, true)).toBe(false);
+    expect(blursDiscoverCover(entry({ seriesId: "ok" }), false)).toBe(false);
   });
 });
 

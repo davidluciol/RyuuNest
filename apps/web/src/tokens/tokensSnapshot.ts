@@ -25,4 +25,5 @@ export interface TokensSnapshot {
   readonly touchMin: number;
   readonly readerMaxWidth: number;
   readonly progressBarHeight: number;
+  readonly nsfwCoverBlurRadius: number;
 }
