@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { ModuleError } from "@ryuunest/core";
+import { ModuleError, type ModuleApi } from "@ryuunest/core";
 
 import {
   getDiscoverModules,
   loadDiscoverData,
+  loadFromApi,
   toDiscoverError,
 } from "../../src/screens/discover/discoverData";
 
@@ -168,5 +169,60 @@ describe("loadDiscoverData — F85 filas Reciente y Popular paginadas", () => {
     expect(latest.catalog.entries).toEqual(first.latest);
     expect(popular.catalog.entries).toEqual(first.popular);
     expect(latest.catalog.hasNext).toBe(first.latestHasNext);
+  });
+});
+
+describe("#209 · con texto o filtros no se piden las filas ocultas", () => {
+  const empty = { items: [], hasNext: false };
+  const flags = { hasLatest: true, hasPopular: true, hasHome: false, hasFilters: true };
+
+  function spy() {
+    const calls: unknown[][] = [];
+    const record =
+      (name: string) =>
+      async (...args: unknown[]) => {
+        calls.push([name, ...args]);
+        return empty;
+      };
+    const api = {
+      latest: record("latest"),
+      popular: record("popular"),
+      search: record("search"),
+      filters: async () => [
+        { id: "cat", label: "Género", type: "select", options: [{ value: "2", label: "Adventure" }] },
+      ],
+    } as unknown as ModuleApi;
+    return { calls, handle: { api, lastError: () => undefined } };
+  }
+
+  it("categoría sin texto: solo la búsqueda, con texto vacío y el filtro", async () => {
+    const { calls, handle } = spy();
+    await loadFromApi(handle, flags, "m", "", 1, undefined, { cat: ["2"] });
+    expect(calls).toEqual([["search", "", 1, { cat: "2" }]]);
+  });
+
+  it("solo texto, y texto con categoría", async () => {
+    const solo = spy();
+    await loadFromApi(solo.handle, flags, "m", "dragón", 1);
+    expect(solo.calls).toEqual([["search", "dragón", 1]]);
+    const mixto = spy();
+    await loadFromApi(mixto.handle, flags, "m", "dragón", 1, undefined, { cat: ["2"] });
+    expect(mixto.calls).toEqual([["search", "dragón", 1, { cat: "2" }]]);
+  });
+
+  it("al limpiar vuelven las filas", async () => {
+    const { calls, handle } = spy();
+    await loadFromApi(handle, flags, "m", "", 1, undefined, {});
+    expect(calls.map((call) => call[0]).sort()).toEqual(["latest", "popular", "search"]);
+  });
+
+  it("un BLOCKED del módulo llega con su código y URL", async () => {
+    const { handle } = spy();
+    handle.api.search = async () => {
+      throw new ModuleError("BLOCKED", "403", { url: "https://sitio.test/filterList?cat=2" });
+    };
+    await expect(
+      loadFromApi(handle, flags, "m", "", 1, undefined, { cat: ["2"] }),
+    ).rejects.toMatchObject({ code: "BLOCKED" });
   });
 });

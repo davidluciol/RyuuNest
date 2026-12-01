@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import type { MediaKind } from "@ryuunest/core";
 
 /**
@@ -212,6 +213,8 @@ export type DiscoverView =
       error: DiscoverError;
       modules?: DiscoverModule[];
       selectedModuleId?: string;
+      /** #209: el fallo llegó con filtros puestos: se pueden quitar desde el error. */
+      canClearFilters?: boolean;
     }
   | { status: "ready"; ready: DiscoverReady };
 
@@ -242,14 +245,24 @@ export function moduleErrorView(
   error: DiscoverError,
   modules: readonly DiscoverModule[],
   selectedModuleId: string | null,
+  canClearFilters = false,
 ): Extract<DiscoverView, { status: "error" }> {
-  if (modules.length === 0) return { status: "error", error };
+  const clear = canClearFilters ? { canClearFilters } : {};
+  if (modules.length === 0) return { status: "error", error, ...clear };
   return {
     status: "error",
     error,
+    ...clear,
     modules: [...modules],
     ...(selectedModuleId === null ? {} : { selectedModuleId }),
   };
+}
+
+/** Título y mensaje del error: `BLOCKED` se explica; la URL y el código siguen en el detalle. */
+export function moduleErrorCopy(error: DiscoverError): { title: string; message: string } {
+  return error.code === "BLOCKED"
+    ? { title: t("state.error.blocked.title"), message: t("state.error.blocked.message") }
+    : { title: t("state.error.module.title"), message: error.cause };
 }
 
 /**

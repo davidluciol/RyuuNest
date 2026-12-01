@@ -1,3 +1,4 @@
+import { t } from "../../src/i18n";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -5,6 +6,7 @@ import {
   hasNsfwBorder,
   countHiddenNsfwModules,
   moduleErrorView,
+  moduleErrorCopy,
   sameDiscoverModules,
   countActiveFilters,
   showDiscoverRows,
@@ -202,6 +204,27 @@ describe("moduleErrorView · el error de un módulo conserva el selector (F32)",
 
   it("sin módulos (fallo de arranque) no añade selector", () => {
     expect(moduleErrorView(error, [], null)).toEqual({ status: "error", error });
+  });
+});
+
+describe("#209 · error de módulo con filtros", () => {
+  const blocked = { moduleName: "M", cause: "El sitio respondió 403", code: "BLOCKED" };
+
+  it("con filtros activos la vista de error permite limpiarlos", () => {
+    expect(moduleErrorView(blocked, MODULES, "m-a", true)).toMatchObject({ canClearFilters: true });
+    expect(moduleErrorView(blocked, [], null, true)).toMatchObject({ canClearFilters: true });
+    expect(moduleErrorView(blocked, MODULES, "m-a")).not.toHaveProperty("canClearFilters");
+  });
+
+  it("BLOCKED se explica como protección del sitio; el resto conserva su causa", () => {
+    expect(moduleErrorCopy(blocked)).toEqual({
+      title: t("state.error.blocked.title"),
+      message: t("state.error.blocked.message"),
+    });
+    expect(moduleErrorCopy({ ...blocked, code: "PARSE" })).toEqual({
+      title: t("state.error.module.title"),
+      message: blocked.cause,
+    });
   });
 });
 

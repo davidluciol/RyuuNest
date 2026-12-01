@@ -37,6 +37,9 @@ export interface ErrorStateProps {
   /** Etiqueta de la acción principal (reintentar). */
   retryLabel: string;
   onRetry?: () => void;
+  /** #209: segunda salida del error (p. ej. «Limpiar filtros»). */
+  secondaryLabel?: string;
+  onSecondary?: () => void;
   /** Etiqueta del desplegable de detalle (p. ej. «Ver detalle»). */
   detailLabel?: string;
   /** F103: muestra «Mandar reporte» (P-198). */
@@ -49,6 +52,8 @@ export default function ErrorState({
   detail,
   retryLabel,
   onRetry,
+  secondaryLabel,
+  onSecondary,
   detailLabel,
   onReport,
 }: ErrorStateProps) {
@@ -68,6 +73,9 @@ export default function ErrorState({
         </Text>
       ) : null}
       <Button label={retryLabel} onPress={onRetry} />
+      {secondaryLabel === undefined ? null : (
+        <Button variant="secondary" label={secondaryLabel} onPress={onSecondary} />
+      )}
       {onReport === undefined ? null : (
         <FocusPressable
           accessibilityRole="button"

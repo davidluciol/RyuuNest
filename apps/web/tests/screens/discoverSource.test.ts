@@ -78,7 +78,10 @@ describe("createInstalledDiscoverSource (web, con loader)", () => {
     expect(result.catalog.entries).toEqual([
       expect.objectContaining({ seriesId: "s-dragon", title: "Serie" }),
     ]);
-    expect(result.popular).toEqual([expect.objectContaining({ seriesId: "pop-1" })]);
+    // #209: con texto las filas no se piden; salen sin consulta.
+    expect(result.popular).toEqual([]);
+    const home = await source.load({ moduleId: "zonatmo", query: "", page: 1 });
+    expect(home.popular).toEqual([expect.objectContaining({ seriesId: "pop-1" })]);
     expect(loader.loaded).toEqual(["module.js"]);
   });
 
