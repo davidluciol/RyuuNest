@@ -810,9 +810,9 @@
     "semantic_hash": "31ce8bf94955be983830a4396cfa546d"
   },
   "design/stitch/DIFFS.md": {
-    "mtime": 1796097113.8691812,
-    "seen": 1796097137.6754017,
-    "ast_hash": "201f38db4a2f9a8dfc7fea6e6178e1c9",
+    "mtime": 1796099341.5856535,
+    "seen": 1796099368.7836182,
+    "ast_hash": "50dd199f43f33732ef90637d6499e8c3",
     "semantic_hash": ""
   },
   "design/stitch/ajustes_pantalla/code.html": {
@@ -888,9 +888,9 @@
     "semantic_hash": ""
   },
   "docs/SPEC.md": {
-    "mtime": 1796098833.6380093,
-    "seen": 1796098950.1631362,
-    "ast_hash": "b1804bf13dcadf87f4f8781f04a1d39f",
+    "mtime": 1796099121.7581596,
+    "seen": 1796099368.7836823,
+    "ast_hash": "5b5a29486d5a4f3dc5ac36a8e4721aa1",
     "semantic_hash": ""
   },
   "docs/SPEC_Legacy.md": {
@@ -942,9 +942,9 @@
     "semantic_hash": ""
   },
   "tasks/todo.md": {
-    "mtime": 1796098837.0029628,
-    "seen": 1796098950.163191,
-    "ast_hash": "ab64c3886703afc3727aa0baafaa6b6a",
+    "mtime": 1796099343.2775846,
+    "seen": 1796099368.7837214,
+    "ast_hash": "7dded3acd8a13b6847097daacd7f91b7",
     "semantic_hash": ""
   },
   "apps/mobile/assets/android-icon-foreground.png": {
@@ -1176,9 +1176,9 @@
     "semantic_hash": ""
   },
   "apps/mobile/src/gallery/GalleryScreen.tsx": {
-    "mtime": 1796097805.9322722,
-    "seen": 1796098251.9801323,
-    "ast_hash": "85c3bda3b3757161d00206c82ba3e753",
+    "mtime": 1796099121.2376435,
+    "seen": 1796099368.7822943,
+    "ast_hash": "0fbc8a042a221281b1bdd8cbaf8ddd56",
     "semantic_hash": ""
   },
   "apps/mobile/src/gallery/fontSources.ts": {
@@ -1650,9 +1650,9 @@
     "semantic_hash": ""
   },
   "apps/mobile/src/app/(tabs)/settings.tsx": {
-    "mtime": 1795983810.1874197,
-    "seen": 1795983995.8634505,
-    "ast_hash": "52c2a57f9f58cc0f2a5b8e6d67e9c0c4",
+    "mtime": 1796099119.4956806,
+    "seen": 1796099368.7820396,
+    "ast_hash": "12265a9fc0fda6a2525f4d17504a03bc",
     "semantic_hash": ""
   },
   "apps/mobile/src/app/(tabs)/sources.tsx": {
@@ -1680,9 +1680,9 @@
     "semantic_hash": ""
   },
   "apps/mobile/src/navigation/ShellNavigator.tsx": {
-    "mtime": 1795373755.0989454,
-    "seen": 1795468223.626372,
-    "ast_hash": "6b4a89fb9237bf867f5c0dee657fabb8",
+    "mtime": 1796099091.036491,
+    "seen": 1796099368.7823114,
+    "ast_hash": "f9568f45576cc2f9d666481a711001b9",
     "semantic_hash": ""
   },
   "apps/mobile/src/navigation/routes.ts": {
@@ -2556,9 +2556,9 @@
     "semantic_hash": ""
   },
   "apps/mobile/src/screens/settings/SettingsScreen.tsx": {
-    "mtime": 1795983810.241819,
-    "seen": 1795983995.8637893,
-    "ast_hash": "ae1cb902328a543038db36b62ee135b0",
+    "mtime": 1796099117.4181786,
+    "seen": 1796099368.7824342,
+    "ast_hash": "cd4c1dbb259119c9e1cbe19cd49582cf",
     "semantic_hash": ""
   },
   "apps/mobile/src/screens/settings/sampleSettingsService.ts": {
@@ -3042,9 +3042,9 @@
     "semantic_hash": ""
   },
   "apps/mobile/src/components/errorNoticeStyles.ts": {
-    "mtime": 1795301816.9957218,
-    "seen": 1795319928.5591493,
-    "ast_hash": "da6fb88a19eb91c3ef84ae618e713587",
+    "mtime": 1796099082.5145135,
+    "seen": 1796099368.7821956,
+    "ast_hash": "f40768cc1cd3fe908d8bdd3c07c231ea",
     "semantic_hash": ""
   },
   "apps/mobile/src/data/backupFiles.native.ts": {
@@ -3210,9 +3210,9 @@
     "semantic_hash": ""
   },
   "apps/mobile/src/components/Toast.tsx": {
-    "mtime": 1795301816.9851985,
-    "seen": 1795319928.5591114,
-    "ast_hash": "4f0217c53c1b44b244b3dd2c4292d47a",
+    "mtime": 1796099084.9141731,
+    "seen": 1796099368.7821624,
+    "ast_hash": "b80b20cb679ecc06b12f42bb01fbe62c",
     "semantic_hash": ""
   },
   "apps/mobile/src/components/logEventRowStyles.ts": {
@@ -4062,9 +4062,9 @@
     "semantic_hash": ""
   },
   "packages/i18n/src/es.json": {
-    "mtime": 1796098673.780292,
-    "seen": 1796098950.1626732,
-    "ast_hash": "478850e8c79485343a63fc1887a401ee",
+    "mtime": 1796099113.4400537,
+    "seen": 1796099368.783275,
+    "ast_hash": "d4b99f8c8819408e2cb0e949b352239b",
     "semantic_hash": ""
   },
   "packages/i18n/src/index.ts": {
@@ -4950,9 +4950,9 @@
     "semantic_hash": ""
   },
   "apps/mobile/src/components/NoticeToast.tsx": {
-    "mtime": 1795218821.416689,
-    "seen": 1795319928.5590625,
-    "ast_hash": "adbf5793a6975805b4c9759753181a09",
+    "mtime": 1796099085.544844,
+    "seen": 1796099368.7821252,
+    "ast_hash": "3905dde970fb348b66f7c64c7395460e",
     "semantic_hash": ""
   },
   "apps/mobile/src/components/SafeScreen.tsx": {
@@ -6696,9 +6696,9 @@
     "semantic_hash": ""
   },
   "docs/MEMORY.md": {
-    "mtime": 1796098835.7069848,
-    "seen": 1796098950.1631336,
-    "ast_hash": "eda5cbf290769a9640a4ecd6aec841d6",
+    "mtime": 1796099342.7804222,
+    "seen": 1796099368.7836802,
+    "ast_hash": "a620eba29cb71dc071da7ecd6a2f17c1",
     "semantic_hash": ""
   },
   "apps/mobile/src/components/dragonPath.ts": {
@@ -7161,6 +7161,48 @@
     "mtime": 1796096461.5653684,
     "seen": 1796097137.6747591,
     "ast_hash": "94e84ec8a552449c4d8c920ca5eae904",
+    "semantic_hash": ""
+  },
+  "apps/mobile/src/components/UpdateCheckCard.tsx": {
+    "mtime": 1796099111.7196696,
+    "seen": 1796099368.7821646,
+    "ast_hash": "f0d14e749eaffa827c1797cedb89ce05",
+    "semantic_hash": ""
+  },
+  "apps/mobile/src/data/appUpdate.ts": {
+    "mtime": 1796099042.021137,
+    "seen": 1796099368.7822454,
+    "ast_hash": "39b618f35bc40521a9846dee8d4037bc",
+    "semantic_hash": ""
+  },
+  "apps/mobile/src/data/appUpdateRuntime.ts": {
+    "mtime": 1796099086.259438,
+    "seen": 1796099368.782247,
+    "ast_hash": "71b6ead59f5c4cb76c49e271c15a5ad6",
+    "semantic_hash": ""
+  },
+  "apps/mobile/src/navigation/UpdateNotices.tsx": {
+    "mtime": 1796099086.9915695,
+    "seen": 1796099368.7823138,
+    "ast_hash": "7ffaa4f73412f67b670d3dd88d759419",
+    "semantic_hash": ""
+  },
+  "apps/mobile/src/navigation/updateNoticeLogic.ts": {
+    "mtime": 1796099042.7873192,
+    "seen": 1796099368.7823246,
+    "ast_hash": "e54bcff0851a08467235485fde08a925",
+    "semantic_hash": ""
+  },
+  "apps/mobile/src/screens/settings/UpdateSettings.tsx": {
+    "mtime": 1796099092.4612424,
+    "seen": 1796099368.782436,
+    "ast_hash": "7dfd2f752846de4890659b7ac4f37134",
+    "semantic_hash": ""
+  },
+  "apps/mobile/tests/data/appUpdate.test.ts": {
+    "mtime": 1796099026.7782998,
+    "seen": 1796099368.782586,
+    "ast_hash": "ad8b2d65e1cd45a9030f56a111d7b75a",
     "semantic_hash": ""
   },
   "pnpm-lock.yaml": {

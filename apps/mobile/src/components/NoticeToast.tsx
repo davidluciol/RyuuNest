@@ -1,7 +1,7 @@
 import { StyleSheet, View } from "react-native";
 import { spacing } from "@ryuunest/ui-tokens";
 
-import type { ErrorSeverity } from "./errorNoticeStyles";
+import type { ToastSeverity } from "./errorNoticeStyles";
 import Toast from "./Toast";
 
 /**
@@ -10,19 +10,28 @@ import Toast from "./Toast";
  */
 
 export interface NoticeToastProps {
-  notice: { message: string; severity: ErrorSeverity } | null;
+  notice: {
+    message: string;
+    severity: ToastSeverity;
+    actionLabel?: string;
+    onAction?: () => void;
+  } | null;
   onClose?: (() => void) | undefined;
+  /** Distancia al borde inferior; la sube quien tiene debajo la barra de pestañas. */
+  bottom?: number;
   testID?: string;
 }
 
-export default function NoticeToast({ notice, onClose, testID }: NoticeToastProps) {
+const noop = () => {};
+
+export default function NoticeToast({ notice, onClose, bottom, testID }: NoticeToastProps) {
   if (notice === null) return null;
   return (
-    <View style={styles.wrap} pointerEvents="box-none">
+    <View style={[styles.wrap, bottom === undefined ? null : { bottom }]} pointerEvents="box-none">
       <Toast
-        message={notice.message}
-        severity={notice.severity}
-        onClose={onClose ?? (() => {})}
+        {...notice}
+        // Estable a propósito: el temporizador del toast se reinicia si cambia.
+        onClose={onClose ?? noop}
         {...(testID !== undefined ? { testID } : {})}
       />
     </View>

@@ -3,6 +3,8 @@ import { router } from "expo-router";
 import SettingsScreen from "../../screens/settings/SettingsScreen";
 import { useSettingsData } from "../../screens/settings/useSettingsData";
 import { useBackupData } from "../../screens/settings/backup/useBackupData";
+import UpdateSettings from "../../screens/settings/UpdateSettings";
+import { SUPPORTS_APP_UPDATE } from "../../data/appUpdateRuntime";
 
 /**
  * F16b/F20 — ruta Ajustes: solo conecta el estado (useSettingsData) con la
@@ -51,6 +53,7 @@ export default function SettingsRoute() {
       onRetry={retry}
       onOpenDiagnostics={() => router.push("/diagnostics")}
       onOpenAbout={() => router.push("/about")}
+      updatesSection={SUPPORTS_APP_UPDATE ? <UpdateSettings /> : undefined}
       backupFlow={backupFlow}
       backupController={backupController}
       backupNotice={backupNotice}

@@ -65,6 +65,12 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 ## 🚪 Portales (Fuentes y módulos)
 
+### #207 Avisos: verificar en la APK `[QA · Baja · N2]` 🧍
+
+- [ ] Toast de módulos sobre la barra (hace falta un módulo con actualización) y que «Ver» abra la hoja
+- [ ] Toast de APK: solo se ve cuando haya un release más nuevo que la versión instalada
+- [ ] Publicar cada release con tag `vX.Y.Z`
+
 ### T45 Hitomi.la: buscador limitado `[BE/Ops · Intermedia · N3]` 🧍
 
 - [x] Decidido (P-202): ambas. Pista `searchHint` en el buscador y búsqueda por el índice B-tree (título y varias palabras, cruzada con el idioma), Models issue #31

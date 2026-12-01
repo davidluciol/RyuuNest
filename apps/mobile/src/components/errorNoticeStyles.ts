@@ -25,13 +25,17 @@ import {
 /** Severidad del aviso: el color del borde/icono y del texto de código. */
 export type ErrorSeverity = "info" | "warning" | "error";
 
+/** El toast admite además «neutral» para avisos de actualización (V1: ni esmeralda ni ámbar). */
+export type ToastSeverity = ErrorSeverity | "neutral";
+
 /** Duración del toast en milisegundos (4 s). */
 export const TOAST_DURATION_MS = 4_000;
 
 const colors = activeColors;
 
 /** Color del borde y del icono por severidad. */
-export function severityColor(severity: ErrorSeverity): string {
+export function severityColor(severity: ToastSeverity): string {
+  if (severity === "neutral") return colors.textSecondary;
   if (severity === "info") return colors.accent;
   if (severity === "warning") return colors.warning;
   return colors.error;
@@ -49,7 +53,7 @@ export interface ToastStyleShape {
 }
 
 /** Toast: nivel `elevated`, borde 1 px del color de severidad, pill. */
-export function toastStyle(severity: ErrorSeverity): ToastStyleShape {
+export function toastStyle(severity: ToastSeverity): ToastStyleShape {
   return {
     backgroundColor: colors.elevated,
     borderColor: severityColor(severity),
@@ -70,7 +74,7 @@ export interface ToastDotStyleShape {
 }
 
 /** Punto de severidad del toast (diseño `banner_inline_de_error_y_toast`). */
-export function toastDotStyle(severity: ErrorSeverity): ToastDotStyleShape {
+export function toastDotStyle(severity: ToastSeverity): ToastDotStyleShape {
   return {
     width: spacing.xs,
     height: spacing.xs,

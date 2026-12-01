@@ -26,6 +26,7 @@ import CoverCard from "../components/CoverCard";
 import EmptyState from "../components/EmptyState";
 import ErrorState from "../components/ErrorState";
 import FolderCard from "../components/FolderCard";
+import UpdateCheckCard from "../components/UpdateCheckCard";
 import Header from "../components/Header";
 import LoadingState from "../components/LoadingState";
 import ReaderPagePlaceholder from "../screens/reader/ReaderPagePlaceholder";
@@ -760,6 +761,25 @@ export default function GalleryScreen() {
             onToggleProtection={() => {}}
             onRestoreOfficialRepo={() => {}}
           />
+        </View>
+
+        <Text style={styles.groupLabel}>{t("gallery.component.updateNotices")}</Text>
+        <View style={styles.componentColumn}>
+          <Toast
+            severity="neutral"
+            message={t("updates.toast.app", { version: "9.9.9" })}
+            actionLabel={t("sources.updates.banner.view")}
+            onClose={() => undefined}
+          />
+          <UpdateCheckCard version="1.0.0" enabled status={{ kind: "idle" }} />
+          <UpdateCheckCard version="1.0.0" enabled={false} status={{ kind: "checking" }} />
+          <UpdateCheckCard version="1.0.0" enabled status={{ kind: "current" }} />
+          <UpdateCheckCard
+            version="1.0.0"
+            enabled
+            status={{ kind: "available", version: "9.9.9" }}
+          />
+          <UpdateCheckCard version="1.0.0" enabled status={{ kind: "error" }} />
         </View>
 
         <Text style={styles.groupLabel}>{t("gallery.component.onboardingScreen")}</Text>

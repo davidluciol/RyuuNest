@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ScrollView, Text, View, useWindowDimensions } from "react-native";
 import type { ReaderMode } from "@ryuunest/core";
 import { activeColors, layoutForWidth, spacing, typography, type Theme } from "@ryuunest/ui-tokens";
@@ -67,6 +68,8 @@ export interface SettingsScreenProps {
   /** Una operación en curso bloquea los controles. */
   busy?: boolean;
   onRetry?: () => void;
+  /** #207 — sección «Actualizaciones»; solo la pasa Android. */
+  updatesSection?: ReactNode;
   /** F30 — abre Ajustes → Diagnóstico. */
   onOpenDiagnostics?: () => void;
   /** Acerca de (AB2): abre Ajustes → Acerca de. */
@@ -98,6 +101,7 @@ export default function SettingsScreen({
   onRetry,
   onOpenDiagnostics,
   onOpenAbout,
+  updatesSection,
   backupFlow,
   backupController = null,
   backupNotice = null,
@@ -302,6 +306,8 @@ export default function SettingsScreen({
             <BackupSection controller={backupController} disabled={busy} />
           </View>
         ) : null}
+
+        {updatesSection}
 
         <View style={styles.section}>
           <SectionHeader title={t("settings.section.diagnostics")} />
