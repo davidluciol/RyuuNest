@@ -14,6 +14,9 @@ import { t } from "../i18n";
 
 const colors = activeColors;
 
+/** #212: ancho mínimo para leer el nombre (hasta dos líneas) junto al icono; define cuántas caben por fila. */
+export const FOLDER_CARD_MIN_WIDTH = 160;
+
 /** Tamaño del cuadrado del icono de carpeta (36 px, múltiplo de 4). */
 export const FOLDER_CARD_ICON_SIZE = 36;
 
