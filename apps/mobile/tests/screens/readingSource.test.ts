@@ -63,6 +63,19 @@ function mounterFor(api: Partial<ModuleApi>): ModuleMounter {
   };
 }
 
+describe("createReadingSource · setChapterRead (#208)", () => {
+  it("las dos transiciones persisten al volver a abrir la ficha", async () => {
+    const abrir = () =>
+      createReadingSource({ driver, mounter: mounterFor({ details: async () => DETAILS }) });
+
+    await abrir().setChapterRead("m-a", "serie-1", "ch-1", true);
+    expect((await abrir().loadSeries("m-a", "serie-1")).readChapterIds).toEqual(new Set(["ch-1"]));
+
+    await abrir().setChapterRead("m-a", "serie-1", "ch-1", false);
+    expect((await abrir().loadSeries("m-a", "serie-1")).readChapterIds).toEqual(new Set());
+  });
+});
+
 describe("createReadingSource · loadSeries", () => {
   it("al abrir la ficha guarda título, portada, tipo y estado de la serie, aunque no sea favorita", async () => {
     const source = createReadingSource({

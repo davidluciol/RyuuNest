@@ -18,6 +18,7 @@ import {
   toggleFavorite,
   setPreferredRelease,
   chapterStateOf,
+  setChapterRead,
   type WebSeriesData,
 } from "../../src/screens/series/seriesData";
 
@@ -187,5 +188,19 @@ describe("seriesData web (ficha sobre base real)", () => {
     };
     // El ModuleError del módulo se propaga con su código (NETWORK), contenido.
     await expect(loadSeries(badServices, "demo", "s-1")).rejects.toMatchObject({ code: "NETWORK" });
+  });
+});
+
+describe("setChapterRead (#208)", () => {
+  it("marca y desmarca en la base, sin tocar otros capítulos", async () => {
+    const driver = await openMigratedDriver();
+    const services = { driver, mounter: undefined as never };
+    const read = () => new ChapterReadStore({ driver, clock: { now: () => 1 } }).readIn("demo", "s-1");
+
+    await setChapterRead(services, "demo", "s-1", "ch-1", true);
+    await setChapterRead(services, "demo", "s-1", "ch-2", true);
+    await setChapterRead(services, "demo", "s-1", "ch-1", false);
+
+    expect(await read()).toEqual(new Set(["ch-2"]));
   });
 });

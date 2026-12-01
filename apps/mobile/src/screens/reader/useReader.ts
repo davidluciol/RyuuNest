@@ -51,6 +51,8 @@ export interface ReaderActions {
   retry: () => void;
   /** Marca como leídos esos capítulos (los anteriores sin leer, #181). */
   markRead: (chapterIds: readonly string[]) => void;
+  /** Marca o desmarca a mano otro capítulo desde la hoja (#208). */
+  setChapterRead: (chapterId: string, read: boolean) => void;
 }
 
 export interface ReaderTarget {
@@ -73,6 +75,8 @@ export function useReader(target: ReaderTarget): {
   const { moduleId, seriesId, chapterId, releaseId } = target;
   const [view, setView] = useState<ReaderView>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
+  /** #208: cambios hechos desde la hoja, encima de la lista cargada. */
+  const [marks, setMarks] = useState<ReadonlyMap<string, ChapterState>>(new Map());
   const [reporter, setReporter] = useState<ErrorReporter | null>(null);
   const controllerRef = useRef<ReaderController | null>(null);
   const reporterRef = useRef<ErrorReporter | null>(null);
@@ -94,6 +98,7 @@ export function useReader(target: ReaderTarget): {
     let controller: ReaderController | null = null;
     let unsubscribe = () => {};
     setView({ status: "loading" });
+    setMarks(new Map());
 
     (async () => {
       const source = await resolveReadingSource();
@@ -211,7 +216,46 @@ export function useReader(target: ReaderTarget): {
     [],
   );
 
+  const setChapterRead = useCallback(
+    (targetId: string, read: boolean) => {
+      const apply = (state: ChapterState | undefined) =>
+        setMarks((current) => {
+          const copy = new Map(current);
+          if (state === undefined) copy.delete(targetId);
+          else copy.set(targetId, state);
+          return copy;
+        });
+      const before = marks.get(targetId);
+      apply(read ? "completed" : "unread");
+      resolveReadingSource()
+        .then((source) => source.setChapterRead(moduleId, seriesId, targetId, read))
+        .catch((error: unknown) => {
+          apply(before);
+          report(error);
+        });
+    },
+    [marks, moduleId, seriesId],
+  );
+
   const preload = useReaderPrefetch(view.status === "ready" ? view.ready : null, moduleId);
 
-  return { view, actions: { goToPage, next, previous, setMode, retry, markRead }, preload };
+  const shown: ReaderView =
+    view.status === "ready" && marks.size > 0
+      ? {
+          status: "ready",
+          ready: {
+            ...view.ready,
+            chapters: view.ready.chapters.map((item) => ({
+              ...item,
+              state: marks.get(item.id) ?? item.state,
+            })),
+          },
+        }
+      : view;
+
+  return {
+    view: shown,
+    actions: { goToPage, next, previous, setMode, retry, markRead, setChapterRead },
+    preload,
+  };
 }

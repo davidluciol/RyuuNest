@@ -50,6 +50,8 @@
   "series.state.unread": "Sin leer",
   "series.state.inProgress": "En curso",
   "series.state.completed": "Leído",
+  "series.markRead": "Marcar como visto: {chapter}",
+  "series.markUnread": "Marcar como no visto: {chapter}",
   "series.sort": "Invertir orden",
   "series.search": "Buscar capítulo o título…",
 

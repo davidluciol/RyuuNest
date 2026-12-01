@@ -277,6 +277,7 @@ export default function ReaderScreen({
           setSheet(null);
           onOpenChapter(selected.id, selected.releaseId);
         }}
+        onToggleRead={actions.setChapterRead}
         onClose={() => setSheet(null)}
       />
       <ConfirmSheet

@@ -10,7 +10,9 @@ import Button from "../../components/Button";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import Dialog from "../../components/Dialog";
 import LoadingState from "../../components/LoadingState";
-import { ArrowLeft, BookOpen, ChevronDown, GalleryVertical } from "../../icons";
+import { ArrowLeft, BookOpen, Check, ChevronDown, GalleryVertical } from "../../icons";
+import ReadToggle from "../../components/ReadToggle";
+import { setChapterRead } from "../series/seriesData";
 import { readerPath } from "../../routes";
 import { useServices } from "../../services/ServicesContext";
 import "./reader.css";
@@ -53,6 +55,7 @@ export default function ReaderScreen() {
       {view.status === "ready" && (
         <ReaderReady
           ready={view.ready}
+          onSetChapterRead={(id, read) => setChapterRead(services, moduleId, seriesId, id, read)}
           actions={actions}
           onOpenChapter={(nextChapterId, releaseId) =>
             navigate(readerPath(moduleId, seriesId, nextChapterId, releaseId ?? undefined), {
@@ -114,13 +117,29 @@ function ReaderReady({
   actions,
   onOpenChapter,
   onClose,
+  onSetChapterRead,
 }: {
+  onSetChapterRead: (chapterId: string, read: boolean) => Promise<void>;
   ready: ReaderReadyView;
   actions: ReturnType<typeof useReader>["actions"];
   onOpenChapter: (chapterId: string, releaseId: string | null) => void;
   onClose: () => void;
 }) {
-  const { snapshot, images, seriesTitle, chapters } = ready;
+  const { snapshot, images, seriesTitle } = ready;
+  // #208: cambios hechos desde la lista, encima de los capítulos cargados.
+  const [marks, setMarks] = useState<ReadonlyMap<string, "completed" | "unread">>(new Map());
+  const chapters = useMemo(
+    () => ready.chapters.map((item) => ({ ...item, state: marks.get(item.id) ?? item.state })),
+    [ready.chapters, marks],
+  );
+  const toggleRead = (id: string, read: boolean) => {
+    const before = marks;
+    setMarks(new Map(marks).set(id, read ? "completed" : "unread"));
+    onSetChapterRead(id, read).catch((error: unknown) => {
+      console.warn("No se pudo cambiar el estado de lectura:", error);
+      setMarks(before);
+    });
+  };
   const [showBars, setShowBars] = useState(true);
   const [chaptersOpen, setChaptersOpen] = useState(false);
   const currentChapterId = snapshot.chapter?.chapterId;
@@ -199,7 +218,7 @@ function ReaderReady({
           >
             <ul className="reader-chapter-list">
               {chapters.map((chapter) => (
-                <li key={chapter.id}>
+                <li key={chapter.id} className="chapter-item">
                   <button
                     type="button"
                     className="reader-chapter-row"
@@ -214,12 +233,25 @@ function ReaderReady({
                     <span className="t-body-md">
                       {`${t("series.chapter", { number: chapter.number ?? "" })}: ${chapter.title}`}
                     </span>
-                    {chapter.id === currentChapterId && (
+                    {chapter.id === currentChapterId ? (
                       <span className="t-label-sm reader-chapter-current">
                         {t("reader.chapters.current")}
                       </span>
+                    ) : (
+                      chapter.state === "completed" && (
+                        <Check size={20} role="img" aria-label={t("series.state.completed")} />
+                      )
                     )}
                   </button>
+                  {/* El abierto no lleva ojo: el lector volvería a guardar su progreso. */}
+                  {chapter.id !== currentChapterId && (
+                    <ReadToggle
+                      read={chapter.state === "completed"}
+                      chapter={t("series.chapter", { number: chapter.number ?? "" })}
+                      onToggle={(read) => toggleRead(chapter.id, read)}
+                      testID={`reader-read-${chapter.id}`}
+                    />
+                  )}
                 </li>
               ))}
             </ul>

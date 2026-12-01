@@ -66,6 +66,8 @@ export interface SeriesScreenProps {
   /** F17: solo se llama si el capítulo tiene dos o más releases (abre la hoja). */
   onReleasePress?: (chapterId: string) => void;
   onChapterPress?: (chapterId: string, releaseId: string) => void;
+  /** #208: marcar o desmarcar un capítulo a mano. */
+  onToggleRead?: (chapterId: string, read: boolean) => void;
 }
 
 export default function SeriesScreen({
@@ -77,6 +79,7 @@ export default function SeriesScreen({
   onSave,
   onReleasePress,
   onChapterPress,
+  onToggleRead,
 }: SeriesScreenProps) {
   const [expanded, setExpanded] = useState(false);
   const [descending, setDescending] = useState(true);
@@ -233,7 +236,9 @@ export default function SeriesScreen({
                 title={chapterRowTitle(chapter)}
                 state={state}
                 percent={percent}
-                hint={stateLabel(state)}
+                // V8: leído ya lleva atenuado y ✓; el texto «Leído» sobraba (#208).
+                {...(state === "completed" ? {} : { hint: stateLabel(state) })}
+                onToggleRead={onToggleRead && ((read) => onToggleRead(chapter.id, read))}
                 onPress={() => release && onChapterPress?.(chapter.id, release.id)}
               />
               {release && canChooseRelease(chapter) ? (
