@@ -33,7 +33,7 @@ RyuuNest es solo el **núcleo**: lector, biblioteca, progreso y gestor de paquet
 
 ### 1.4 Fuera de la v1
 
-Sincronización entre dispositivos (v2), descargas sin conexión (v2), anime, libros EPUB, cómics locales y noticias (v3 o después), contador de no leídos y filtro «Completado» (v2), temas alternos (pregunta abierta 7), iOS, publicación en tiendas y cualquier servidor propio. La hoja de ruta completa está en `IDEA.md`, sección 9.
+Sincronización entre dispositivos (v2), descargas sin conexión (v2), anime, libros EPUB, cómics locales y noticias (v3 o después), contador de no leídos y filtro «Completado» (v2), iOS, publicación en tiendas y cualquier servidor propio. La hoja de ruta completa está en `IDEA.md`, sección 9.
 
 ### 1.5 Usuarios y contexto
 
@@ -683,17 +683,15 @@ Patrón: etiqueta estructural en mayúsculas (`label-sm`, con tracking) y títul
 
 ### 11.8 Wireframes de pantallas sin diseño
 
-**Primer uso (3 pasos)**
-```text
- 1/3  Bienvenida                2/3  Añadir repositorio          3/3  Instalar un módulo
-┌──────────────────────┐     ┌──────────────────────────┐     ┌──────────────────────────┐
-│     [dragón grande]   │     │ Pega la URL del repo      │     │ Módulos disponibles       │
-│  RyuuNest no trae     │     │ [ https://…          ][📋]│     │ [✓] Módulo A  declarativo │
-│  fuentes: las añades  │     │                           │     │ [ ] Módulo B  script ⚠    │
-│  tú.                  │     │ [ Importar respaldo ]     │     │                           │
-│     [ Empezar ]      │     │       [ Continuar ]       │     │    [ Ir a leer ]          │
-└──────────────────────┘     └──────────────────────────┘     └──────────────────────────┘
-```
+**Bienvenida y primer uso (#210, solo app móvil; la web no la tiene)**
+
+Pasos: 1 bienvenida · 2 portales y scraping (añadir repositorio, URL oficial ya puesta; en TV, «Importar respaldo») · 3 instalar un módulo, con confirmación manual (AC-1, AC-8) · 4 consejos sobre fuentes (verificación F100 y navegador oculto, sin garantía) · 5 conoce tu guarida (Guarida, Tesoros, Aventuras, Portales, Ajustes y lector, con capturas de datos ficticios; sin captura, dragón marcador) · 6 personalización (NSFW, apagado en instalaciones nuevas y con confirmación de mayoría de edad al encenderlo, también en Ajustes; protección de instalación, apagada por defecto y recomendada) · 7 temas integrados (Dragon Night, Medianoche, Brasa y Amatista) e importados · 8 artistas y comunidad (`ARTISTS`; sin foto mientras no haya aceptación escrita) · 9 cierre.
+
+- Cada paso tiene un botón principal, «Volver» desde el segundo y «Saltar», que termina todo sin instalar nada. En el paso 3 no se continúa sin un módulo activo.
+- Sale solo en instalaciones nuevas (sin repositorios ni módulos). Quien actualiza la app no lo ve.
+- Ajustes → «Ver la bienvenida» lo repite como información: no añade repositorios ni instala; las preferencias y temas son los reales.
+- El paso en curso sobrevive al cambio de tema (que vuelve a montar la app), pero no a cerrarla.
+- La app no tiene servidor propio: un repositorio es la lista de módulos, y los módulos corren en el dispositivo.
 
 **TV:** riel lateral con foco a la izquierda, filas horizontales de portadas con anillo de foco visible, sin barra inferior; el primer uso prioriza «Importar respaldo».
 
@@ -787,7 +785,7 @@ Rige `docs/DESIGN_RULES.md` completo. Las que se comprueban de forma automática
 - Sin sombras, degradados, brillos ni vidrio esmerilado; la profundidad sale de los niveles de superficie.
 - Sin emojis ni glifos de texto como iconos; un solo conjunto (Lucide).
 - Sin texto claro sobre `accent` ni `progress`.
-- Una etiqueta por concepto, igual en todas las pantallas; sin tarjetas-mascota ni textos de ambiente.
+- Una etiqueta por concepto, igual en todas las pantallas; sin tarjetas-mascota ni textos de ambiente. **Excepción (#210):** el recorrido de bienvenida usa tono temático.
 - Datos de ejemplo ficticios y coherentes entre pantallas (13); nada que un módulo no pueda dar.
 - Sin pantallas, componentes ni textos de relleno inventados.
 - Movimiento: transiciones cortas; nada animado en el lector; se respeta `prefers-reduced-motion`.
@@ -914,7 +912,7 @@ La v2 y la v3 están en `IDEA.md`, sección 9.
 4. **Un favorito en varias carpetas:** hoy una sola (D-12); reevaluar si hace falta.
 5. **Búsqueda con filtros de género o tipo dentro de un módulo:** fuera de la v1; decidir si entra en la v2. **Actualización (T43, 2026-11-14):** los módulos ya declaran sus filtros (`filters()` y `search(query, page, filters)`, §6.3); falta la UI.
 6. **Nombre:** verificación de disponibilidad pendiente (sección 15).
-7. **Temas:** el selector de Ajustes y el PRD muestran 4 temas (Dragon Night, Ember Hearth, Arcane Vault, Moonlit Frost), pero solo Dragon Night tiene las 7 pantallas (Lector incluido). Propuesta: la v1 trae solo Dragon Night, con tokens semánticos que permitan añadir temas, y el selector no se muestra hasta que existan dos. Decide el autor.
+7. **Temas (resuelta: la app trae Dragon Night, Medianoche, Brasa y Amatista y permite importar temas; Ember Hearth, Arcane Vault y Moonlit Frost no existen en la app).** Texto histórico: el selector de Ajustes y el PRD muestran 4 temas (Dragon Night, Ember Hearth, Arcane Vault, Moonlit Frost), pero solo Dragon Night tiene las 7 pantallas (Lector incluido). Propuesta: la v1 trae solo Dragon Night, con tokens semánticos que permitan añadir temas, y el selector no se muestra hasta que existan dos. Decide el autor.
 8. **Tipos de obra:** el diseño filtra por Manga, Manhwa y Cómic; el SPEC y `IDEA.md` incluyen manhua. El contrato admite los cuatro (D-13); decidir si los filtros muestran los cuatro.
 9. **Violeta `accent-alt`:** `docs/DESIGN.md` lo reserva para descubrimiento, pero `docs/DESIGN_RULES.md` V1 limita el color de acento. Regla provisional: no se usa en la v1.
 10. **Pantallas sin diseño (11.5):** decidir cuáles se generan en Stitch antes de la Fase 6b.

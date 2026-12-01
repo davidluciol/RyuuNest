@@ -11,7 +11,12 @@ import {
   type OnboardingController,
   type OnboardingStep,
 } from "./onboardingController";
-import { ONBOARDING_COMPLETED_SETTING, isFirstUseData } from "./onboardingData";
+import {
+  ONBOARDING_COMPLETED_SETTING,
+  onboardingProgress,
+  shouldShowOnboarding,
+  type OnboardingMode,
+} from "./onboardingData";
 
 /**
  * F12 — sesión y puerta del primer uso (SPEC §11.8, AC-1).
@@ -37,12 +42,30 @@ export interface OnboardingSession {
 export function useOnboardingSession(deps: {
   service: SourcesService;
   complete: () => Promise<void>;
+  /** Con él, el paso sobrevive a un remontaje; la galería no lo pasa. */
+  mode?: OnboardingMode;
 }): OnboardingSession {
-  const { service, complete } = deps;
+  const { service, complete, mode } = deps;
   const [view, setView] = useState<SourcesView>({ status: "loading" });
   const [flow, dispatch] = useReducer(sourcesFlowReducer, INITIAL_SOURCES_FLOW);
   const [notice, setNotice] = useState<string | null>(null);
-  const [step, setStep] = useState<OnboardingStep>(1);
+  const [step, setStepState] = useState<OnboardingStep>(
+    () => (mode && onboardingProgress.get(mode)) || "welcome",
+  );
+  const stepRef = useRef(step);
+  stepRef.current = step;
+  const setStep = useCallback(
+    (next: OnboardingStep) => {
+      stepRef.current = next;
+      if (mode) onboardingProgress.set(mode, next);
+      setStepState(next);
+    },
+    [mode],
+  );
+  // Tras un remontaje en «repo», el flujo vuelve a estar listo para los errores de la URL.
+  useEffect(() => {
+    if (stepRef.current === "repo") dispatch({ type: "open-add-repo" });
+  }, []);
   const [nonce, setNonce] = useState(0);
   const flowRef = useRef(flow);
   flowRef.current = flow;
@@ -76,10 +99,14 @@ export function useOnboardingSession(deps: {
         dispatch,
         reload,
         notify: setNotice,
+        getStep: () => stepRef.current,
         setStep,
-        complete,
+        complete: () => {
+          if (mode) onboardingProgress.delete(mode);
+          return complete();
+        },
       }),
-    [service, reload, complete],
+    [service, reload, complete, setStep, mode],
   );
 
   const retry = useCallback(() => setNonce((value) => value + 1), []);
@@ -122,7 +149,7 @@ export function useOnboardingData(): OnboardingPhase {
           return;
         }
         const service = createNativeSourcesService(driver);
-        if (isFirstUseData(await service.load())) {
+        if (shouldShowOnboarding(await service.load())) {
           if (cancelled) return;
           setSessionService(service);
           setFirstUse(true);
@@ -150,7 +177,10 @@ export function useOnboardingData(): OnboardingPhase {
   }, []);
 
   const session = useOnboardingSession(
-    useMemo(() => ({ service: sessionService, complete }), [sessionService, complete]),
+    useMemo(
+      () => ({ service: sessionService, complete, mode: "first-use" as const }),
+      [sessionService, complete],
+    ),
   );
 
   if (failed) return { status: "error", retry: () => setNonce((value) => value + 1) };

@@ -51,6 +51,13 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 ## 🏠 Guarida (Inicio)
 
+### #210 Bienvenida: pendientes `[FE/QA · Baja · N2]` 🧍
+
+- [ ] 🧍 Entregar las 6 capturas (`apps/mobile/assets/onboarding/README.md`)
+- [ ] 🧍 Revisar los textos del recorrido (`onboarding.*` en `es.json`)
+- [ ] 🧍 Primer uso real con datos limpios en la APK: instalar un módulo, cambiar de tema a mitad y terminar
+- [ ] «Acerca de» (`about.privacy`) y el README dicen «sin telemetría»: no es exacto con el OTA (P-217)
+
 ### Web: restos vistos en el #211 `[FE · Intermedia · N3]`
 
 - [ ] Inicio web no pinta carpetas (móvil sí)
@@ -185,6 +192,8 @@ Dep: F22 · `apps/mobile/src/screens/reader/tv/*`
 ### FA3 Alta de artista en «Acerca de» `[Datos · Baja · N1]` 🧍
 
 - [ ] 🧍 Pasar nombre artístico, foto, redes y agradecimiento de cada artista
+- [x] (#210) Sweetkllrvane en `ARTISTS` con los datos del README, sin foto
+- [ ] 🧍 Aceptación escrita de Sweetkllrvane para empaquetar su ilustración (CC BY-NC-ND 4.0)
 - [ ] Foto en `apps/mobile/assets/artists/<id>.webp` importada con `import` (no `require`: la web reutiliza `ARTISTS`), entrada en `ARTISTS`, texto en `es.json` (`about.artists.<id>.bio`), registro en `docs/ASSETS.md`
 - Verif: `tests/about/artists.test.ts` + galería + 🧍 teléfono (cada red abre el navegador)
 

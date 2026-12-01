@@ -76,6 +76,7 @@ const output = path.resolve(__dirname, "../../../../docs/capturasF20");
       const isOn = async (toggle) => (await toggle.getAttribute("aria-checked")) === "true";
       assert.equal(await isOn(nsfwToggle), false, `NSFW no empieza apagado @${width}`);
       await nsfwToggle.click();
+      await page.getByTestId("nsfw-adult-confirm").click();
       await page.waitForTimeout(300);
       assert.equal(await isOn(nsfwToggle), true, `NSFW no se pudo activar @${width}`);
 

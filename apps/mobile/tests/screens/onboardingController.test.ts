@@ -2,6 +2,7 @@ import { ModuleError } from "@ryuunest/core";
 import { describe, expect, it } from "vitest";
 
 import {
+  ONBOARDING_STEPS,
   createOnboardingController,
   type OnboardingStep,
 } from "../../src/screens/onboarding/onboardingController";
@@ -30,6 +31,7 @@ const SAMPLE_REPO_ID = SAMPLE_SOURCES_DATA.repos[0]?.id ?? "";
 function harness(service: SourcesService = createSampleSourcesService(EMPTY_SOURCES_DATA)) {
   let flow = INITIAL_SOURCES_FLOW;
   const steps: OnboardingStep[] = [];
+  const notices: (string | null)[] = [];
   let completions = 0;
   const controller = createOnboardingController({
     service,
@@ -38,7 +40,10 @@ function harness(service: SourcesService = createSampleSourcesService(EMPTY_SOUR
       flow = sourcesFlowReducer(flow, action);
     },
     reload: async () => {},
-    notify: () => {},
+    notify: (message) => {
+      notices.push(message);
+    },
+    getStep: () => steps.at(-1) ?? "welcome",
     setStep: (step) => {
       steps.push(step);
     },
@@ -50,6 +55,7 @@ function harness(service: SourcesService = createSampleSourcesService(EMPTY_SOUR
     service,
     controller,
     steps,
+    notices,
     flow: () => flow,
     get completions() {
       return completions;
@@ -57,13 +63,46 @@ function harness(service: SourcesService = createSampleSourcesService(EMPTY_SOUR
   };
 }
 
-describe("createOnboardingController · pasos (SPEC §11.8)", () => {
-  it("«Empezar» pasa al paso 2 y deja el flujo listo para los errores de la URL", () => {
+describe("createOnboardingController · recorrido (#210)", () => {
+  it("avanza por los pasos informativos en orden y «Atrás» vuelve; los extremos no se pasan", () => {
+    const { controller, steps } = harness();
+    controller.back();
+    expect(steps).toEqual([]);
+
+    for (let i = 0; i < ONBOARDING_STEPS.length + 2; i += 1) controller.next();
+    expect(steps).toEqual(ONBOARDING_STEPS.slice(1));
+
+    controller.back();
+    expect(steps.at(-1)).toBe("community");
+  });
+
+  it("al cambiar de paso se retira el aviso del paso anterior", () => {
+    const { controller, notices } = harness();
+    controller.next();
+    expect(notices.at(-1)).toBeNull();
+  });
+
+  it("al volver a «repo» el flujo queda listo para los errores de la URL", () => {
+    const { controller, flow } = harness();
+    controller.next();
+    controller.next();
+    controller.back();
+    expect(flow().sheet).toBe("add-repo");
+  });
+
+  it("conserva añadir el repo y activar un módulo antes de la información (AC-1)", () => {
+    expect(ONBOARDING_STEPS.slice(0, 3)).toEqual(["welcome", "repo", "modules"]);
+    expect(ONBOARDING_STEPS.at(-1)).toBe("finale");
+  });
+});
+
+describe("createOnboardingController · repositorio (SPEC §11.8)", () => {
+  it("«Empezar» pasa a «repo» y deja el flujo listo para los errores de la URL", () => {
     const { controller, steps, flow } = harness();
 
     controller.start();
 
-    expect(steps).toEqual([2]);
+    expect(steps).toEqual(["repo"]);
     expect(flow().sheet).toBe("add-repo");
   });
 
@@ -73,7 +112,7 @@ describe("createOnboardingController · pasos (SPEC §11.8)", () => {
 
     await controller.submitRepo("no-es-una-url");
 
-    expect(steps).toEqual([2]);
+    expect(steps).toEqual(["repo"]);
     const rejected = flow();
     expect(rejected.sheet).toBe("add-repo");
     if (rejected.sheet !== "add-repo") throw new Error("unreachable");
@@ -86,7 +125,7 @@ describe("createOnboardingController · pasos (SPEC §11.8)", () => {
 
     await controller.submitRepo(REPO_URL);
 
-    expect(steps).toEqual([2, 3]);
+    expect(steps).toEqual(["repo", "modules"]);
     expect(flow().sheet).toBe("none");
     expect((await service.load()).repos).toHaveLength(1);
   });
@@ -104,7 +143,7 @@ describe("createOnboardingController · pasos (SPEC §11.8)", () => {
 
     await controller.submitRepo(REPO_URL);
 
-    expect(steps).toEqual([2]);
+    expect(steps).toEqual(["repo"]);
     const failed = flow();
     if (failed.sheet !== "add-repo") throw new Error("unreachable");
     expect(failed.error).toBe("Sin red para descargar el índice");

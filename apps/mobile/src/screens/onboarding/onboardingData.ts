@@ -1,4 +1,5 @@
 import type { SourcesData } from "../sources/sourcesData";
+import type { OnboardingStep } from "./onboardingController";
 
 /**
  * F12 — datos del primer uso (SPEC §11.8, AC-1): la marca de completado (tabla
@@ -15,6 +16,19 @@ export const ONBOARDING_COMPLETED_SETTING = ["onboarding", "completed"].join("."
  */
 export function isFirstUseData(data: SourcesData): boolean {
   return data.repos.length === 0 && data.modules.every((module) => module.status !== "installed");
+}
+
+/** `replay` es el recorrido abierto desde Ajustes: informa, no instala. */
+export type OnboardingMode = "first-use" | "replay";
+
+/**
+ * Paso en curso, en memoria: cambiar de tema vuelve a montar la raíz y, sin esto, el
+ * recorrido volvería al principio (o desaparecería si ya hay un repositorio).
+ */
+export const onboardingProgress = new Map<OnboardingMode, OnboardingStep>();
+
+export function shouldShowOnboarding(data: SourcesData): boolean {
+  return onboardingProgress.has("first-use") || isFirstUseData(data);
 }
 
 /** F45/V4: «Ir a leer» solo sirve cuando ya hay un módulo instalado. */
