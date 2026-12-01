@@ -53,10 +53,11 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 ### #210 Bienvenida: pendientes `[FE/QA · Baja · N2]` 🧍
 
-- [ ] 🧍 Entregar las 6 capturas (`apps/mobile/assets/onboarding/README.md`)
+- [x] Primer uso real con datos limpios en Expo Go (2026-12-01): tema a mitad, instalar ZonaTMO y terminar en Aventuras (P-219)
+- [ ] 🧍 Repetirlo en la APK 1.1.0
 - [ ] 🧍 Revisar los textos del recorrido (`onboarding.*` en `es.json`)
-- [ ] 🧍 Primer uso real con datos limpios en la APK: instalar un módulo, cambiar de tema a mitad y terminar
-- [ ] «Acerca de» (`about.privacy`) y el README dicen «sin telemetría»: no es exacto con el OTA (P-217)
+- [ ] 🧍 Aceptación escrita de Sweetkllrvane (`LICENSE-ART.md`)
+- [ ] Cuando haya capturas reales (datos ficticios, WebP < 60 KB), carrusel de una sección por vista en «Conoce tu guarida»
 
 ### Web: restos vistos en el #211 `[FE · Intermedia · N3]`
 
