@@ -17,6 +17,8 @@ import { CONTENT_VISIBLE_SETTING } from "@ryuunest/mobile-src/screens/settings/s
 export interface LibraryWebData {
   entries: LibraryEntry[];
   folders: { id: string; name: string; count: number }[];
+  /** Ajuste «Mostrar contenido NSFW» (RF-34): apagado por defecto. */
+  nsfwVisible: boolean;
 }
 
 const PAGE_SIZE = 500;
@@ -37,7 +39,11 @@ export async function loadLibraryWeb(driver: SqlDriver): Promise<LibraryWebData>
   } while (cursor !== undefined);
 
   const folders = await new Folders({ driver, clock: { now: () => Date.now() } }).list();
+  const setting = await driver.get<{ value: string }>("SELECT value FROM setting WHERE key = ?", [
+    CONTENT_VISIBLE_SETTING,
+  ]);
   return {
+    nsfwVisible: setting?.value === "true",
     entries,
     folders: folders.map((folder) => ({
       id: String(folder.id),
