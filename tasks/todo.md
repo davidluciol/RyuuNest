@@ -51,6 +51,8 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 ## 🏠 Guarida (Inicio)
 
+> ⛔ **Publicación suspendida** (2026-12-01): sin APK, release ni OTA hasta el permiso escrito de Sweetkllrvane. Las tareas «en la APK» esperan.
+
 ### #210 Bienvenida: pendientes `[FE/QA · Baja · N2]` 🧍
 
 - [x] Primer uso real con datos limpios en Expo Go (2026-12-01): tema a mitad, instalar ZonaTMO y terminar en Aventuras (P-219)

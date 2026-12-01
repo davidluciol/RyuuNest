@@ -93,6 +93,7 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
 
 ## 4. Pendientes y preguntas abiertas
 
+- ⛔ **Publicación suspendida** (humano, 2026-12-01): no lanzar APK, release ni OTA de la 1.1.0 hasta tener el permiso escrito del artista.
 - 🧍 **Artista:** `LICENSE-ART.md` exige la aceptación escrita de Sweetkllrvane y sigue pendiente; la foto ya va empaquetada (P-219). Conseguirla antes de publicar la APK 1.1.0.
 - ❓ **«18+» en seinen/josei:** con NSFW apagado, Aventuras muestra obras con esas etiquetas con borde naranja e insignia «18+» (P-172/P-173, ya en `master`). No son `nsfw` (esas sí se ocultan), pero parece una fuga. ¿Se quita la insignia a las que no son `nsfw`?
 
