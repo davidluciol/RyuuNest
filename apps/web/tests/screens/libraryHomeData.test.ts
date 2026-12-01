@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { Favorites } from "@ryuunest/core";
+import { Favorites, Folders } from "@ryuunest/core";
 import { openMigratedDriver } from "../../../../packages/core/tests/support/nodeSqliteDriver";
 
 import { loadLibraryWeb, loadHomeWeb } from "../../src/screens/library/libraryData";
@@ -65,7 +65,7 @@ describe("loadLibraryWeb / loadHomeWeb", () => {
   it("Inicio sale del historial (no solo de favoritos) y sin lecturas queda vacío (#211)", async () => {
     const driver = await openMigratedDriver();
     const empty = await loadHomeWeb(driver);
-    expect(empty).toEqual({ continueReading: [], recent: [], hasModules: false });
+    expect(empty).toEqual({ continueReading: [], recent: [], folders: [], hasModules: false });
 
     await seed(driver);
     await driver.run(
@@ -75,6 +75,20 @@ describe("loadLibraryWeb / loadHomeWeb", () => {
     expect(home.continueReading.map((e) => e.seriesId)).toEqual(["suelta", "s-1"]);
     expect(home.recent).toEqual(home.continueReading);
     expect(home.continueReading[1]?.progress).toMatchObject({ chapterId: "ch-2", pageIndex: 3, pageTotal: 10 });
+  });
+
+  it("Inicio lista las carpetas con obras, la más llena primero, y oculta las solo NSFW (#211)", async () => {
+    const driver = await openMigratedDriver();
+    await seed(driver);
+    const folders = new Folders({ driver, clock: { now: () => 1_000 } });
+    const epicas = await folders.create("Épicas");
+    const ocultas = await folders.create("Ocultas");
+    await folders.create("Vacía");
+    await driver.run("UPDATE favorite SET folder_id = ? WHERE series_id = 's-1'", [epicas]);
+    await driver.run("UPDATE favorite SET folder_id = ? WHERE series_id = 's-2'", [ocultas]);
+    expect((await loadHomeWeb(driver)).folders).toEqual([{ id: String(epicas), name: "Épicas", count: 1 }]);
+    await driver.run("INSERT INTO setting (key, value) VALUES ('settings.nsfwVisible', 'true')");
+    expect((await loadHomeWeb(driver)).folders.map((f) => f.name)).toEqual(["Épicas", "Ocultas"]);
   });
 
   it("Inicio oculta el NSFW salvo que el ajuste esté encendido (RF-35)", async () => {
