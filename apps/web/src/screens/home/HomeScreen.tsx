@@ -8,17 +8,22 @@ import DragonTreasure from "../../components/DragonTreasure";
 import EmptyState from "../../components/EmptyState";
 import ErrorState from "../../components/ErrorState";
 import LoadingState from "../../components/LoadingState";
+import Button from "../../components/Button";
 import { readerPath, seriesPath } from "../../routes";
 import { useServices } from "../../services/ServicesContext";
 import "../library/library.css";
 import "./home.css";
 import { loadHomeWeb, type HomeWebData } from "../library/libraryData";
 
+function folderCount(count: number): string {
+  return count === 1 ? t("library.folder.count.one") : t("library.folder.count.other", { count });
+}
+
 /**
  * F25 — Inicio web: «Continuar la Aventura» (series con progreso, reanuda en el
  * capítulo y página guardados), y «Lecturas
- * Recientes» sobre el historial real (sin carpetas aún). #211: cada sección sale
- * siempre, con su propio estado vacío.
+ * Recientes» sobre el historial real y «Tesoros Guardados» (carpetas con obras).
+ * #211: las dos de lectura salen siempre, con su propio estado vacío.
  */
 export default function HomeScreen() {
   const services = useServices();
@@ -109,6 +114,35 @@ export default function HomeScreen() {
               />
             )}
           </section>
+          {view.data.folders.length > 0 && (
+            <section className="home-section" data-testid="home-folders">
+              <div className="home-section-head">
+                <h2 className="t-title-lg">{t("home.section.folders")}</h2>
+                <Button
+                  variant="secondary"
+                  label={t("home.action.seeAll")}
+                  onClick={() => navigate("/library")}
+                  testID="home-folders-all"
+                />
+              </div>
+              <ul className="home-folders">
+                {view.data.folders.map((folder) => (
+                  <li key={folder.id}>
+                    <button
+                      type="button"
+                      className="home-folder"
+                      aria-label={`${folder.name}, ${folderCount(folder.count)}`}
+                      onClick={() => navigate("/library")}
+                      data-testid={`home-folder-${folder.id}`}
+                    >
+                      <span className="t-body-md home-folder-name">{folder.name}</span>
+                      <span className="t-body-sm home-folder-count">{folderCount(folder.count)}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
       )}
     </div>

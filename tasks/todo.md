@@ -64,7 +64,6 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 ### Web: restos vistos en el #211 `[FE · Intermedia · N3]`
 
-- [ ] Inicio web no pinta carpetas (móvil sí)
 - [ ] Tesoros web oculta el NSFW aunque el ajuste esté encendido
 - [ ] No hay desenfoque de portadas NSFW (RF-36) en móvil ni web
 

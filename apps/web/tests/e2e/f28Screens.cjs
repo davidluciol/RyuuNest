@@ -432,7 +432,7 @@ async function installDemo(page) {
         createdAt: now,
         repos: [],
         modules: [],
-        folders: [],
+        folders: [{ id: 1, name: "Épicas", sort: 1, updatedAt: now }],
         series: [
           {
             moduleId: "demo",
@@ -456,7 +456,7 @@ async function installDemo(page) {
           },
         ],
         favorites: [
-          { moduleId: "demo", seriesId: "s-1", folderId: null, addedAt: now, updatedAt: now },
+          { moduleId: "demo", seriesId: "s-1", folderId: 1, addedAt: now, updatedAt: now },
           { moduleId: "demo", seriesId: "s-2", folderId: null, addedAt: now, updatedAt: now },
         ],
         progress: [
@@ -518,6 +518,8 @@ async function installDemo(page) {
       await page.getByTestId("screen-home").waitFor({ state: "visible" });
       await page.getByTestId("home-continue-s-1").waitFor({ state: "visible" });
       await page.getByTestId("home-recent-s-1").waitFor({ state: "visible" });
+      // #211: «Tesoros Guardados» sale en Inicio web con la carpeta sembrada.
+      await page.getByRole("button", { name: "Épicas, 1 obra" }).waitFor({ state: "visible" });
       await snap(page, W.home, "home");
 
       await page.getByTestId("destination-library").click();
@@ -627,7 +629,7 @@ async function installDemo(page) {
       await wireNetwork(context, page, state);
 
       await page.goto(`${baseURL}/`);
-      await page.getByTestId("home-empty").waitFor({ state: "visible" });
+      await page.getByTestId("home-continue-empty").waitFor({ state: "visible" });
       await snap(page, W.empty, "empty-home");
 
       await page.goto(`${baseURL}/library`);
