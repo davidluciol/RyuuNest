@@ -311,6 +311,11 @@ export function hasNsfwBorder(entry: DiscoverEntry): boolean {
   );
 }
 
+/** La insignia «18+» (y su texto accesible) es solo para lo NSFW; las etiquetas dan solo borde. */
+export function discoverCardMarks(entry: DiscoverEntry): { nsfw: boolean; nsfwBorder: boolean } {
+  return { nsfw: entry.nsfw, nsfwBorder: hasNsfwBorder(entry) };
+}
+
 /** Lo mismo para las filas de series que devuelve un módulo. */
 export function visibleDiscoverEntries(
   entries: readonly DiscoverEntry[],

@@ -28,7 +28,7 @@ import { Search, SlidersHorizontal } from "../../icons";
 import { t } from "../../i18n";
 import {
   countActiveFilters,
-  hasNsfwBorder,
+  discoverCardMarks,
   showDiscoverRows,
   moduleErrorCopy,
   visibleDiscoverEntries,
@@ -561,7 +561,7 @@ function DiscoverCard({
       kind={entry.kind === null ? undefined : kindLabel(entry.kind)}
       title={entry.title}
       meta={entryMeta(entry)}
-      nsfw={hasNsfwBorder(entry)}
+      {...discoverCardMarks(entry)}
       onCoverError={(message) => {
         const cover = entry.cover;
         if (cover === undefined) return;

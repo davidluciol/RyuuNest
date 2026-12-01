@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   EMPTY_DISCOVER_PAGE,
   hasNsfwBorder,
+  discoverCardMarks,
   countHiddenNsfwModules,
   moduleErrorView,
   moduleErrorCopy,
@@ -298,6 +299,27 @@ describe("recarga al cambiar filtros (F50)", () => {
     expect(withActiveFilters({ status: "loading" }, { genre: ["a"] })).toEqual({
       status: "loading",
     });
+  });
+});
+
+describe("discoverCardMarks · la insignia «18+» es solo para obras NSFW", () => {
+  const base = { seriesId: "s", moduleId: "m", title: "T", kind: null, nsfw: false, hint: null };
+
+  it("una obra NSFW lleva insignia y borde", () => {
+    expect(discoverCardMarks({ ...base, nsfw: true })).toEqual({ nsfw: true, nsfwBorder: true });
+  });
+
+  it("seinen, josei o hentai sin marca NSFW conservan el borde (F97) pero no la insignia", () => {
+    for (const badge of ["Seinen", "Josei", "Hentai"]) {
+      expect(discoverCardMarks({ ...base, badges: [badge] })).toEqual({
+        nsfw: false,
+        nsfwBorder: true,
+      });
+    }
+  });
+
+  it("sin nada de eso no lleva marca", () => {
+    expect(discoverCardMarks(base)).toEqual({ nsfw: false, nsfwBorder: false });
   });
 });
 
