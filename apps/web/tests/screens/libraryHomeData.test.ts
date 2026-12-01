@@ -60,6 +60,9 @@ describe("loadLibraryWeb / loadHomeWeb", () => {
     expect(dragon?.progress).toMatchObject({ chapterId: "ch-2", pageIndex: 3, pageTotal: 10 });
     // El núcleo devuelve NSFW también; la pantalla lo oculta si el ajuste está apagado.
     expect(data.entries.find((e) => e.seriesId === "s-2")?.nsfw).toBe(true);
+    expect(data.nsfwVisible).toBe(false);
+    await driver.run("INSERT INTO setting (key, value) VALUES ('settings.nsfwVisible', 'true')");
+    expect((await loadLibraryWeb(driver)).nsfwVisible).toBe(true);
   });
 
   it("Inicio sale del historial (no solo de favoritos) y sin lecturas queda vacío (#211)", async () => {

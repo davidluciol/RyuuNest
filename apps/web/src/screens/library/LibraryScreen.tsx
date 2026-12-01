@@ -96,13 +96,13 @@ function LibraryReady({
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     return data.entries.filter((entry) => {
-      if (entry.nsfw) return false; // RF-35: NSFW oculto por defecto
+      if (entry.nsfw && !data.nsfwVisible) return false; // RF-35: NSFW oculto salvo que el ajuste esté encendido
       if (kind !== "all" && entry.kind !== kind) return false;
       if (reading === "reading" && entry.progress === null) return false;
       if (q !== "" && !entry.title.toLowerCase().includes(q)) return false;
       return true;
     });
-  }, [data.entries, query, kind, reading]);
+  }, [data.entries, data.nsfwVisible, query, kind, reading]);
 
   if (data.entries.length === 0) {
     return (
