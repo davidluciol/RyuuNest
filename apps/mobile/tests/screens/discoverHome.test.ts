@@ -47,7 +47,9 @@ describe("loadFromApi · home()", () => {
       1,
     );
 
-    expect(data.sections.map((s) => [s.id, s.title, s.entries.map((e) => e.seriesId), s.hasMore])).toEqual([
+    expect(
+      data.sections.map((s) => [s.id, s.title, s.entries.map((e) => e.seriesId), s.hasMore]),
+    ).toEqual([
       ["hot", "En emisión", ["a", "b"], true],
       ["new", "Nuevos", ["c"], false],
     ]);
@@ -172,5 +174,22 @@ describe("loadFromApi · filters() (F50)", () => {
     const search = vi.fn(async () => page([]));
     await loadFromApi(handle({ search }), FLAGS, "m", "x", 1);
     expect(search).toHaveBeenCalledWith("x", 1);
+  });
+});
+
+describe("loadFromApi · tarjetas pending (T45)", () => {
+  it("conserva `pending` en las entradas de una sección", async () => {
+    const home = vi.fn(async () => ({
+      sections: [
+        {
+          id: "new",
+          title: "Nuevos",
+          items: [{ id: "9", title: "9", pending: true }, series("10")],
+          hasNext: false,
+        },
+      ],
+    }));
+    const data = await loadFromApi(handle({ home }), { ...FLAGS, hasHome: true }, "m", "", 1);
+    expect(data.sections[0]?.entries.map((e) => e.pending)).toEqual([true, undefined]);
   });
 });

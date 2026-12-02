@@ -79,6 +79,8 @@ export interface DiscoverDataSource {
   /** F45: el usuario ya vio el aviso de contenido para adultos de este módulo. */
   hasSeenNsfwNotice(id: string): Promise<boolean>;
   markNsfwNoticeSeen(id: string): Promise<void>;
+  /** T45: completa tarjetas `pending` (`summaries` del módulo); sin él quedan como esqueleto. */
+  complete?(moduleId: string, ids: string[]): Promise<SeriesSummary[]>;
 }
 
 /** Datos cargados de una pasada: filas de portada y página del catálogo. */
@@ -113,8 +115,9 @@ export interface DiscoverLoadOptions {
 
 // — Compartido: mapeo de `SeriesSummary` y carga sobre una API montada —
 
-function toEntry(moduleId: string, series: SeriesSummary): DiscoverEntry {
+export function toEntry(moduleId: string, series: SeriesSummary): DiscoverEntry {
   return {
+    ...(series.pending === true ? { pending: true } : {}),
     seriesId: series.id,
     moduleId,
     title: series.title,
@@ -411,6 +414,10 @@ export function createInstalledDiscoverSource(deps: InstalledSourceDeps): Discov
             modulePaging(pkg.manifest.capabilities).sortsLatest,
           paginates: modulePaging(pkg.manifest.capabilities).paginates,
         }));
+    },
+    async complete(moduleId, ids) {
+      const { handle } = await mounter.mount(moduleId);
+      return (await handle.api.summaries?.(ids)) ?? [];
     },
     async load({ moduleId, query, page, sectionId, filters, catalogOnly, row }) {
       const { handle, manifest } = await mounter.mount(moduleId);

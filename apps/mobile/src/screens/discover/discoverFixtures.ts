@@ -44,6 +44,8 @@ export interface DiscoverEntry {
   badges?: string[];
   /** Texto secundario del módulo (p. ej. «hace 2 h»); `null` si no trae. */
   hint: string | null;
+  /** T45: tarjeta incompleta; se completa con `summaries` al verse. */
+  pending?: boolean;
   /** Portada del módulo (URI absoluta y cabeceras opcionales); ausente si no trae. */
   cover?: { uri: string; headers?: Record<string, string> };
 }

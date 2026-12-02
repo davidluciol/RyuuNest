@@ -19,6 +19,7 @@ import { useSettingsPreferences } from "../../screens/settings/useSettingsData";
 export default function DiscoverRoute() {
   const settings = useSettingsPreferences();
   const {
+    complete,
     view,
     more,
     rowMore,
@@ -89,6 +90,7 @@ export default function DiscoverRoute() {
             ? retryWithChallenge(view.selectedModuleId, view.error, retry)
             : retry
         }
+        onComplete={complete}
         onSeriesPress={(entry) =>
           router.push({
             pathname: "/series/[moduleId]/[seriesId]",
