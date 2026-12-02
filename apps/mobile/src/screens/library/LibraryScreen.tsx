@@ -7,6 +7,7 @@ import {
   spacing,
   touchTarget,
   typography,
+  iconSize,
 } from "@ryuunest/ui-tokens";
 
 import { contentColumnStyle } from "../../components/cardStyles";
@@ -231,7 +232,7 @@ export default function LibraryScreen({
           placeholder={t("library.search.placeholder")}
           value={filters.search}
           onChangeText={(text) => updateFilters({ search: text })}
-          leadingIcon={<Search size={20} color={colors.textSecondary} />}
+          leadingIcon={<Search size={iconSize.lg} color={colors.textSecondary} />}
           accessibilityLabel={t("library.search.placeholder")}
         />
       </View>

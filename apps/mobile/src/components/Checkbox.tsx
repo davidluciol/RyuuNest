@@ -1,7 +1,7 @@
 import FocusPressable from "./FocusPressable";
 import { View } from "react-native";
 import { Check } from "../icons";
-import { touchTarget, activeColors } from "@ryuunest/ui-tokens";
+import { touchTarget, activeColors, iconSize } from "@ryuunest/ui-tokens";
 
 import { checkboxStyle, radioStyle } from "./fieldStyles";
 import { themedStyles } from "./themedStyles";
@@ -31,7 +31,7 @@ export default function Checkbox({ checked = false, onChange, radio = false }: C
       hitSlop={(touchTarget.min - 20) / 2} // 20 visible → 48 táctil
     >
       <View style={[style, styles.center]}>
-        {checked ? <Check size={14} color={colors.bg} strokeWidth={3} /> : null}
+        {checked ? <Check size={iconSize.sm} color={colors.bg} strokeWidth={3} /> : null}
       </View>
     </FocusPressable>
   );

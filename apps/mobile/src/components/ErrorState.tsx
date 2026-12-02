@@ -2,7 +2,7 @@ import { t } from "../i18n";
 import FocusPressable from "./FocusPressable";
 import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { spacing, touchTarget, typography } from "@ryuunest/ui-tokens";
+import { spacing, touchTarget, typography, iconSize } from "@ryuunest/ui-tokens";
 import { ChevronDown, ChevronUp } from "../icons";
 
 import Button from "./Button";
@@ -100,9 +100,9 @@ export default function ErrorState({
           >
             <Text style={[styles.toggleText, { color: colors.action }]}>{detailLabel}</Text>
             {expanded ? (
-              <ChevronUp size={16} color={colors.action} />
+              <ChevronUp size={iconSize.md} color={colors.action} />
             ) : (
-              <ChevronDown size={16} color={colors.action} />
+              <ChevronDown size={iconSize.md} color={colors.action} />
             )}
           </FocusPressable>
           {expanded ? (

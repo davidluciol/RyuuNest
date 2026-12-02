@@ -38,4 +38,10 @@ export default tseslint.config(
       "ryuunest/no-raw-font-family": "error",
     },
   },
+  {
+    // F74 — los iconos de la app móvil usan `iconSize`/`spacing`, no `size={N}`.
+    files: ["apps/mobile/src/**/*.tsx"],
+    plugins: { ryuunest },
+    rules: { "ryuunest/no-design-literals": ["error", { jsxSize: true }] },
+  },
 );

@@ -15,7 +15,7 @@ PR #213–#217 y #219 fusionados (#207–#211, v1.1.0); #220 (insignia «18+» s
 1. 🧍 La pasada única de «📱 Verificación general con Expo Go» (todas las comprobaciones en el teléfono están ahí, no repartidas).
 2. 🧍 Aceptación escrita de Sweetkllrvane (desbloquea APK, release y OTA).
 3. #212: hecho en Guarida (carpetas), carruseles «Recientes» y de Aventuras con avance parcial (`carouselCardWidth`) y galería; falta solo la verificación en el teléfono.
-4. Código pendiente: web (#211: carpetas en Inicio, NSFW en Tesoros, desenfoque RF-36), E2E rotos, ilustraciones (F70/F71), iconos (F74), cookies.
+4. Código pendiente: web (#211: carpetas en Inicio, NSFW en Tesoros), ilustraciones (F70/F71), iconos web (F74), cookies.
 
 ## Cómo está organizado (Regla 15 de `AGENTS.md`)
 
@@ -198,7 +198,8 @@ Dep: F22 · `apps/mobile/src/screens/reader/tv/*`
 ### F74 Auditoría de iconos `[FE · Baja · N2]`
 
 - [x] (#198) Barra inferior y cabecera: un solo juego (`lucide`), tamaños y colores por estado (activo/inactivo/foco) de `ui-tokens`; sustituir por el arte del artista cuando llegue
-- [ ] Resto fuera de barra/cabecera: tamaños literales de iconos (14/16/20) en filas, chips, banners y la ficha; falta decidir si van a un token en `ui-tokens`
+- [x] Resto fuera de barra/cabecera (móvil): `iconSize` (sm 14, md 16, lg 20) en `ui-tokens` y lint `jsxSize` que prohíbe `size={N}` en `apps/mobile`
+- [ ] Web: ~27 `size={N}` propios (14–96: iconos de botón, `DragonMarker`); decidir la escala antes de activar `jsxSize` en `apps/web`
 - Verif: Playwright + galería
 
 ### F75 Iconos de las carpetas por defecto y del botón «+» `[FE/Arte · Baja · N2]`
