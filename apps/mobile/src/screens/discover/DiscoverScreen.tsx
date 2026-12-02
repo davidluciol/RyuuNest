@@ -417,8 +417,8 @@ function DiscoverReady({
                     horizontal
                     data={section.entries}
                     keyExtractor={(entry) => entry.seriesId}
-                    initialNumToRender={4}
-                    windowSize={3}
+                    initialNumToRender={3}
+                    windowSize={2}
                     showsHorizontalScrollIndicator={false}
                     contentContainerStyle={styles.rowScroller}
                     renderItem={({ item }) => (
