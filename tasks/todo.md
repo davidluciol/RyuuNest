@@ -67,7 +67,7 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 ### Web: restos vistos en el #211 `[FE · Intermedia · N3]`
 
-- [ ] Desenfoque de portadas NSFW (RF-36, P-221): hecho en Inicio, Tesoros, «Ver todas» y Aventuras (móvil) y en Inicio, Tesoros y Descubrir (web). Falta la **ficha** (móvil y web): portada difuminada con el interruptor apagado, y Portales/Recomendados si se decide
+- [x] Desenfoque de portadas NSFW (RF-36, P-221): hecho en Inicio, Tesoros, «Ver todas», Aventuras y la **ficha** (móvil y web). Portales solo lista módulos (sin portadas) y Recomendados es Aventuras: nada más que difuminar
 
 ---
 

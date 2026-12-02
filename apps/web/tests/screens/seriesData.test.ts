@@ -133,6 +133,7 @@ describe("seriesData web (ficha sobre base real)", () => {
     expect(data.details.title).toBe("Dragón de prueba");
     expect(data.moduleName).toBe("Demo");
     expect(data.progress).toEqual({ chapterId: "ch-2", pageIndex: 3, pageTotal: 10 });
+    expect(data.nsfwVisible).toBe(false);
     expect([...data.readChapterIds]).toEqual(["ch-1"]);
     expect(data.preferredReleaseId).toBe("r-oficial");
     expect(data.favorite).toBe(false);

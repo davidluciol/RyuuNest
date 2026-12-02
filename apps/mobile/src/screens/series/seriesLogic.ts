@@ -7,6 +7,11 @@ import type { Chapter, Release } from "@ryuunest/core";
  * quedan en `seriesFixtures.ts`.
  */
 
+/** RF-36: la portada de una serie NSFW se difumina con el interruptor apagado. */
+export function blursSeriesCover(details: { nsfw?: boolean | undefined }, nsfwVisible: boolean): boolean {
+  return details.nsfw === true && !nsfwVisible;
+}
+
 export type ChapterState = "unread" | "in-progress" | "completed";
 
 export interface SeriesProgress {
