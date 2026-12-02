@@ -17,6 +17,7 @@ import { DeclarativeRuntime, type DeclarativeConfig } from "./DeclarativeRuntime
 import {
   detailsShapeViolation,
   filtersShapeViolation,
+  summariesShapeViolation,
   homeShapeViolation,
   pageShapeViolation,
   pagesShapeViolation,
@@ -186,6 +187,11 @@ function guardApi(api: ModuleApi, record: (error: ModuleError) => void): ModuleA
   const filters = api.filters;
   if (filters !== undefined) {
     guarded.filters = () => run("filters", () => filters(), filtersShapeViolation);
+  }
+  const summaries = api.summaries;
+  if (summaries !== undefined) {
+    guarded.summaries = (ids) =>
+      run("summaries", () => summaries(ids), summariesShapeViolation);
   }
 
   return guarded;

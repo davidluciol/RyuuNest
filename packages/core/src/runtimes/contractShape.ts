@@ -34,6 +34,37 @@ function isNonEmptyString(value: unknown): value is string {
  * Forma mínima de `Page<SeriesSummary>` (popular, latest, search). Devuelve el
  * problema si la viola, o `undefined` si la tolera.
  */
+/** Una tarjeta del contrato: `id` y `title` no vacíos y `pending`, si viene, booleano. */
+function summaryViolation(item: unknown, where: string): string | undefined {
+  if (!isPlainObject(item)) {
+    return `«${where}» debe ser un objeto`;
+  }
+  if (!isNonEmptyString(item.id)) {
+    return `«${where}.id» debe ser una cadena no vacía`;
+  }
+  if (!isNonEmptyString(item.title)) {
+    return `«${where}.title» debe ser una cadena no vacía`;
+  }
+  if (item.pending !== undefined && typeof item.pending !== "boolean") {
+    return `«${where}.pending» debe ser un booleano`;
+  }
+  return undefined;
+}
+
+/** Forma mínima de `summaries` (T45): lista de tarjetas. */
+export function summariesShapeViolation(value: unknown): string | undefined {
+  if (!Array.isArray(value)) {
+    return "debe ser una lista";
+  }
+  for (const [index, item] of value.entries()) {
+    const problem = summaryViolation(item, `[${index}]`);
+    if (problem !== undefined) {
+      return problem;
+    }
+  }
+  return undefined;
+}
+
 export function pageShapeViolation(value: unknown): string | undefined {
   if (!isPlainObject(value)) {
     return "debe ser un objeto";
@@ -45,14 +76,9 @@ export function pageShapeViolation(value: unknown): string | undefined {
     return "«hasNext» debe ser un booleano";
   }
   for (const [index, item] of value.items.entries()) {
-    if (!isPlainObject(item)) {
-      return `«items[${index}]» debe ser un objeto`;
-    }
-    if (!isNonEmptyString(item.id)) {
-      return `«items[${index}].id» debe ser una cadena no vacía`;
-    }
-    if (!isNonEmptyString(item.title)) {
-      return `«items[${index}].title» debe ser una cadena no vacía`;
+    const problem = summaryViolation(item, `items[${index}]`);
+    if (problem !== undefined) {
+      return problem;
     }
   }
   return undefined;

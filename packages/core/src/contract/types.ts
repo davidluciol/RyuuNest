@@ -57,6 +57,11 @@ export interface SeriesSummary {
   badges?: string[];
   /** Texto secundario, por ejemplo "hace 2 h · Grupo X". */
   hint?: string;
+  /**
+   * Tarjeta incompleta (T45): solo trae `id` y `title` provisional. La app la completa
+   * con `summaries` cuando se ve. Un módulo sin `summaries` la deja como esqueleto.
+   */
+  pending?: boolean;
 }
 
 /** Edición concreta de un capítulo (grupo o release), SPEC §6.2. */
@@ -171,6 +176,8 @@ export interface ModuleApi {
   list?(sectionId: string, page: number): Promise<Page<SeriesSummary>>;
   /** Filtros que admite `search`. */
   filters?(): Promise<SearchFilter[]>;
+  /** Completa tarjetas `pending` (T45). Los ids que falten se omiten del resultado. */
+  summaries?(ids: string[]): Promise<SeriesSummary[]>;
 }
 
 /**
