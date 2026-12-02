@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 // expo-image: el Image de react-native no envía `source.headers` en Android (F35).
 import { Image } from "expo-image";
 import { ScrollView, Text, TextInput, View } from "react-native";
-import { activeColors, radii, spacing, touchTarget, typography, iconSize } from "@ryuunest/ui-tokens";
+import { activeColors, iconSize, nsfwCoverBlurRadius, radii, spacing, touchTarget, typography } from "@ryuunest/ui-tokens";
 
 import Badge from "../../components/Badge";
 import Button from "../../components/Button";
@@ -23,7 +23,7 @@ import {
   preferredRelease,
   type SeriesViewData,
 } from "./seriesFixtures";
-import { canChooseRelease, releaseLabel } from "./seriesLogic";
+import { blursSeriesCover, canChooseRelease, releaseLabel } from "./seriesLogic";
 import FocusPressable from "../../components/FocusPressable";
 import { themedStyles } from "../../components/themedStyles";
 import { chapterRowTitle } from "../reader/readerChapterLabel";
@@ -59,6 +59,8 @@ function stateLabel(state: "unread" | "in-progress" | "completed"): string {
 export interface SeriesScreenProps {
   data: SeriesViewData;
   favorite?: boolean;
+  /** Ajuste global NSFW (RF-36): apagado difumina la portada de una serie NSFW. */
+  nsfwVisible?: boolean;
   onBack?: () => void;
   onContinue?: () => void;
   onFavoriteToggle?: () => void;
@@ -73,6 +75,7 @@ export interface SeriesScreenProps {
 export default function SeriesScreen({
   data,
   favorite = false,
+  nsfwVisible = false,
   onBack,
   onContinue,
   onFavoriteToggle,
@@ -115,6 +118,7 @@ export default function SeriesScreen({
           <Image
             source={data.coverSource ?? { uri: details.cover.url, headers: details.cover.headers }}
             style={styles.cover}
+            blurRadius={blursSeriesCover(details, nsfwVisible) ? nsfwCoverBlurRadius : 0}
           />
         ) : null}
         <View style={styles.heroText}>

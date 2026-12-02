@@ -113,6 +113,7 @@ export const galleryEntries: readonly GalleryEntry[] = Object.freeze([
       "gallery.component.sectionHeader",
       "gallery.component.continueCard",
       "gallery.component.recentCard",
+      "gallery.component.recentCarousel",
       "gallery.component.folderCard",
       "gallery.component.homeScreen",
       "gallery.component.libraryCard",

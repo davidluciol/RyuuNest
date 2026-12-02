@@ -23,6 +23,7 @@ import ModulePicker from "../../components/ModulePicker";
 import SectionHeader from "../../components/SectionHeader";
 import TagFilterSheet from "../../components/TagFilterSheet";
 import TextField from "../../components/TextField";
+import { carouselCardWidth } from "../../components/cardCapacity";
 import { recentCardStyle } from "../../components/recentCardStyles";
 import { kindLabel } from "../../components/kindLabel";
 import { Search, SlidersHorizontal } from "../../icons";
@@ -54,7 +55,7 @@ import { themedStyles } from "../../components/themedStyles";
 
 const colors = activeColors;
 
-/** Ancho del carrusel de portadas: el mismo que la fila de Inicio (F13). */
+/** Ancho mínimo del carrusel de portadas: el mismo que la fila de Inicio (F13). */
 const ROW_CARD_WIDTH = recentCardStyle().width;
 
 /** Filas del catálogo: 3 por línea, como la cuadrícula de Biblioteca (F14a). */
@@ -244,7 +245,7 @@ function DiscoverReady({
 }: DiscoverReadyProps) {
   // Borrador del campo: se entrega con Entrar (RF-10); al cambiar de módulo o
   // limpiarse desde fuera, el campo sigue a la consulta activa.
-  const { height: windowHeight } = useWindowDimensions();
+  const { width: windowWidth, height: windowHeight } = useWindowDimensions();
   const [draft, setDraft] = useState(ready.query);
   useEffect(() => setDraft(ready.query), [ready.query]);
 
@@ -261,6 +262,14 @@ function DiscoverReady({
     ? ready.sections.filter((section) => section.entries.length > 0)
     : [];
   const hasHome = sections.length > 0;
+  // #212: la siguiente portada asoma a medias si la fila tiene más de las que caben.
+  const rowCardWidth = (itemCount: number) =>
+    carouselCardWidth({
+      available: windowWidth - 2 * sidePadding,
+      gap: spacing.sm,
+      minCardWidth: ROW_CARD_WIDTH,
+      itemCount,
+    });
   const showLatest = rows && !hasHome && (selectedModule?.hasLatest ?? false) && latest.length > 0;
   const showPopular =
     rows && !hasHome && (selectedModule?.hasPopular ?? false) && popular.length > 0;
@@ -377,7 +386,7 @@ function DiscoverReady({
                   contentContainerStyle={styles.rowScroller}
                 >
                   {section.entries.map((entry) => (
-                    <View key={entry.seriesId} style={{ width: ROW_CARD_WIDTH }}>
+                    <View key={entry.seriesId} style={{ width: rowCardWidth(section.entries.length) }}>
                       <DiscoverCard entry={entry} nsfwVisible={nsfwVisible} onPress={onSeriesPress} />
                     </View>
                   ))}

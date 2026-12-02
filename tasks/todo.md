@@ -14,8 +14,8 @@ PR #213–#217 y #219 fusionados (#207–#211, v1.1.0); #220 (insignia «18+» s
 **Falta:**
 1. 🧍 La pasada única de «📱 Verificación general con Expo Go» (todas las comprobaciones en el teléfono están ahí, no repartidas).
 2. 🧍 Aceptación escrita de Sweetkllrvane (desbloquea APK, release y OTA).
-3. #212: hecho en Guarida (hook `cardCapacity`); faltan indicador de desplazamiento, otros carruseles y la galería.
-4. Código pendiente: web (#211: carpetas en Inicio, NSFW en Tesoros, desenfoque RF-36), E2E rotos, ilustraciones (F70/F71), iconos web (F74), cookies, #212.
+3. #212: hecho en Guarida (carpetas), carruseles «Recientes» y de Aventuras con avance parcial (`carouselCardWidth`) y galería; falta solo la verificación en el teléfono.
+4. Código pendiente: web (#211: carpetas en Inicio, NSFW en Tesoros), ilustraciones (F70/F71), iconos web (F74), cookies.
 
 ## Cómo está organizado (Regla 15 de `AGENTS.md`)
 
@@ -36,7 +36,7 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 > **Una sola sesión** en el POCO con Expo Go; aquí van todas las comprobaciones en teléfono (ya hechas en código y en Playwright). Marcar cada línea al verla.
 
 - [ ] **NSFW difuminado (P-221):** con el interruptor apagado las portadas NSFW salen difuminadas en Guarida, Tesoros, «Ver todas» y Aventuras; encendido, nítidas; el chip de Tesoros es «Solo NSFW»
-- [ ] **Carpetas de Guarida (#212):** con 3 carpetas, el nombre se lee entero; 1/2/3/4 tarjetas según el ancho (rotar el teléfono, texto al 200 %)
+- [ ] **Carpetas de Guarida (#212):** con 3 carpetas, el nombre se lee entero; 1/2/3/4 tarjetas según el ancho (rotar el teléfono, texto al 200 %); en «Recientes» y en las filas de Aventuras la siguiente portada asoma a medias
 - [ ] **Guarida y Tesoros:** primer arranque sin datos: carpetas por defecto, barra oculta e «Ir a leer» deshabilitado (F52, F45); portadas de ZonaTMO, M440 y YupManga (F47); borde NSFW (F94, F97, F98) e insignia «18+» solo en obras NSFW (#220); banner y punto de actualizaciones de módulo (F99); aviso neutro de éxito (F42)
 - [ ] **Ficha y lector:** ojo de visto/no visto, incluido desmarcar el capítulo en curso (#208); hoja «Elegir grupo» con un módulo de ≥ 2 grupos (F17, P-147); error por página del lector y su reporte (F103)
 - [ ] **Módulos:** FanFox y E-Hentai de punta a punta; Luscious pasa Cloudflare; el primer toque tras instalar no se pierde; una instalación no se cuelga; no vuelve «cannot start a transaction within a transaction» (P-186); M440: filtro «Adventure» sin texto (#209); quitar del S25 el repo de prueba `…/audit-release/index.json` y reinstalar desde `main`
@@ -67,7 +67,7 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 ### Web: restos vistos en el #211 `[FE · Intermedia · N3]`
 
-- [ ] Desenfoque de portadas NSFW (RF-36, P-221): hecho en Inicio, Tesoros, «Ver todas» y Aventuras (móvil) y en Inicio, Tesoros y Descubrir (web). Falta la **ficha** (móvil y web): portada difuminada con el interruptor apagado, y Portales/Recomendados si se decide
+- [x] Desenfoque de portadas NSFW (RF-36, P-221): hecho en Inicio, Tesoros, «Ver todas», Aventuras y la **ficha** (móvil y web). Portales solo lista módulos (sin portadas) y Recomendados es Aventuras: nada más que difuminar
 
 ---
 
