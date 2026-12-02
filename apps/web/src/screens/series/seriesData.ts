@@ -9,6 +9,8 @@ import {
   type SqlDriver,
 } from "@ryuunest/core";
 
+import { loadNsfwVisible } from "../library/libraryData";
+
 /**
  * F25 — capa de datos de la ficha de serie en web (pura, sin React): une
  * `details()` del módulo montado (worker) con progreso, leídos, release
@@ -29,6 +31,8 @@ export interface WebSeriesData {
   readChapterIds: ReadonlySet<string>;
   preferredReleaseId: string | null;
   favorite: boolean;
+  /** Ajuste global NSFW (RF-36): apagado difumina la portada de una serie NSFW. */
+  nsfwVisible: boolean;
 }
 
 /** Servicios mínimos que la ficha necesita (los da `WebServices`). */
@@ -63,11 +67,12 @@ export async function loadSeries(
   const prefs = new SeriesPrefs({ driver, clock });
   const favorites = new Favorites({ driver, clock });
 
-  const [saved, read, pref, favorite] = await Promise.all([
+  const [saved, read, pref, favorite, nsfwVisible] = await Promise.all([
     progress.get(moduleId, seriesId),
     chaptersRead.readIn(moduleId, seriesId),
     prefs.get(moduleId, seriesId),
     favorites.isHearted(moduleId, seriesId),
+    loadNsfwVisible(driver),
   ]);
 
   return {
@@ -84,6 +89,7 @@ export async function loadSeries(
     readChapterIds: read,
     preferredReleaseId: pref?.preferredGroup ?? null,
     favorite,
+    nsfwVisible,
   };
 }
 

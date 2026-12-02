@@ -1,7 +1,7 @@
 import FocusPressable from "./FocusPressable";
 import { Text, View } from "react-native";
 import { Check, Eye, EyeOff } from "../icons";
-import { spacing, touchTarget, typography, activeColors } from "@ryuunest/ui-tokens";
+import { spacing, touchTarget, typography, activeColors, iconSize } from "@ryuunest/ui-tokens";
 
 import { t } from "../i18n";
 import { type ChapterState, chapterRowColors, chapterRowStyle } from "./chapterRowStyles";
@@ -58,7 +58,7 @@ export default function ChapterRow({
         </View>
         {read ? (
           <View accessible accessibilityLabel={t("series.state.completed")}>
-            <Check size={20} color={colors.positive} />
+            <Check size={iconSize.lg} color={colors.positive} />
           </View>
         ) : null}
       </View>
@@ -75,7 +75,7 @@ export default function ChapterRow({
         onPress={() => onToggleRead(!read)}
         style={styles.toggle}
       >
-        <ToggleIcon size={20} color={colors.textSecondary} />
+        <ToggleIcon size={iconSize.lg} color={colors.textSecondary} />
       </FocusPressable>
     </View>
   );

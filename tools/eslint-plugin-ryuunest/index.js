@@ -106,7 +106,8 @@ const noDesignLiterals = {
       description:
         "Prohíbe colores y medidas literales en la interfaz: todo sale de @ryuunest/ui-tokens (SPEC §11.11).",
     },
-    schema: [],
+    // `jsxSize`: marca también `size={N}` (F74); solo apps/mobile lo activa (la web tiene tamaños propios pendientes).
+    schema: [{ type: "object", properties: { jsxSize: { type: "boolean" } }, additionalProperties: false }],
     messages: {
       color:
         "Color literal «{{value}}»: usa un token de @ryuunest/ui-tokens (SPEC §11.11, DESIGN_RULES V2).",
@@ -115,7 +116,22 @@ const noDesignLiterals = {
     },
   },
   create(context) {
+    const jsxSize = context.options[0]?.jsxSize === true;
     return {
+      // F74: `size={20}` en un icono (o cualquier componente) es una medida literal.
+      JSXAttribute(node) {
+        const value = node.value?.type === "JSXExpressionContainer" ? node.value.expression : null;
+        if (
+          jsxSize &&
+          node.name.type === "JSXIdentifier" &&
+          node.name.name === "size" &&
+          value?.type === "Literal" &&
+          typeof value.value === "number" &&
+          !ALLOWED_NUMBERS.has(value.value)
+        ) {
+          context.report({ node: value, messageId: "measure", data: { key: "size", value: String(value.value) } });
+        }
+      },
       Property(node) {
         const name = keyName(node);
         if (name === null) return;

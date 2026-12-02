@@ -1,7 +1,7 @@
 import FocusPressable from "./FocusPressable";
 import { useState } from "react";
 import { Modal, ScrollView, Text, View } from "react-native";
-import { activeColors, spacing, withAlpha } from "@ryuunest/ui-tokens";
+import { activeColors, spacing, withAlpha, iconSize } from "@ryuunest/ui-tokens";
 
 import { Check, ChevronDown, Layers } from "../icons";
 import { t } from "../i18n";
@@ -49,7 +49,7 @@ export default function ModulePicker({ modules, selectedId, onSelect }: ModulePi
         variant="secondary"
         label={selected?.name ?? ""}
         icon={<Layers size={spacing.md} color={colors.accent} />}
-        trailingIcon={<ChevronDown size={16} color={colors.textSecondary} />}
+        trailingIcon={<ChevronDown size={iconSize.md} color={colors.textSecondary} />}
         accessibilityLabel={t("discover.selector.open")}
         onPress={() => setOpen(true)}
       />

@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 // expo-image: el Image de react-native no envía `source.headers` en Android (F35).
 import { Image } from "expo-image";
 import { ScrollView, Text, TextInput, View } from "react-native";
-import { activeColors, radii, spacing, touchTarget, typography } from "@ryuunest/ui-tokens";
+import { activeColors, iconSize, nsfwCoverBlurRadius, radii, spacing, touchTarget, typography } from "@ryuunest/ui-tokens";
 
 import Badge from "../../components/Badge";
 import Button from "../../components/Button";
@@ -23,7 +23,7 @@ import {
   preferredRelease,
   type SeriesViewData,
 } from "./seriesFixtures";
-import { canChooseRelease, releaseLabel } from "./seriesLogic";
+import { blursSeriesCover, canChooseRelease, releaseLabel } from "./seriesLogic";
 import FocusPressable from "../../components/FocusPressable";
 import { themedStyles } from "../../components/themedStyles";
 import { chapterRowTitle } from "../reader/readerChapterLabel";
@@ -59,6 +59,8 @@ function stateLabel(state: "unread" | "in-progress" | "completed"): string {
 export interface SeriesScreenProps {
   data: SeriesViewData;
   favorite?: boolean;
+  /** Ajuste global NSFW (RF-36): apagado difumina la portada de una serie NSFW. */
+  nsfwVisible?: boolean;
   onBack?: () => void;
   onContinue?: () => void;
   onFavoriteToggle?: () => void;
@@ -73,6 +75,7 @@ export interface SeriesScreenProps {
 export default function SeriesScreen({
   data,
   favorite = false,
+  nsfwVisible = false,
   onBack,
   onContinue,
   onFavoriteToggle,
@@ -115,6 +118,7 @@ export default function SeriesScreen({
           <Image
             source={data.coverSource ?? { uri: details.cover.url, headers: details.cover.headers }}
             style={styles.cover}
+            blurRadius={blursSeriesCover(details, nsfwVisible) ? nsfwCoverBlurRadius : 0}
           />
         ) : null}
         <View style={styles.heroText}>
@@ -177,7 +181,7 @@ export default function SeriesScreen({
           accessibilityLabel={favorite ? t("series.favorited") : t("series.favorite")}
         >
           <Heart
-            size={20}
+            size={iconSize.lg}
             color={favorite ? colors.progress : colors.textPrimary}
             fill={favorite ? colors.progress : "transparent"}
           />
@@ -192,7 +196,7 @@ export default function SeriesScreen({
           accessibilityRole="button"
           accessibilityLabel={t("series.save")}
         >
-          <Folder size={20} color={colors.accent} />
+          <Folder size={iconSize.lg} color={colors.accent} />
           <Text style={styles.actionLabel}>{t("series.save")}</Text>
         </FocusPressable>
       </View>
@@ -202,7 +206,7 @@ export default function SeriesScreen({
         <Text style={styles.count}>{details.chapters.length}</Text>
       </View>
       <View style={styles.searchRow}>
-        <Search size={20} color={colors.textSecondary} />
+        <Search size={iconSize.lg} color={colors.textSecondary} />
         <TextInput
           value={query}
           onChangeText={setQuery}
@@ -218,7 +222,7 @@ export default function SeriesScreen({
           accessibilityLabel={t("series.sort")}
         >
           <ChevronDown
-            size={20}
+            size={iconSize.lg}
             color={colors.textSecondary}
             style={{ transform: [{ rotate: descending ? "0deg" : "180deg" }] }}
           />
@@ -250,7 +254,7 @@ export default function SeriesScreen({
                   accessibilityLabel={t("series.release.sheet.title")}
                 >
                   <Text style={styles.releaseText}>{releaseLabel(release)}</Text>
-                  <ChevronDown size={14} color={colors.accent} />
+                  <ChevronDown size={iconSize.sm} color={colors.accent} />
                 </FocusPressable>
               ) : release?.group ? (
                 <View style={styles.release}>

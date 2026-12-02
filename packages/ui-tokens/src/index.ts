@@ -13,6 +13,7 @@ export { spacing, type SpacingToken } from "./spacing";
 export { markers, type MarkerToken } from "./markers";
 export { radii, type RadiusToken } from "./radii";
 export { nsfwCoverBlurRadius } from "./blur";
+export { iconSize, type IconSizeToken } from "./iconSize";
 export {
   breakpoints,
   contentMaxWidth,

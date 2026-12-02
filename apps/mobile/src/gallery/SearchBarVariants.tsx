@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Text, View } from "react-native";
-import { activeColors, radii, spacing, touchTarget, typography } from "@ryuunest/ui-tokens";
+import { activeColors, radii, spacing, touchTarget, typography, iconSize } from "@ryuunest/ui-tokens";
 
 import FocusPressable from "../components/FocusPressable";
 import ModulePicker from "../components/ModulePicker";
@@ -70,12 +70,12 @@ function VariantA() {
         </View>
         {draft.showFilters ? (
           <IconButton
-            icon={<SlidersHorizontal size={20} color={colors.textSecondary} />}
+            icon={<SlidersHorizontal size={iconSize.lg} color={colors.textSecondary} />}
             label={t("discover.filter.button")}
           />
         ) : null}
         <IconButton
-          icon={<Search size={20} color={colors.textPrimary} />}
+          icon={<Search size={iconSize.lg} color={colors.textPrimary} />}
           label={t("discover.search.submit")}
         />
       </View>
@@ -100,13 +100,13 @@ function VariantB() {
           />
         </View>
         <IconButton
-          icon={<Search size={20} color={colors.textPrimary} />}
+          icon={<Search size={iconSize.lg} color={colors.textPrimary} />}
           label={t("discover.search.submit")}
         />
       </View>
       {draft.showFilters ? (
         <FocusPressable accessibilityRole="button" style={styles.chip}>
-          <SlidersHorizontal size={16} color={colors.textSecondary} />
+          <SlidersHorizontal size={iconSize.md} color={colors.textSecondary} />
           <Text style={styles.chipLabel}>{t("discover.filter.button")}</Text>
         </FocusPressable>
       ) : null}
@@ -127,11 +127,11 @@ function VariantC() {
             onChangeText={draft.setText}
             onFocus={() => draft.setFocused(true)}
             onBlur={() => draft.setFocused(false)}
-            leadingIcon={<Search size={20} color={colors.textSecondary} />}
+            leadingIcon={<Search size={iconSize.lg} color={colors.textSecondary} />}
           />
         </View>
         <IconButton
-          icon={<Search size={20} color={colors.textPrimary} />}
+          icon={<Search size={iconSize.lg} color={colors.textPrimary} />}
           label={t("discover.search.submit")}
         />
       </View>
@@ -139,7 +139,7 @@ function VariantC() {
         <ModulePicker modules={MODULES} selectedId="a" onSelect={() => undefined} />
         {draft.showFilters ? (
           <IconButton
-            icon={<SlidersHorizontal size={20} color={colors.textSecondary} />}
+            icon={<SlidersHorizontal size={iconSize.lg} color={colors.textSecondary} />}
             label={t("discover.filter.button")}
           />
         ) : null}

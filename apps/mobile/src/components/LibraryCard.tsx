@@ -90,119 +90,121 @@ export default function LibraryCard({
   const hasProgress = progress > 0;
 
   return (
-    <FocusPressable
-      accessibilityRole="button"
-      accessibilityLabel={
-        nsfw
-          ? `${accessibilityLabel ?? title}, ${t("library.nsfw.a11y")}`
-          : (accessibilityLabel ?? title)
-      }
-      onPress={onPress}
-      onLongPress={onLongPress}
-      onFocus={() => setCardFocused(true)}
-      onBlur={() => setCardFocused(false)}
-      style={styles.container}
-    >
-      <View
-        style={[
-          styles.coverWrap,
-          {
-            aspectRatio: cardStyle.aspectRatio,
-            borderRadius: cardStyle.borderRadius,
-            borderWidth: cardStyle.borderWidth,
-            borderColor: cardStyle.borderColor,
-            backgroundColor: cardStyle.backgroundColor,
-          },
-        ]}
+    // El menú es hermano de la tarjeta, no hijo: en web un botón dentro de otro es HTML inválido.
+    <View style={styles.container}>
+      <FocusPressable
+        accessibilityRole="button"
+        accessibilityLabel={
+          nsfw
+            ? `${accessibilityLabel ?? title}, ${t("library.nsfw.a11y")}`
+            : (accessibilityLabel ?? title)
+        }
+        onPress={onPress}
+        onLongPress={onLongPress}
+        onFocus={() => setCardFocused(true)}
+        onBlur={() => setCardFocused(false)}
       >
-        {cover ? (
-          <Image
-            source={cover}
-            // #182: en listas recicladas, la celda no muestra la portada anterior mientras carga.
-            recyclingKey={coverKey(cover)}
-            style={styles.cover}
-            blurRadius={blurCover ? nsfwCoverBlurRadius : 0}
-            onError={onCoverError ? (event) => onCoverError(event.error) : undefined}
-          />
-        ) : null}
-        {kind ? (
-          <View
-            style={[
-              styles.badgeWrap,
-              {
-                top: badgeStyle.top,
-                left: badgeStyle.left,
-                height: badgeStyle.height,
-                borderRadius: badgeStyle.borderRadius,
-                backgroundColor: badgeStyle.backgroundColor,
-              },
-            ]}
-          >
-            <Badge label={kind} />
-          </View>
-        ) : null}
-        {nsfw ? (
-          <View
-            testID="library-card-nsfw"
-            style={[
-              styles.badgeWrap,
-              {
-                top: nsfwBadgeStyle.top,
-                left: nsfwBadgeStyle.left,
-                height: nsfwBadgeStyle.height,
-                borderRadius: nsfwBadgeStyle.borderRadius,
-                backgroundColor: nsfwBadgeStyle.backgroundColor,
-              },
-            ]}
-          >
-            <Badge label={t("library.nsfw.badge")} />
-          </View>
-        ) : null}
-        {hasProgress ? (
-          <View style={styles.progressTrack}>
-            <View style={libraryCardProgressStyle(progress)} />
-          </View>
-        ) : null}
-        {onMenuPress !== undefined ? (
-          <FocusPressable
-            accessibilityRole="button"
-            accessibilityLabel={menuLabel}
-            onPress={onMenuPress}
-            onFocus={() => setMenuFocused(true)}
-            onBlur={() => setMenuFocused(false)}
-            hitSlop={menuStyle.hitSlop}
-            // Invisible y sin tacto hasta recibir el foco: el táctil usa la pulsación larga.
-            pointerEvents={menuVisible ? "auto" : "none"}
-            style={[
-              styles.menu,
-              {
-                width: menuStyle.size,
-                height: menuStyle.size,
-                borderRadius: menuStyle.size / 2,
-                backgroundColor: menuStyle.backgroundColor,
-                opacity: menuVisible ? 1 : 0,
-              },
-            ]}
-          >
-            <MoreVertical size={menuStyle.iconSize} color={menuStyle.iconColor} />
-          </FocusPressable>
-        ) : null}
-      </View>
-      <Text
-        style={[styles.title, { ...textStyle(titleStyle), color: titleStyle.color }]}
-        numberOfLines={LIBRARY_CARD_TITLE_LINES}
-      >
-        {title}
-      </Text>
-      {meta ? (
-        <Text
-          style={[styles.meta, { ...textStyle(metaStyle), color: metaStyle.color }]}
-          numberOfLines={metaStyle.numberOfLines}
+        <View
+          style={[
+            styles.coverWrap,
+            {
+              aspectRatio: cardStyle.aspectRatio,
+              borderRadius: cardStyle.borderRadius,
+              borderWidth: cardStyle.borderWidth,
+              borderColor: cardStyle.borderColor,
+              backgroundColor: cardStyle.backgroundColor,
+            },
+          ]}
         >
-          {meta}
+          {cover ? (
+            <Image
+              source={cover}
+              // #182: en listas recicladas, la celda no muestra la portada anterior mientras carga.
+              recyclingKey={coverKey(cover)}
+              style={styles.cover}
+              blurRadius={blurCover ? nsfwCoverBlurRadius : 0}
+              onError={onCoverError ? (event) => onCoverError(event.error) : undefined}
+            />
+          ) : null}
+          {kind ? (
+            <View
+              style={[
+                styles.badgeWrap,
+                {
+                  top: badgeStyle.top,
+                  left: badgeStyle.left,
+                  height: badgeStyle.height,
+                  borderRadius: badgeStyle.borderRadius,
+                  backgroundColor: badgeStyle.backgroundColor,
+                },
+              ]}
+            >
+              <Badge label={kind} />
+            </View>
+          ) : null}
+          {nsfw ? (
+            <View
+              testID="library-card-nsfw"
+              style={[
+                styles.badgeWrap,
+                {
+                  top: nsfwBadgeStyle.top,
+                  left: nsfwBadgeStyle.left,
+                  height: nsfwBadgeStyle.height,
+                  borderRadius: nsfwBadgeStyle.borderRadius,
+                  backgroundColor: nsfwBadgeStyle.backgroundColor,
+                },
+              ]}
+            >
+              <Badge label={t("library.nsfw.badge")} />
+            </View>
+          ) : null}
+          {hasProgress ? (
+            <View style={styles.progressTrack}>
+              <View style={libraryCardProgressStyle(progress)} />
+            </View>
+          ) : null}
+        </View>
+        <Text
+          style={[styles.title, { ...textStyle(titleStyle), color: titleStyle.color }]}
+          numberOfLines={LIBRARY_CARD_TITLE_LINES}
+        >
+          {title}
         </Text>
+        {meta ? (
+          <Text
+            style={[styles.meta, { ...textStyle(metaStyle), color: metaStyle.color }]}
+            numberOfLines={metaStyle.numberOfLines}
+          >
+            {meta}
+          </Text>
+        ) : null}
+      </FocusPressable>
+      {onMenuPress !== undefined ? (
+        <FocusPressable
+          accessibilityRole="button"
+          accessibilityLabel={menuLabel}
+          onPress={onMenuPress}
+          onFocus={() => setMenuFocused(true)}
+          onBlur={() => setMenuFocused(false)}
+          hitSlop={menuStyle.hitSlop}
+          // Invisible y sin tacto hasta recibir el foco: el táctil usa la pulsación larga.
+          pointerEvents={menuVisible ? "auto" : "none"}
+          style={[
+            styles.menu,
+            {
+              width: menuStyle.size,
+              height: menuStyle.size,
+              borderRadius: menuStyle.size / 2,
+              backgroundColor: menuStyle.backgroundColor,
+              opacity: menuVisible ? 1 : 0,
+            },
+          ]}
+        >
+          <MoreVertical size={menuStyle.iconSize} color={menuStyle.iconColor} />
+        </FocusPressable>
       ) : null}
-    </FocusPressable>
+    </View>
   );
 }
 
