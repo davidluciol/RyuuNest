@@ -24,6 +24,7 @@ import {
   type SaveFolderState,
 } from "../../../screens/series/saveFolder";
 import { useSeriesData } from "../../../screens/series/useSeriesData";
+import { useSettingsPreferences } from "../../../screens/settings/useSettingsData";
 import { themedStyles } from "../../../components/themedStyles";
 
 /**
@@ -43,6 +44,7 @@ export default function SeriesRoute() {
 function SeriesRouteContent() {
   const { moduleId, seriesId } = useLocalSearchParams<{ moduleId: string; seriesId: string }>();
   const { view, retry } = useSeriesData(moduleId, seriesId);
+  const settings = useSettingsPreferences();
   const [favorite, setFavorite] = useState(false);
   const [saveState, setSaveState] = useState<SaveFolderState | null>(null);
   const [saveOpen, setSaveOpen] = useState(false);
@@ -180,6 +182,7 @@ function SeriesRouteContent() {
       <SeriesScreen
         data={data}
         favorite={favorite}
+        nsfwVisible={settings.nsfwVisible}
         onBack={() => router.back()}
         onContinue={() => {
           const target =
