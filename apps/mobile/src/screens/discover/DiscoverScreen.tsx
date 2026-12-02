@@ -8,6 +8,7 @@ import {
   spacing,
   touchTarget,
   typography,
+  iconSize,
 } from "@ryuunest/ui-tokens";
 
 import Button from "../../components/Button";
@@ -331,7 +332,7 @@ function DiscoverReady({
                   testID="discover-filters-button"
                 >
                   <SlidersHorizontal
-                    size={20}
+                    size={iconSize.lg}
                     color={activeCount > 0 ? colors.accent : colors.textSecondary}
                   />
                   {/* F87: contador de activos visible junto al icono. */}
@@ -348,7 +349,7 @@ function DiscoverReady({
                 onPress={() => onSearch?.(draft.trim())}
                 style={styles.searchButton}
               >
-                <Search size={20} color={colors.textPrimary} />
+                <Search size={iconSize.lg} color={colors.textPrimary} />
               </FocusPressable>
             </View>
             <TagFilterSheet
