@@ -32,6 +32,8 @@ export interface RecentCardProps {
   accessibilityLabel?: string;
   /** RF-36: portada difuminada (obra NSFW con el interruptor apagado). */
   blurCover?: boolean;
+  /** #212: ancho del carrusel (con avance parcial); por defecto el fijo de la tarjeta. */
+  width?: number;
   onPress?: () => void;
 }
 
@@ -43,6 +45,7 @@ export default function RecentCard({
   progress = 0,
   accessibilityLabel,
   blurCover = false,
+  width,
   onPress,
 }: RecentCardProps) {
   const colors = recentCardColors();
@@ -55,7 +58,7 @@ export default function RecentCard({
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? title}
       onPress={onPress}
-      style={[styles.container, { width: shape.width }]}
+      style={[styles.container, { width: width ?? shape.width }]}
     >
       <View
         style={[
