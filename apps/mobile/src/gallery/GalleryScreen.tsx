@@ -31,6 +31,8 @@ import Header from "../components/Header";
 import LoadingState from "../components/LoadingState";
 import ReaderPagePlaceholder from "../screens/reader/ReaderPagePlaceholder";
 import RecentCard from "../components/RecentCard";
+import { carouselCardWidth } from "../components/cardCapacity";
+import { RECENT_CARD_WIDTH } from "../components/recentCardStyles";
 import ListScreen from "../screens/list/ListScreen";
 import SectionHeader from "../components/SectionHeader";
 import SettingsRow from "../components/SettingsRow";
@@ -513,6 +515,24 @@ export default function GalleryScreen() {
           />
           <RecentCard kind={t("kind.manga")} title="Guardián del nido sin progreso" />
         </View>
+
+        <Text style={styles.groupLabel}>{t("gallery.component.recentCarousel")}</Text>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: screen.gap }}>
+          {SAMPLE_HOME_DATA.recent.concat(SAMPLE_HOME_DATA.recent).map((item, index) => (
+            <RecentCard
+              key={`${item.seriesId}-${index}`}
+              kind={item.kind ?? undefined}
+              title={item.title}
+              chapter={item.chapterLabel}
+              width={carouselCardWidth({
+                available: width - 2 * screen.margin,
+                gap: screen.gap,
+                minCardWidth: RECENT_CARD_WIDTH,
+                itemCount: SAMPLE_HOME_DATA.recent.length * 2,
+              })}
+            />
+          ))}
+        </ScrollView>
 
         <Text style={styles.groupLabel}>{t("gallery.component.listScreen")}</Text>
         <View style={styles.shellPreview}>

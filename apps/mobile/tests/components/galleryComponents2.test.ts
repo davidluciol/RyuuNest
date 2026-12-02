@@ -33,6 +33,7 @@ describe("galería con componentes base 2 (F07)", () => {
       "gallery.component.sectionHeader",
       "gallery.component.continueCard",
       "gallery.component.recentCard",
+      "gallery.component.recentCarousel",
       "gallery.component.folderCard",
       "gallery.component.homeScreen",
       "gallery.component.libraryCard",
