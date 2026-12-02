@@ -15,7 +15,7 @@ PR #213–#217 y #219 fusionados (#207–#211, v1.1.0); #220 (insignia «18+» s
 1. 🧍 La pasada única de «📱 Verificación general con Expo Go» (todas las comprobaciones en el teléfono están ahí, no repartidas).
 2. 🧍 Aceptación escrita de Sweetkllrvane (desbloquea APK, release y OTA).
 3. #212: hecho en Guarida (hook `cardCapacity`); faltan indicador de desplazamiento, otros carruseles y la galería.
-4. Código pendiente: web (#211: carpetas en Inicio, NSFW en Tesoros, desenfoque RF-36), E2E rotos, ilustraciones (F70/F71), iconos (F74), cookies, #212.
+4. Código pendiente: web (#211: carpetas en Inicio, NSFW en Tesoros, desenfoque RF-36), ilustraciones (F70/F71), iconos (F74), cookies, #212.
 
 ## Cómo está organizado (Regla 15 de `AGENTS.md`)
 
