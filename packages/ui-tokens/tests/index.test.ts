@@ -33,6 +33,7 @@ describe("superficie pública de @ryuunest/ui-tokens", () => {
         "getTheme",
         "getThemeVersion",
         "hexToRgb",
+        "iconSize",
         "layoutForWidth",
         "markers",
         "nsfwCoverBlurRadius",

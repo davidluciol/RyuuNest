@@ -1,7 +1,7 @@
 import FocusPressable from "./FocusPressable";
 import { useState } from "react";
 import { Text, View } from "react-native";
-import { activeColors, spacing, touchTarget } from "@ryuunest/ui-tokens";
+import { activeColors, spacing, touchTarget, iconSize } from "@ryuunest/ui-tokens";
 
 import CodeChip from "./CodeChip";
 import { t } from "../i18n";
@@ -104,9 +104,9 @@ export default function ErrorBanner({
           >
             <Text style={[styles.actionText, { color: accent }]}>{detailLabel}</Text>
             {expanded ? (
-              <ChevronUp size={16} color={accent} />
+              <ChevronUp size={iconSize.md} color={accent} />
             ) : (
-              <ChevronDown size={16} color={accent} />
+              <ChevronDown size={iconSize.md} color={accent} />
             )}
           </FocusPressable>
         ) : null}

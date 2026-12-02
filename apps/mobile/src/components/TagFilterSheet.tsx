@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Text, View } from "react-native";
-import { activeColors, spacing, touchTarget, typography } from "@ryuunest/ui-tokens";
+import { activeColors, spacing, touchTarget, typography, iconSize } from "@ryuunest/ui-tokens";
 
 import { t } from "../i18n";
 import { Check, ChevronDown, ChevronUp } from "../icons";
@@ -88,7 +88,7 @@ export default function TagFilterSheet({
             >
               <Text style={styles.label}>{group.label}</Text>
               {active > 0 ? <Text style={styles.count}>{active}</Text> : null}
-              <Chevron size={20} color={colors.textSecondary} />
+              <Chevron size={iconSize.lg} color={colors.textSecondary} />
             </FocusPressable>
             {expanded ? (
               <View testID={`tag-filter-group-${group.id}`}>
@@ -112,7 +112,7 @@ export default function TagFilterSheet({
                           styles.box,
                         ]}
                       >
-                        {checked ? <Check size={14} color={colors.bg} strokeWidth={3} /> : null}
+                        {checked ? <Check size={iconSize.sm} color={colors.bg} strokeWidth={3} /> : null}
                       </View>
                       <Text style={styles.option}>{option.label}</Text>
                     </FocusPressable>

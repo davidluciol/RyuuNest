@@ -13,6 +13,7 @@ import TextField from "../../components/TextField";
 import { Heart, HeartOff } from "../../icons";
 import { readerPath } from "../../routes";
 import { useServices } from "../../services/ServicesContext";
+import { blursSeriesCover } from "@ryuunest/mobile-src/screens/series/seriesLogic";
 import "./series.css";
 import {
   chapterStateOf,
@@ -133,7 +134,9 @@ function SeriesReady({
     <div className="series-content">
       <header className="series-header">
         {details.cover !== undefined && (
-          <img className="series-cover" src={details.cover.url} alt="" />
+          <div className={blursSeriesCover(details, data.nsfwVisible) ? "series-cover series-cover-blur" : "series-cover"}>
+            <img src={details.cover.url} alt="" />
+          </div>
         )}
         <div className="series-header-main">
           <h1 className="t-headline-md">{details.title}</h1>

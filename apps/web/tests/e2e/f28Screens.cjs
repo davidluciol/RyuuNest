@@ -89,6 +89,8 @@ export default function create(host) {
       const s = SERIES.find((x) => x.id === id) ?? SERIES[0];
       return {
         id: s.id, title: s.title, genres: ["Aventura", "Fantasía"], status: "ongoing",
+        // s-3 es NSFW y trae portada (GIF 1×1 en datos) para comprobar el difuminado de la ficha (RF-36).
+        ...(s.id === "s-3" ? { nsfw: true, cover: { url: "data:image/gif;base64,R0lGODlhAQABAAAAACw=" } } : {}),
         altTitles: [], extra: {},
         chapters: [3, 2, 1].map((n) => ({
           id: "ch-" + n, title: "Cap. " + n, number: n,
@@ -544,6 +546,15 @@ async function installDemo(page) {
       assert.match(await blurred.evaluate((el) => getComputedStyle(el).filter), /blur\(/, "portada NSFW difuminada");
       assert.equal(await page.getByTestId("library-card-s-2").locator("img").count(), 0, "las demás sin imagen que difuminar");
       await snap(page, W.library, "library");
+
+      // RF-36: la ficha de la obra NSFW también difumina su portada.
+      await page.getByTestId("library-card-s-3").click();
+      await page.getByTestId("screen-series").waitFor({ state: "visible" });
+      const coverImg = page.locator(".series-cover img");
+      await coverImg.waitFor({ state: "attached" });
+      assert.match(await coverImg.evaluate((el) => getComputedStyle(el).filter), /blur\(/, "ficha NSFW difuminada");
+      await page.goBack();
+      await page.getByTestId("library-grid").waitFor({ state: "visible" });
 
       await page.getByTestId("destination-settings").click();
       await page.getByTestId("screen-settings").waitFor({ state: "visible" });

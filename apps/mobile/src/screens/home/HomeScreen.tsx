@@ -2,8 +2,9 @@ import { useWindowDimensions, ScrollView, View } from "react-native";
 import { Flame, History, Gem } from "../../icons";
 import { activeColors, gridMaxWidth, layoutForWidth, spacing } from "@ryuunest/ui-tokens";
 
-import { cardCapacity, cardWidth } from "../../components/cardCapacity";
+import { cardCapacity, cardWidth, carouselCardWidth } from "../../components/cardCapacity";
 import { FOLDER_CARD_MIN_WIDTH } from "../../components/folderCardStyles";
+import { RECENT_CARD_WIDTH } from "../../components/recentCardStyles";
 
 import { contentColumnStyle } from "../../components/cardStyles";
 import ContinueCard from "../../components/ContinueCard";
@@ -63,6 +64,13 @@ export default function HomeScreen({
     minCardWidth: FOLDER_CARD_MIN_WIDTH,
   });
   const folderWidth = cardWidth(folderAvailable, layout.gap, folderColumns);
+  // #212: en «Recientes» la siguiente tarjeta asoma a medias si hay más de las que caben.
+  const recentWidth = carouselCardWidth({
+    available: folderAvailable,
+    gap: layout.gap,
+    minCardWidth: RECENT_CARD_WIDTH,
+    itemCount: data.recent.length,
+  });
 
   // #211: las dos secciones de lectura salen siempre; una sola acción en toda la pantalla.
   const emptyAction = {
@@ -141,6 +149,7 @@ export default function HomeScreen({
                 chapter={item.chapterLabel}
                 progress={item.pageTotal > 0 ? item.pageIndex / item.pageTotal : 0}
                 blurCover={item.blurCover === true}
+                width={recentWidth}
                 onPress={() => onRecentPress?.(item)}
               />
             ))}
