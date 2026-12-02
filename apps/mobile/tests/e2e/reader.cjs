@@ -181,7 +181,8 @@ async function swipe(page, fromFx, toFx) {
       // 5. El selector de capítulo salta a otro capítulo, conservando el modo de la serie.
       await showBars(page);
       await page.getByRole("button", { name: "Seleccionar capítulo" }).click();
-      await page.getByText("Capítulo 3: Capítulo 3").click();
+      // La fila no repite la numeración del módulo («Capítulo 3», no «Capítulo 3: Capítulo 3»).
+      await page.getByText("Capítulo 3", { exact: true }).click();
       await page.getByText("Pág. 1 / 2").waitFor({ state: "visible" });
       await page.getByTestId("reader-paged").waitFor({ state: "visible" });
 
@@ -242,10 +243,12 @@ async function swipe(page, fromFx, toFx) {
       await page.getByText("Pág. 3 / 4").waitFor({ state: "visible" });
       await page.getByTestId("reader-page-0").waitFor({ state: "visible" });
       await page.getByTestId("reader-page-2").waitFor({ state: "visible" });
-      await page.getByRole("button", { name: "Ver detalle" }).click();
+      // `reader-canvas` va con aria-disabled en vertical (el toque lo gestiona la lista): Playwright lo
+      // hereda y marca el botón como deshabilitado aunque se pulse bien, así que se fuerza el clic real.
+      await page.getByRole("button", { name: "Ver detalle" }).click({ force: true });
       await page.getByText(/dragon-de-ceniza-ch-2-r-oficial-2\.svg/).first().waitFor({ state: "visible" });
       await page.unroute("**/*page-2*.svg*");
-      await page.getByRole("button", { name: "Reintentar" }).click();
+      await page.getByRole("button", { name: "Reintentar" }).click({ force: true });
       await page.getByTestId("reader-page-1").waitFor({ state: "visible" });
       await page.getByText("No se pudo cargar la página 2").waitFor({ state: "detached" });
       breakingImage = false;
