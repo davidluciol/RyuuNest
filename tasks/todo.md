@@ -80,7 +80,9 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 ### T45 Hitomi.la: buscador limitado `[BE/Ops · Intermedia · N3]` 🧍
 
 - [x] Decidido (P-202): ambas. Pista `searchHint` en el buscador y búsqueda por el índice B-tree (título y varias palabras, cruzada con el idioma), Models issue #31
-- [ ] Coste de listas: una petición a `galleries/<id>.js` por tarjeta (24 por página); valorar `galleryblock` o tarjetas perezosas
+- [x] Coste de listas (2026-12-01, Models #38, hitomi 0.2.2): `galleryblock` da 404 y un `Range` corto no sirve (`files` va antes del título); se cachea por instancia (galerías y `gg.js`) para no repetir en «Ver todas», al volver y al abrir la ficha
+- [ ] Tarjetas perezosas (una petición por tarjeta visible) exigirían cambiar el contrato con la app: decidir si merece la pena; la primera carga de una página nueva sigue siendo 24 peticiones
+- [ ] 🧍 Medir en el POCO con hitomi 0.2.2 (cuando se fusione Models #38): segunda vista de la misma lista sin tráfico de galerías
 - [x] 🧍 Comprobado en el POCO (2026-11-28, hitomi 0.2.1 + OTA): «ceniza» → «Hai no Yuki | Nieve Color Ceniza» en 1,6 s y ~300 KB por Wi-Fi; «sensei maid» → resultados en ~10 s y ~2,1 MB, portadas incluidas. Sin `Range` se bajaría el índice entero (cientos de MB), así que el adaptador lo respeta. La ficha y el lector abren
 - [ ] 416 (página fuera de rango en listas `.nozomi`) sin probar a mano: lo cubren las pruebas del módulo
 
