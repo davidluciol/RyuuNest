@@ -81,7 +81,11 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 - [x] Decidido (P-202): ambas. Pista `searchHint` en el buscador y búsqueda por el índice B-tree (título y varias palabras, cruzada con el idioma), Models issue #31
 - [x] Coste de listas (2026-12-01, Models #38, hitomi 0.2.2): `galleryblock` da 404 y un `Range` corto no sirve (`files` va antes del título); se cachea por instancia (galerías y `gg.js`) para no repetir en «Ver todas», al volver y al abrir la ficha
-- [ ] Tarjetas perezosas (una petición por tarjeta visible) exigirían cambiar el contrato con la app: decidir si merece la pena; la primera carga de una página nueva sigue siendo 24 peticiones
+- [x] Decidido (humano, 2026-12-01): tarjetas perezosas, «tarjeta mínima + completar al ver». Borrador del contrato en SPEC §6.3 (PROPUESTA); falta su aprobación
+- [ ] Núcleo: `pending` y `summaries?` en `types.ts`, `guardApi` y pruebas del contrato (rojo primero)
+- [ ] Móvil y web: esqueleto de altura fija, lotes de 6 solo de lo visible, caché por `(moduleId, id)`, reintento; galería, Playwright 426/1440 y POCO (midiendo con `[host-timing]`)
+- [ ] Models: hitomi 0.3.0 (`list`/`latest`/`popular`/`search` devuelven ids; `summaries` completa), `minAppVersion` 1.2.0; meta: ~5 peticiones en la primera carga de Aventuras (hoy 77)
+- [ ] Versión de la app 1.2.0 al cerrar
 - [ ] 🧍 Medir en el POCO con hitomi 0.2.2 (cuando se fusione Models #38): segunda vista de la misma lista sin tráfico de galerías
 - [x] 🧍 Comprobado en el POCO (2026-11-28, hitomi 0.2.1 + OTA): «ceniza» → «Hai no Yuki | Nieve Color Ceniza» en 1,6 s y ~300 KB por Wi-Fi; «sensei maid» → resultados en ~10 s y ~2,1 MB, portadas incluidas. Sin `Range` se bajaría el índice entero (cientos de MB), así que el adaptador lo respeta. La ficha y el lector abren
 - [ ] 416 (página fuera de rango en listas `.nozomi`) sin probar a mano: lo cubren las pruebas del módulo

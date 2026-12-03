@@ -284,6 +284,7 @@ export interface SeriesSummary {
   nsfw?: boolean;
   badges?: string[];     // etiquetas cortas ("Seinen", "★ 8.1")
   hint?: string;         // texto secundario ("hace 2 h · Grupo X")
+  pending?: boolean;     // PROPUESTA (carga perezosa): tarjeta incompleta, solo `id`; ver §6.3
 }
 
 export interface Release { id: string; group?: string; publishedAt?: string /* ISO */ }
@@ -323,12 +324,22 @@ export interface ModuleApi {
   home?(): Promise<{ sections: HomeSection[] }>; // HomeSection = Page<SeriesSummary> + { id, title, kind? }
   list?(sectionId: string, page: number): Promise<Page<SeriesSummary>>;
   filters?(): Promise<SearchFilter[]>; // { id, label, type: "text"|"select"|"multi"|"tags", options? }
+  // Carga perezosa (PROPUESTA, opcional y aditivo):
+  summaries?(ids: string[]): Promise<SeriesSummary[]>; // completa tarjetas `pending` en lote
 }
 type SearchFilterValues = Record<string, string | string[]>; // { [filterId]: valor }
 ```
 `page` empieza en **1**. `hasNext` puede ser una **estimación** válida: la app no debe asumir que `hasNext: true` garantiza una página siguiente no vacía. `search(query, page)` sigue siendo válida; el tercer parámetro `filters` es opcional (T43).
 
 **Contrato dinámico (T43).** `home()`, `list(sectionId, page)` y `filters()` dejan que cada módulo describa las secciones y el buscador de **su** sitio (formato del repo `RyuuNest-Models`, `AGENTS.md` §7). El núcleo los pasa y valida su forma mínima (`guardApi`: secciones con `id` y `title`; filtros con `id`, `label` y `type` de texto; un `type` o un `kind` nuevos no rompen nada). Llegan con la app **0.2.0**: un módulo que los declare debería declarar `"minAppVersion": "0.2.0"` (una app anterior rechaza su manifest). **La app aún no los usa en ninguna pantalla:** eso es otra tarea (UI).
+
+**Carga perezosa de tarjetas (PROPUESTA, pendiente de aprobación; Hitomi).** Hay sitios donde el listado solo da ids y cada tarjeta cuesta una petición (Hitomi: 24 por página, unas 77 en la primera carga de Aventuras). Contrato aditivo, sin capability nueva (se detecta por la función):
+- Una lista (`popular`, `latest`, `search`, `home`, `list`) puede devolver tarjetas **incompletas**: `{ id, title: id, pending: true }` (`title` es el id como texto provisional, para que una app que ignora `pending` siga funcionando).
+- `summaries(ids)` recibe ids de tarjetas `pending` y devuelve las tarjetas completas que pudo (mismo `id`); las que falten o fallen se omiten y no rompen el lote. El módulo decide cuántas peticiones hace y las cachea.
+- La app muestra un **esqueleto** de la altura de la tarjeta (sin saltos de diseño), pide `summaries` en lotes de 6 **solo de las tarjetas visibles** (más una fila de margen), con un lote en vuelo como máximo, y guarda lo recibido en memoria por `(moduleId, id)`. Una tarjeta fallida queda como esqueleto con «Reintentar» al tocarla; tocar una `pending` abre la ficha igualmente.
+- NSFW: mientras una tarjeta está `pending` se trata como NSFW si el manifest lo declara (portada difuminada con el interruptor apagado, RF-36).
+- Un módulo que la use declara `minAppVersion` de la app que la trae (app **1.2.0**, minor).
+- Si `summaries` no existe y llega una tarjeta `pending`, la app la deja como esqueleto sin reintentos.
 
 ### 6.4 Errores
 
