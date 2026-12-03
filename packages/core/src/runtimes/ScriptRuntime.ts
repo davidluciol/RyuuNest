@@ -89,6 +89,9 @@ export class ScriptRuntime {
     if (typeof module["filters"] === "function") {
       api.filters = () => call<SearchFilter[]>("filters", []);
     }
+    if (typeof module["summaries"] === "function") {
+      api.summaries = (ids) => call<SeriesSummary[]>("summaries", [ids]);
+    }
     return api;
   }
 

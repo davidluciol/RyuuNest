@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import type { SeriesSummary } from "@ryuunest/core";
 import type { ErrorReporter } from "../../data/errorLogPort";
 import { resolveDiscoverSource, type DiscoverDataSource } from "./discoverData";
 import { createCatalogPager } from "./catalogPaging";
@@ -101,6 +102,8 @@ export function useDiscoverData(deps: DiscoverDataDeps = {}): {
   rowMore: Record<DiscoverRow, DiscoverMoreStatus>;
   /** F45: módulo NSFW cuyo aviso de primera vez está pendiente. */
   nsfwNotice: { id: string; name: string; antiBot: boolean } | null;
+  /** T45: completa tarjetas `pending`. */
+  complete: (moduleId: string, ids: string[]) => Promise<SeriesSummary[]>;
 } & DiscoverActions {
   const { source, reporter, resolveReporter, nsfwVisible = false } = deps;
   const [boot, setBoot] = useState<Boot | null>(null);
@@ -472,7 +475,15 @@ export function useDiscoverData(deps: DiscoverDataDeps = {}): {
     setRequest((current) => ({ ...current, attempt: current.attempt + 1 }));
   }, []);
 
+  // T45: completa tarjetas `pending` del módulo abierto.
+  const complete = useCallback(
+    (moduleId: string, ids: string[]) =>
+      bootRef.current?.source.complete?.(moduleId, ids) ?? Promise.resolve([]),
+    [],
+  );
+
   return {
+    complete,
     view,
     more,
     rowMore,

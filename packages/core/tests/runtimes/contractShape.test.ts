@@ -380,4 +380,49 @@ describe("contrato dinámico: home, list y filters (T43)", () => {
       ((await rejection(handle.api.filters?.() ?? Promise.resolve())) as ModuleError).code,
     ).toBe("PARSE");
   });
+
+  it("expone summaries solo si el módulo lo trae y le pasa los ids (T45)", async () => {
+    let received: unknown;
+    const handle = await mountGuarded(
+      compliantApi({
+        summaries: async (ids: string[]) => {
+          received = ids;
+          return ids.map((id) => ({ id, title: "Título " + id }));
+        },
+      }),
+    );
+    await expect(handle.api.summaries?.(["1", "2"])).resolves.toEqual([
+      { id: "1", title: "Título 1" },
+      { id: "2", title: "Título 2" },
+    ]);
+    expect(received).toEqual(["1", "2"]);
+    expect((await mountGuarded(compliantApi())).api.summaries).toBeUndefined();
+  });
+
+  it("rechaza con PARSE summaries sin título o un pending que no es booleano", async () => {
+    const handle = await mountGuarded(
+      compliantApi({
+        summaries: async () => [{ id: "1" }],
+        latest: async () => ({ items: [{ id: "1", title: "1", pending: "sí" }], hasNext: false }),
+      }),
+    );
+    expect(
+      ((await rejection(handle.api.summaries?.(["1"]) ?? Promise.resolve())) as ModuleError).code,
+    ).toBe("PARSE");
+    expect(
+      ((await rejection(handle.api.latest?.(1) ?? Promise.resolve())) as ModuleError).code,
+    ).toBe("PARSE");
+  });
+
+  it("acepta tarjetas pending en una página", async () => {
+    const handle = await mountGuarded(
+      compliantApi({
+        latest: async () => ({ items: [{ id: "1", title: "1", pending: true }], hasNext: false }),
+      }),
+    );
+    await expect(handle.api.latest?.(1)).resolves.toEqual({
+      items: [{ id: "1", title: "1", pending: true }],
+      hasNext: false,
+    });
+  });
 });

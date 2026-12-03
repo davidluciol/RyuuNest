@@ -1,6 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FlashList } from "@shopify/flash-list";
-import { ActivityIndicator, ScrollView, Text, View, useWindowDimensions } from "react-native";
+import {
+  ActivityIndicator,
+  FlatList,
+  Text,
+  View,
+  useWindowDimensions,
+} from "react-native";
 import {
   activeColors,
   layoutForWidth,
@@ -41,6 +47,10 @@ import {
   type DiscoverView,
 } from "./discoverFixtures";
 import type { DiscoverMoreStatus, DiscoverRow } from "./useDiscoverData";
+import type { SeriesSummary } from "@ryuunest/core";
+import { createCardCompleter } from "./cardCompleter";
+import PendingCard, { CompletionContext, usePendingCompletion } from "./PendingCard";
+import { toEntry } from "./discoverData";
 import { textStyle } from "../../components/textStyle";
 import { themedStyles } from "../../components/themedStyles";
 
@@ -97,6 +107,8 @@ export interface DiscoverScreenProps {
   onApplyFilters?: (filters: DiscoverFilterValues) => void;
   onRetry?: () => void;
   onSeriesPress?: (entry: DiscoverEntry) => void;
+  /** T45: completa tarjetas `pending` del módulo. */
+  onComplete?: (moduleId: string, ids: string[]) => Promise<SeriesSummary[]>;
   /** Acción del vacío: ir a añadir un repositorio. */
   onEmptyAction?: () => void;
   /** Abre Ajustes (aviso de módulos ocultos por el filtro NSFW). */
@@ -117,6 +129,7 @@ export default function DiscoverScreen({
   onApplyFilters,
   onRetry,
   onSeriesPress,
+  onComplete,
   onEmptyAction,
   onOpenSettings,
 }: DiscoverScreenProps) {
@@ -208,6 +221,7 @@ export default function DiscoverScreen({
       onCloseSection={onCloseSection}
       onApplyFilters={onApplyFilters}
       onSeriesPress={onSeriesPress}
+      onComplete={onComplete}
     />
   );
 }
@@ -226,6 +240,8 @@ interface DiscoverReadyProps {
   onCloseSection?: () => void;
   onApplyFilters?: (filters: DiscoverFilterValues) => void;
   onSeriesPress?: (entry: DiscoverEntry) => void;
+  /** T45: completa tarjetas `pending` del módulo. */
+  onComplete?: (moduleId: string, ids: string[]) => Promise<SeriesSummary[]>;
 }
 
 function DiscoverReady({
@@ -242,7 +258,24 @@ function DiscoverReady({
   onCloseSection,
   onApplyFilters,
   onSeriesPress,
+  onComplete,
 }: DiscoverReadyProps) {
+  const [completionVersion, setCompletionVersion] = useState(0);
+  const completer = useMemo(
+    () =>
+      onComplete === undefined
+        ? null
+        : createCardCompleter({
+            moduleId: ready.selectedModuleId,
+            complete: (ids) => onComplete(ready.selectedModuleId, ids),
+            onChange: () => setCompletionVersion((value) => value + 1),
+          }),
+    [onComplete, ready.selectedModuleId],
+  );
+  const completion = useMemo(
+    () => ({ completer, version: completionVersion }),
+    [completer, completionVersion],
+  );
   // Borrador del campo: se entrega con Entrar (RF-10); al cambiar de módulo o
   // limpiarse desde fuera, el campo sigue a la consulta activa.
   const { width: windowWidth, height: windowHeight } = useWindowDimensions();
@@ -258,9 +291,7 @@ function DiscoverReady({
   const filterGroups = visibleDiscoverFilters(ready.filters, nsfwVisible);
   const [filtersOpen, setFiltersOpen] = useState(false);
   // F59: con `home()` las secciones del módulo sustituyen a latest/popular.
-  const sections = rows
-    ? ready.sections.filter((section) => section.entries.length > 0)
-    : [];
+  const sections = rows ? ready.sections.filter((section) => section.entries.length > 0) : [];
   const hasHome = sections.length > 0;
   // #212: la siguiente portada asoma a medias si la fila tiene más de las que caben.
   const rowCardWidth = (itemCount: number) =>
@@ -287,159 +318,179 @@ function DiscoverReady({
   }
 
   return (
-    <View style={styles.screen} testID="screen-discover">
-      {/* #182: lista virtualizada; las filas del catálogo fuera de pantalla se reciclan. */}
-      <FlashList
-        data={chunk(catalog.entries, CATALOG_COLUMNS)}
-        keyExtractor={(row) => row[0]?.seriesId ?? ""}
-        renderItem={({ item }) => (
-          <CatalogRow row={item} nsfwVisible={nsfwVisible} onSeriesPress={onSeriesPress} />
-        )}
-        ItemSeparatorComponent={() => <View style={{ height: gap }} />}
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ paddingHorizontal: sidePadding, paddingBottom: spacing.xl }}
-        onContentSizeChange={(_width, contentHeight) => {
-          // Si la lista no llena la pantalla no habrá scroll: se sigue pidiendo hasta llenarla o agotarla.
-          if (contentHeight < windowHeight && catalog.hasNext && more === "idle") onLoadMore?.();
-        }}
-        // F84: al acercarse al final (una pantalla) se pide la página siguiente; con el fallo, solo con «Reintentar».
-        onEndReachedThreshold={1}
-        onEndReached={() => {
-          if (more === "idle") onLoadMore?.();
-        }}
-        ListFooterComponent={
-          catalog.entries.length > 0 ? (
-            <View style={styles.listFooter}>
-              <CatalogFooter hasNext={catalog.hasNext} more={more} onRetry={onLoadMore} />
-            </View>
-          ) : null
-        }
-        ListHeaderComponent={
-          <View style={styles.listHeader}>
-            {/* F86 (variante B) + F88: barra y lupa de 48×48; el selector de módulo está en la cabecera. */}
-            <View style={styles.topRow}>
-              <View style={styles.searchWrap}>
-                <TextField
-                  placeholder={selectedModule?.searchHint ?? t("discover.search.placeholder")}
-                  value={draft}
-                  onChangeText={setDraft}
-                  onSubmitEditing={() => onSearch?.(draft.trim())}
-                  returnKeyType="search"
-                  accessibilityLabel={t("discover.search.placeholder")}
-                />
+    <CompletionContext.Provider value={completion}>
+      <View style={styles.screen} testID="screen-discover">
+        {/* #182: lista virtualizada; las filas del catálogo fuera de pantalla se reciclan. */}
+        <FlashList
+          data={chunk(catalog.entries, CATALOG_COLUMNS)}
+          keyExtractor={(row) => row[0]?.seriesId ?? ""}
+          renderItem={({ item }) => (
+            <CatalogRow row={item} nsfwVisible={nsfwVisible} onSeriesPress={onSeriesPress} />
+          )}
+          ItemSeparatorComponent={() => <View style={{ height: gap }} />}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={{ paddingHorizontal: sidePadding, paddingBottom: spacing.xl }}
+          onContentSizeChange={(_width, contentHeight) => {
+            // Si la lista no llena la pantalla no habrá scroll: se sigue pidiendo hasta llenarla o agotarla.
+            if (contentHeight < windowHeight && catalog.hasNext && more === "idle") onLoadMore?.();
+          }}
+          // F84: al acercarse al final (una pantalla) se pide la página siguiente; con el fallo, solo con «Reintentar».
+          onEndReachedThreshold={1}
+          onEndReached={() => {
+            if (more === "idle") onLoadMore?.();
+          }}
+          ListFooterComponent={
+            catalog.entries.length > 0 ? (
+              <View style={styles.listFooter}>
+                <CatalogFooter hasNext={catalog.hasNext} more={more} onRetry={onLoadMore} />
               </View>
-              {filterGroups.length > 0 ? (
+            ) : null
+          }
+          ListHeaderComponent={
+            <View style={styles.listHeader}>
+              {/* F86 (variante B) + F88: barra y lupa de 48×48; el selector de módulo está en la cabecera. */}
+              <View style={styles.topRow}>
+                <View style={styles.searchWrap}>
+                  <TextField
+                    placeholder={selectedModule?.searchHint ?? t("discover.search.placeholder")}
+                    value={draft}
+                    onChangeText={setDraft}
+                    onSubmitEditing={() => onSearch?.(draft.trim())}
+                    returnKeyType="search"
+                    accessibilityLabel={t("discover.search.placeholder")}
+                  />
+                </View>
+                {filterGroups.length > 0 ? (
+                  <FocusPressable
+                    accessibilityRole="button"
+                    accessibilityLabel={
+                      activeCount > 0
+                        ? t("discover.filter.buttonCount", { count: activeCount })
+                        : t("discover.filter.button")
+                    }
+                    onPress={() => setFiltersOpen(true)}
+                    style={[styles.searchButton, activeCount > 0 && styles.searchButtonActive]}
+                    testID="discover-filters-button"
+                  >
+                    <SlidersHorizontal
+                      size={iconSize.lg}
+                      color={activeCount > 0 ? colors.accent : colors.textSecondary}
+                    />
+                    {/* F87: contador de activos visible junto al icono. */}
+                    {activeCount > 0 ? (
+                      <Text style={styles.filterCount} testID="discover-filters-count">
+                        {activeCount}
+                      </Text>
+                    ) : null}
+                  </FocusPressable>
+                ) : null}
                 <FocusPressable
                   accessibilityRole="button"
-                  accessibilityLabel={
-                    activeCount > 0
-                      ? t("discover.filter.buttonCount", { count: activeCount })
-                      : t("discover.filter.button")
-                  }
-                  onPress={() => setFiltersOpen(true)}
-                  style={[styles.searchButton, activeCount > 0 && styles.searchButtonActive]}
-                  testID="discover-filters-button"
+                  accessibilityLabel={t("discover.search.submit")}
+                  onPress={() => onSearch?.(draft.trim())}
+                  style={styles.searchButton}
                 >
-                  <SlidersHorizontal
-                    size={iconSize.lg}
-                    color={activeCount > 0 ? colors.accent : colors.textSecondary}
-                  />
-                  {/* F87: contador de activos visible junto al icono. */}
-                  {activeCount > 0 ? (
-                    <Text style={styles.filterCount} testID="discover-filters-count">
-                      {activeCount}
-                    </Text>
-                  ) : null}
+                  <Search size={iconSize.lg} color={colors.textPrimary} />
                 </FocusPressable>
-              ) : null}
-              <FocusPressable
-                accessibilityRole="button"
-                accessibilityLabel={t("discover.search.submit")}
-                onPress={() => onSearch?.(draft.trim())}
-                style={styles.searchButton}
-              >
-                <Search size={iconSize.lg} color={colors.textPrimary} />
-              </FocusPressable>
-            </View>
-            <TagFilterSheet
-              visible={filtersOpen}
-              groups={filterGroups}
-              selected={ready.activeFilters}
-              onChange={(next) => onApplyFilters?.(next)}
-              onClose={() => setFiltersOpen(false)}
-            />
-
-            {sections.map((section) => (
-              <View key={section.id} style={styles.section}>
-                <SectionHeader
-                  title={section.title}
-                  {...(section.hasMore
-                    ? {
-                        actionLabel: t("discover.section.seeMore"),
-                        onAction: () => onOpenSection?.(section.id, section.title),
-                      }
-                    : {})}
-                />
-                <ScrollView
-                  horizontal
-                  showsHorizontalScrollIndicator={false}
-                  contentContainerStyle={styles.rowScroller}
-                >
-                  {section.entries.map((entry) => (
-                    <View key={entry.seriesId} style={{ width: rowCardWidth(section.entries.length) }}>
-                      <DiscoverCard entry={entry} nsfwVisible={nsfwVisible} onPress={onSeriesPress} />
-                    </View>
-                  ))}
-                </ScrollView>
               </View>
-            ))}
-
-            {showLatest ? (
-              <View style={styles.section}>
-                <SectionHeader title={t("discover.section.latest")} />
-                <CoverGrid entries={latest} gap={gap} nsfwVisible={nsfwVisible} onSeriesPress={onSeriesPress} />
-                <MoreRowFooter
-                  hasNext={ready.latestMore?.hasNext ?? false}
-                  status={rowMore.latest}
-                  onLoadMore={() => onLoadMoreRow?.("latest")}
-                />
-              </View>
-            ) : null}
-
-            {showPopular ? (
-              <View style={styles.section}>
-                <SectionHeader title={t("discover.section.popular")} />
-                <CoverGrid entries={popular} gap={gap} nsfwVisible={nsfwVisible} onSeriesPress={onSeriesPress} />
-                <MoreRowFooter
-                  hasNext={ready.popularMore?.hasNext ?? false}
-                  status={rowMore.popular}
-                  onLoadMore={() => onLoadMoreRow?.("popular")}
-                />
-              </View>
-            ) : null}
-
-            {/* Catálogo paginado (RF-10): con consulta o exploración libre. */}
-            <View style={styles.section}>
-              <SectionHeader
-                title={ready.section?.title ?? t("discover.section.catalog")}
-                {...(ready.section === undefined
-                  ? {}
-                  : { actionLabel: t("actions.back"), onAction: onCloseSection })}
+              <TagFilterSheet
+                visible={filtersOpen}
+                groups={filterGroups}
+                selected={ready.activeFilters}
+                onChange={(next) => onApplyFilters?.(next)}
+                onClose={() => setFiltersOpen(false)}
               />
-              {catalog.entries.length === 0 ? (
-                <EmptyState
-                  title={t("state.empty.search.title")}
-                  message={t("state.empty.search.message", { query: ready.query || "…" })}
-                  actionLabel={t("actions.exploreAgain")}
-                  onAction={() => onSearch?.("")}
-                  scale="sm"
-                />
+
+              {sections.map((section) => (
+                <View key={section.id} style={styles.section}>
+                  <SectionHeader
+                    title={section.title}
+                    {...(section.hasMore
+                      ? {
+                          actionLabel: t("discover.section.seeMore"),
+                          onAction: () => onOpenSection?.(section.id, section.title),
+                        }
+                      : {})}
+                  />
+                  {/* T45: virtualizada; las tarjetas `pending` se completan al montarse. */}
+                  <FlatList
+                    horizontal
+                    data={section.entries}
+                    keyExtractor={(entry) => entry.seriesId}
+                    initialNumToRender={3}
+                    windowSize={2}
+                    showsHorizontalScrollIndicator={false}
+                    contentContainerStyle={styles.rowScroller}
+                    renderItem={({ item }) => (
+                      <View style={{ width: rowCardWidth(section.entries.length) }}>
+                        <DiscoverCard
+                          entry={item}
+                          nsfwVisible={nsfwVisible}
+                          onPress={onSeriesPress}
+                        />
+                      </View>
+                    )}
+                  />
+                </View>
+              ))}
+
+              {showLatest ? (
+                <View style={styles.section}>
+                  <SectionHeader title={t("discover.section.latest")} />
+                  <CoverGrid
+                    entries={latest}
+                    gap={gap}
+                    nsfwVisible={nsfwVisible}
+                    onSeriesPress={onSeriesPress}
+                  />
+                  <MoreRowFooter
+                    hasNext={ready.latestMore?.hasNext ?? false}
+                    status={rowMore.latest}
+                    onLoadMore={() => onLoadMoreRow?.("latest")}
+                  />
+                </View>
               ) : null}
+
+              {showPopular ? (
+                <View style={styles.section}>
+                  <SectionHeader title={t("discover.section.popular")} />
+                  <CoverGrid
+                    entries={popular}
+                    gap={gap}
+                    nsfwVisible={nsfwVisible}
+                    onSeriesPress={onSeriesPress}
+                  />
+                  <MoreRowFooter
+                    hasNext={ready.popularMore?.hasNext ?? false}
+                    status={rowMore.popular}
+                    onLoadMore={() => onLoadMoreRow?.("popular")}
+                  />
+                </View>
+              ) : null}
+
+              {/* Catálogo paginado (RF-10): con consulta o exploración libre. */}
+              <View style={styles.section}>
+                <SectionHeader
+                  title={ready.section?.title ?? t("discover.section.catalog")}
+                  {...(ready.section === undefined
+                    ? {}
+                    : { actionLabel: t("actions.back"), onAction: onCloseSection })}
+                />
+                {catalog.entries.length === 0 ? (
+                  <EmptyState
+                    title={t("state.empty.search.title")}
+                    message={t("state.empty.search.message", { query: ready.query || "…" })}
+                    actionLabel={t("actions.exploreAgain")}
+                    onAction={() => onSearch?.("")}
+                    scale="sm"
+                  />
+                ) : null}
+              </View>
             </View>
-          </View>
-        }
-      />
-    </View>
+          }
+        />
+      </View>
+    </CompletionContext.Provider>
   );
 }
 
@@ -458,7 +509,12 @@ function CoverGrid({
   return (
     <View style={{ gap }}>
       {chunk(entries, CATALOG_COLUMNS).map((row, rowIndex) => (
-        <CatalogRow key={rowIndex} row={row} nsfwVisible={nsfwVisible} onSeriesPress={onSeriesPress} />
+        <CatalogRow
+          key={rowIndex}
+          row={row}
+          nsfwVisible={nsfwVisible}
+          onSeriesPress={onSeriesPress}
+        />
       ))}
     </View>
   );
@@ -563,21 +619,26 @@ function DiscoverCard({
   nsfwVisible: boolean;
   onPress?: (entry: DiscoverEntry) => void;
 }) {
+  const { done, failed, retry } = usePendingCompletion(entry);
+  if (entry.pending === true && done === undefined) {
+    return <PendingCard failed={failed} onPress={failed ? retry : () => onPress?.(entry)} />;
+  }
+  const shown = done === undefined ? entry : toEntry(entry.moduleId, done);
   return (
     <LibraryCard
-      cover={entry.cover}
-      kind={entry.kind === null ? undefined : kindLabel(entry.kind)}
-      title={entry.title}
-      meta={entryMeta(entry)}
-      {...discoverCardMarks(entry)}
-      blurCover={blursDiscoverCover(entry, nsfwVisible)}
+      cover={shown.cover}
+      kind={shown.kind === null ? undefined : kindLabel(shown.kind)}
+      title={shown.title}
+      meta={entryMeta(shown)}
+      {...discoverCardMarks(shown)}
+      blurCover={blursDiscoverCover(shown, nsfwVisible)}
       onCoverError={(message) => {
-        const cover = entry.cover;
+        const cover = shown.cover;
         if (cover === undefined) return;
         void resolveErrorReporter().then((reporter) => reportCoverError(reporter, cover, message));
       }}
-      accessibilityLabel={entry.title}
-      onPress={() => onPress?.(entry)}
+      accessibilityLabel={shown.title}
+      onPress={() => onPress?.(shown)}
     />
   );
 }
