@@ -28,6 +28,9 @@ import type { ReaderPreload } from "./useReaderPrefetch";
 import Badge from "../../components/Badge";
 import ZoomableView from "./ZoomableView";
 import FocusPressable from "../../components/FocusPressable";
+import { IS_TV } from "../../tv/isTv";
+import { KEY_SCROLL_FRACTION, readerKeyAction } from "./tv/readerKeys";
+import { useReaderKeys } from "./tv/useReaderKeys";
 
 /**
  * F18 — pantalla del lector (RF-18 a RF-22): lienzo con el contenido y nada más. En paginado el
@@ -67,6 +70,8 @@ export default function ReaderScreen({
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [controls, setControls] = useState(true);
   const [sheet, setSheet] = useState<Sheet>(null);
+  /** F23: cada tecla con las barras visibles reinicia su cuenta atrás (se recorren con el foco). */
+  const [keyTick, setKeyTick] = useState(0);
   const [endCard, setEndCard] = useState(false);
   const [verticalAtEnd, setVerticalAtEnd] = useState(false);
   const vertical = useRef<ReaderVerticalHandle>(null);
@@ -97,7 +102,7 @@ export default function ReaderScreen({
     if (!controls || sheet !== null) return;
     const timer = setTimeout(() => setControls(false), CONTROLS_HIDE_MS);
     return () => clearTimeout(timer);
-  }, [controls, sheet, snapshot.pageIndex]);
+  }, [controls, sheet, snapshot.pageIndex, keyTick]);
 
   // F51: con la tarjeta de fin a la vista, se abre el siguiente capítulo; alejarse lo cancela.
   // Ref: un callback nuevo en cada render no debe reiniciar la cuenta.
@@ -146,6 +151,23 @@ export default function ReaderScreen({
   };
 
   const showControls = () => setControls(true);
+
+  // F23 (RF-25): con las barras o una hoja a la vista, las teclas son del foco nativo.
+  useReaderKeys(IS_TV, (key) => {
+    const action = readerKeyAction(key, mode, controls || sheet !== null);
+    if (action === null) {
+      if (controls) setKeyTick((tick) => tick + 1);
+      return false;
+    }
+    if (action === "toggleControls") setControls((visible) => !visible);
+    else if (action === "next") goNext();
+    else if (action === "previous") goPrevious();
+    else {
+      const step = size.height * KEY_SCROLL_FRACTION;
+      vertical.current?.scrollBy(action === "scrollDown" ? step : -step);
+    }
+    return true;
+  });
 
   const onSwipe = (dx: number, dy: number) => {
     const action = swipeActionFor(dx, dy, mode);
@@ -198,6 +220,7 @@ export default function ReaderScreen({
                 onEndChange={setVerticalAtEnd}
                 onPress={onCanvasPress}
                 onLongPress={showControls}
+                keyFocusable={!(IS_TV) || !controls}
                 {...(onReportPage === undefined ? {} : { onReportPage })}
               />
             ) : endCard ? (
