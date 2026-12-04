@@ -96,7 +96,12 @@ export function useReaderPrefetch(ready: ReaderReady | null, moduleId: string): 
       ...PAGE_QUEUE,
     });
     setEntry({ images, queue: created });
-    return () => created.dispose();
+    // Al dejar el capítulo, sus páginas decodificadas no se vuelven a ver: se libera la memoria
+    // (con ~8 capítulos seguidos el lector se volvía lento en ZonaTMO). El disco se conserva.
+    return () => {
+      created.dispose();
+      void Image.clearMemoryCache().catch(() => false);
+    };
   }, [images]);
   useEffect(() => queue?.focus(pageIndex), [queue, pageIndex]);
 

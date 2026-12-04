@@ -8,7 +8,14 @@ import {
   useRef,
   useState,
 } from "react";
-import { ScrollView, View, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
+import {
+  Platform,
+  ScrollView,
+  StyleSheet,
+  View,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+} from "react-native";
 import type { PageWindow } from "@ryuunest/core";
 
 import type { PageQueue } from "../../reader/pageQueue";
@@ -36,6 +43,8 @@ import type { ReaderImage } from "./readingSource";
 
 export interface ReaderVerticalHandle {
   scrollToPage: (index: number) => void;
+  /** F23 — ↑/↓ del control remoto: desplaza `dy` (negativo, hacia arriba), sin animar. */
+  scrollBy: (dy: number) => void;
   scrollToEnd: () => void;
 }
 
@@ -60,9 +69,16 @@ export interface ReaderVerticalProps {
    */
   onPress: (pageX: number) => void;
   onLongPress: () => void;
+  /**
+   * F23 — en TV, con las barras visibles el ScrollView deja de ser enfocable (en Android va con
+   * `scrollEnabled`): si no, retiene el foco nativo y el D-pad no llega a las barras.
+   */
+  keyFocusable?: boolean;
   /** F103: «Mandar reporte» desde el error de una página. */
   onReportPage?: (failure: PageReport) => void;
 }
+
+const MAINTAIN_POSITION = { minIndexForVisible: 0 } as const;
 
 const ReaderVertical = forwardRef<ReaderVerticalHandle, ReaderVerticalProps>(
   function ReaderVertical(
@@ -79,6 +95,7 @@ const ReaderVertical = forwardRef<ReaderVerticalHandle, ReaderVerticalProps>(
       onPress,
       onLongPress,
       onReportPage,
+      keyFocusable = true,
     },
     ref,
   ) {
@@ -103,6 +120,10 @@ const ReaderVertical = forwardRef<ReaderVerticalHandle, ReaderVerticalProps>(
         scrollToPage: (index) => {
           const clamped = Math.max(0, Math.min(index, images.length - 1));
           offsetY.current = pageOffset(heightsRef.current, clamped);
+          scrollRef.current?.scrollTo({ y: offsetY.current, animated: false });
+        },
+        scrollBy: (dy) => {
+          offsetY.current = Math.max(0, offsetY.current + dy);
           scrollRef.current?.scrollTo({ y: offsetY.current, animated: false });
         },
         scrollToEnd: () => scrollRef.current?.scrollToEnd({ animated: false }),
@@ -150,7 +171,9 @@ const ReaderVertical = forwardRef<ReaderVerticalHandle, ReaderVerticalProps>(
         });
         aspectsRef.current = { ...aspectsRef.current, [index]: aspect };
         setAspects(aspectsRef.current);
-        if (delta === 0) return;
+        // En nativo compensa maintainVisibleContentPosition sin cortar la inercia; un scrollTo
+        // desde JS durante el fling lo detiene en Android (ZonaTMO, lector que se traba).
+        if (delta === 0 || Platform.OS !== "web") return;
         anchor.current.add(delta);
         requestAnimationFrame(() => {
           const pending = anchor.current.take();
@@ -169,34 +192,38 @@ const ReaderVertical = forwardRef<ReaderVerticalHandle, ReaderVerticalProps>(
         onScroll={onScroll}
         onContentSizeChange={placeInitialPage}
         scrollEventThrottle={16}
+        scrollEnabled={keyFocusable}
+        // El ancla es la primera hija por debajo del borde superior; el separador de 1 px hace que
+        // al abrir en la página 0 el ancla sea ella y no la 1 (si no, la 0 crecería hacia arriba).
+        maintainVisibleContentPosition={Platform.OS === "web" ? undefined : MAINTAIN_POSITION}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: footerClearance }}
+        contentContainerStyle={{ alignItems: "center", paddingBottom: footerClearance }}
       >
-        <FocusPressable
-          focusable={false}
-          accessible={false}
-          style={{ alignItems: "center" }}
-          onPress={(event) => onPress(event.nativeEvent.pageX)}
-          onLongPress={onLongPress}
-        >
-          {images.map((image, index) => (
-            <View key={`${index}:${image.url}`} style={{ width, height: heights[index] }}>
-              <ReaderPageImage
-                image={image}
-                index={index}
-                queue={queue}
-                decode={shouldMountImage(index, window)}
-                width={width}
-                height={heights[index] ?? 0}
-                fit="fill"
-                testID={`reader-page-${index}`}
-                onAspect={onAspect}
-                {...(onReportPage === undefined ? {} : { onReport: onReportPage })}
-              />
-            </View>
-          ))}
-          {footer}
-        </FocusPressable>
+        {Platform.OS === "web" ? null : <View style={{ height: StyleSheet.hairlineWidth }} />}
+        {images.map((image, index) => (
+          <FocusPressable
+            key={`${index}:${image.url}`}
+            focusable={false}
+            accessible={false}
+            style={{ width, height: heights[index] }}
+            onPress={(event) => onPress(event.nativeEvent.pageX)}
+            onLongPress={onLongPress}
+          >
+            <ReaderPageImage
+              image={image}
+              index={index}
+              queue={queue}
+              decode={shouldMountImage(index, window)}
+              width={width}
+              height={heights[index] ?? 0}
+              fit="fill"
+              testID={`reader-page-${index}`}
+              onAspect={onAspect}
+              {...(onReportPage === undefined ? {} : { onReport: onReportPage })}
+            />
+          </FocusPressable>
+        ))}
+        {footer}
       </ScrollView>
     );
   },

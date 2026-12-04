@@ -19,6 +19,7 @@ import type { BackupFlow } from "../../screens/settings/backup/backupFlow";
 import { useBackupData } from "../../screens/settings/backup/useBackupData";
 import { setFirstUseActive } from "../../navigation/firstUseStore";
 import { isNativePlatform } from "../../data/backupFilesPort";
+import { IS_TV } from "../../tv/isTv";
 import { themedStyles } from "../../components/themedStyles";
 
 /**
@@ -76,7 +77,7 @@ function FirstUseRoute() {
   const phase = useOnboardingData();
   const backup = useBackupData();
   // En nativo móvil el respaldo vive en Ajustes; en TV y en web se ofrece aquí.
-  const [showBackup] = useState(() => isNativePlatform() && !isTvLike());
+  const [showBackup] = useState(() => isNativePlatform() && !IS_TV);
   const offerBackup = !showBackup;
   const inFirstUse = phase.status === "first-use";
   useEffect(() => {
@@ -124,11 +125,6 @@ function FirstUseOnboarding({
       {...backup}
     />
   );
-}
-
-/** Heurística de TV sin importar `react-native` en la ruta (ver `backupFilesPort`). */
-function isTvLike(): boolean {
-  return typeof navigator !== "undefined" && /TV|SmartTV|SMART-TV/i.test(navigator.userAgent);
 }
 
 export default function HomeRoute() {
