@@ -9,11 +9,11 @@
 
 ## ▶️ Retomar aquí (cierre del 2026-12-01)
 
-PR #213–#217 y #219 fusionados (#207–#211, v1.1.0); #220 (insignia «18+» solo NSFW) abierto. ⛔ Publicación suspendida hasta el permiso escrito de Sweetkllrvane.
+PR #213–#217 y #219 fusionados (#207–#211, v1.1.0); #220 (insignia «18+» solo NSFW) abierto. Publicación reanudada sin la foto del artista (P-233).
 
 **Falta:**
 1. 🧍 La pasada de «📱 Verificación general con Expo Go» (las comprobaciones en teléfono están ahí).
-2. 🧍 Aceptación escrita de Sweetkllrvane (desbloquea APK, release y OTA).
+2. 🧍 Aceptación escrita de Sweetkllrvane (desbloquea su foto en la app).
 3. Código pendiente: web (#211: carpetas en Inicio, NSFW en Tesoros), ilustraciones (F70/F71), R2, cookies, icono de «Favoritos» en Guarida y 3 e2e web que fallan.
 
 ---
@@ -70,7 +70,7 @@ Visto por el agente en el POCO (2026-12-03, Expo Go, rama de #241): NSFW apagado
 
 ## 🏠 Guarida (Inicio)
 
-> ⛔ **Publicación suspendida** (2026-12-01): sin APK, release ni OTA hasta el permiso escrito de Sweetkllrvane. Las tareas «en la APK» esperan.
+> Publicación reanudada (P-233): la foto del artista no vuelve sin su aceptación escrita.
 
 ### #210 Bienvenida: pendientes `[FE/QA · Baja · N2]` 🧍
 
