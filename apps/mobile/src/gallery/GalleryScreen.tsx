@@ -50,6 +50,7 @@ import LibraryScreen from "../screens/library/LibraryScreen";
 import { SAMPLE_LIBRARY_DATA, type LibraryFilters } from "../screens/library/libraryFixtures";
 import ModulePicker from "../components/ModulePicker";
 import DiscoverScreen from "../screens/discover/DiscoverScreen";
+import PendingCard from "../screens/discover/PendingCard";
 import {
   SAMPLE_DISCOVER_MODULES,
   SAMPLE_DISCOVER_VIEW,
@@ -610,6 +611,17 @@ export default function GalleryScreen() {
             <LibraryCard kind={t("kind.manga")} title="Sombras de medianoche" progress={0.5} nsfw />
           </View>
           <View style={styles.libraryCardWrap} />
+          <View style={styles.libraryCardWrap} />
+        </View>
+
+        <Text style={styles.groupLabel}>{t("gallery.component.pendingCard")}</Text>
+        <View style={styles.row}>
+          <View style={styles.libraryCardWrap}>
+            <PendingCard failed={false} onPress={() => {}} />
+          </View>
+          <View style={styles.libraryCardWrap}>
+            <PendingCard failed onPress={() => {}} />
+          </View>
           <View style={styles.libraryCardWrap} />
         </View>
 
