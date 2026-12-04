@@ -3,6 +3,7 @@ import { useEffect, type ReactNode } from "react";
 import { X } from "../icons";
 import "./dialog.css";
 import { t } from "@ryuunest/i18n";
+import { iconSize } from "@ryuunest/ui-tokens";
 
 /**
  * F25 — diálogo modal web (hoja de nivel 2 en móvil): overlay + tarjeta
@@ -37,7 +38,7 @@ export default function Dialog({ title, onClose, children, testID }: DialogProps
         <header className="dialog-header">
           <h2 className="t-headline-sm">{title}</h2>
           <button type="button" className="dialog-close" onClick={onClose} aria-label={t("sources.sheet.close")}>
-            <X size={20} aria-hidden />
+            <X size={iconSize.lg} aria-hidden />
           </button>
         </header>
         <div className="dialog-body">{children}</div>

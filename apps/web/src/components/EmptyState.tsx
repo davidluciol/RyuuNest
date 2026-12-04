@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { defaultTheme } from "@ryuunest/ui-tokens";
+import { defaultTheme, markers } from "@ryuunest/ui-tokens";
 
 import Button from "./Button";
 import DragonMarker from "./DragonMarker";
@@ -32,7 +32,7 @@ export default function EmptyState({
 }: EmptyStateProps) {
   return (
     <div className="empty-state" data-testid={testID}>
-      {illustration ?? <DragonMarker size={96} color={defaultTheme.colors.accent} />}
+      {illustration ?? <DragonMarker size={markers.md} color={defaultTheme.colors.accent} />}
       <p className="t-headline-sm empty-title">{title}</p>
       {message ? <p className="t-body-md empty-message">{message}</p> : null}
       {actionLabel ? <Button label={actionLabel} onClick={onAction} /> : null}

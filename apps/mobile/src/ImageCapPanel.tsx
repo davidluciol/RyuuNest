@@ -2,7 +2,7 @@
    tope de imágenes (T05, P-45), de un solo uso y fuera del alcance de diseño de la Fase 6a
    (Regla 3). Sus colores claros son deliberados para la medición y no son interfaz de la app. */
 // single-use: panel de medición del tope de imágenes en memoria (T05) — no forma parte
-// de la app de lectura; vive solo en la app de calibración.
+// de la app de lectura; Diagnóstico lo monta solo en desarrollo.
 import { useMemo, useState } from "react";
 import { Image, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 
@@ -74,6 +74,8 @@ const styles = StyleSheet.create({
     paddingTop: 16,
     borderTopWidth: 1,
     borderTopColor: "#d7d7d7",
+    // El texto usa el negro por defecto: sin fondo claro no se lee sobre el tema oscuro.
+    backgroundColor: "#ffffff",
   },
   title: { fontSize: 16, fontWeight: "700", marginBottom: 8 },
   readout: { fontSize: 14, marginBottom: 12 },

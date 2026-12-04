@@ -17,6 +17,7 @@ import EmptyState from "../../../components/EmptyState";
 import ErrorState from "../../../components/ErrorState";
 import LoadingState from "../../../components/LoadingState";
 import LogEventRow from "../../../components/LogEventRow";
+import ImageCapPanel from "../../../ImageCapPanel";
 import ConfirmSheet from "../../../components/ConfirmSheet";
 import { textStyle } from "../../../components/textStyle";
 import { ChevronLeft, Copy, Send, Trash2, Upload } from "../../../icons";
@@ -75,6 +76,10 @@ export default function DiagnosticsScreen({
 }: DiagnosticsScreenProps) {
   const { width } = useWindowDimensions();
   const layout = layoutForWidth(width);
+
+  // G3/T05: medición del tope de imágenes. `__DEV__` lo define Metro (mismo patrón que `timedHttp`).
+  const isDev = (globalThis as { __DEV__?: boolean }).__DEV__ === true;
+  const devPanel = isDev ? <ImageCapPanel /> : null;
 
   const header = (
     <View style={styles.header}>
@@ -135,6 +140,7 @@ export default function DiagnosticsScreen({
             onAction={onBack}
           />
         </View>
+        {devPanel !== null ? <ScrollView style={styles.devWrap}>{devPanel}</ScrollView> : null}
         <NoticeToast
           notice={notice}
           onClose={controller?.dismissNotice}
@@ -237,6 +243,8 @@ export default function DiagnosticsScreen({
             })}
           </View>
         </View>
+
+        {devPanel}
       </ScrollView>
 
       <ConfirmSheet
@@ -259,6 +267,7 @@ export default function DiagnosticsScreen({
 
 const styles = themedStyles(() => ({
   screen: { flex: 1, backgroundColor: colors.bg },
+  devWrap: { flex: 1 },
   stateWrap: { flex: 1, justifyContent: "center", paddingHorizontal: spacing.lg },
   header: {
     flexDirection: "row",

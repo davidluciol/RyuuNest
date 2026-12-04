@@ -1,5 +1,5 @@
 import { t } from "@ryuunest/i18n";
-import { defaultTheme, layoutForWidth } from "@ryuunest/ui-tokens";
+import { defaultTheme, layoutForWidth, spacing } from "@ryuunest/ui-tokens";
 import { useEffect, useState } from "react";
 import { NavLink, Outlet } from "react-router";
 
@@ -65,7 +65,7 @@ export default function AppShell() {
       {desktop ? (
         <nav className="rail" aria-label={t("a11y.mainNav")}>
           <div className="rail-brand">
-            <DragonMarker size={32} color={defaultTheme.colors.accent} />
+            <DragonMarker size={spacing.xl} color={defaultTheme.colors.accent} />
             <span className="t-headline-sm brand-name">{t("shell.brand")}</span>
           </div>
           <HeaderSearch />
@@ -73,7 +73,7 @@ export default function AppShell() {
         </nav>
       ) : (
         <header className="topbar">
-          <DragonMarker size={28} color={defaultTheme.colors.accent} />
+          <DragonMarker size={spacing.xl} color={defaultTheme.colors.accent} />
           <span className="t-headline-sm brand-name">{t("shell.brand")}</span>
           <HeaderSearch />
         </header>

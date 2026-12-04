@@ -5,6 +5,7 @@ import { t } from "@ryuunest/i18n";
 import type { ReaderMode } from "@ryuunest/core";
 
 import { previousUnread } from "@ryuunest/mobile-src/reader/readingOrder";
+import { iconSize } from "@ryuunest/ui-tokens";
 
 import Button from "../../components/Button";
 import ConfirmDialog from "../../components/ConfirmDialog";
@@ -167,7 +168,7 @@ function ReaderReady({
           <Button
             variant="secondary"
             label={t("reader.close")}
-            icon={<ArrowLeft size={18} aria-hidden />}
+            icon={<ArrowLeft size={iconSize.lg} aria-hidden />}
             onClick={onClose}
             testID="reader-close"
           />
@@ -184,7 +185,7 @@ function ReaderReady({
           <Button
             variant="secondary"
             label={t("reader.chapter.short", { number: currentNumber })}
-            icon={<ChevronDown size={18} aria-hidden />}
+            icon={<ChevronDown size={iconSize.lg} aria-hidden />}
             ariaLabel={t("reader.chapters.select")}
             onClick={() => setChaptersOpen(true)}
             testID="reader-chapters"
@@ -197,9 +198,9 @@ function ReaderReady({
             label={t("reader.mode.open")}
             icon={
               mode === "vertical" ? (
-                <GalleryVertical size={18} aria-hidden />
+                <GalleryVertical size={iconSize.lg} aria-hidden />
               ) : (
-                <BookOpen size={18} aria-hidden />
+                <BookOpen size={iconSize.lg} aria-hidden />
               )
             }
             onClick={() => actions.setMode(mode === "vertical" ? "paged-rtl" : "vertical")}
@@ -239,7 +240,7 @@ function ReaderReady({
                       </span>
                     ) : (
                       chapter.state === "completed" && (
-                        <Check size={20} role="img" aria-label={t("series.state.completed")} />
+                        <Check size={iconSize.lg} role="img" aria-label={t("series.state.completed")} />
                       )
                     )}
                   </button>

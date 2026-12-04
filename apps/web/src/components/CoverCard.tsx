@@ -1,5 +1,5 @@
 import { t } from "@ryuunest/i18n";
-import { defaultTheme } from "@ryuunest/ui-tokens";
+import { defaultTheme, markers } from "@ryuunest/ui-tokens";
 import type { LibraryEntry } from "@ryuunest/core";
 
 import DragonMarker from "./DragonMarker";
@@ -35,7 +35,7 @@ export default function CoverCard({
           <img src={entry.coverUrl} alt="" loading="lazy" />
         ) : (
           <span className="cover-card-placeholder">
-            <DragonMarker size={48} color={defaultTheme.colors.accent} />
+            <DragonMarker size={markers.sm} color={defaultTheme.colors.accent} />
           </span>
         )}
       </span>

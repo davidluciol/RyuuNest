@@ -2,6 +2,7 @@ import { useNavigate } from "react-router";
 
 import { t } from "@ryuunest/i18n";
 import { eventDetailLines, eventLevel, eventWhen, confirmClearMessage, groupEvents, groupWhen } from "@ryuunest/mobile-src/screens/settings/diagnostics/diagnosticsView";
+import { iconSize } from "@ryuunest/ui-tokens";
 
 import Button from "../../components/Button";
 import Chip from "../../components/Chip";
@@ -28,7 +29,7 @@ export default function DiagnosticsScreen() {
   const header = (
     <header className="diag-header">
       <button type="button" className="diag-back" onClick={onBack} aria-label={t("actions.back")} data-testid="diagnostics-back">
-        <ChevronLeft size={24} aria-hidden />
+        <ChevronLeft size={iconSize.xl} aria-hidden />
       </button>
       <h1 className="t-headline-sm">{t("diagnostics.title")}</h1>
     </header>
@@ -105,7 +106,7 @@ export default function DiagnosticsScreen() {
           </div>
           <Button
             label={t("diagnostics.export")}
-            icon={<Upload size={16} aria-hidden />}
+            icon={<Upload size={iconSize.md} aria-hidden />}
             disabled={disabled}
             onClick={() => void controller?.exportReport()}
             testID="diagnostics-export"
@@ -114,7 +115,7 @@ export default function DiagnosticsScreen() {
             <Button
               variant="secondary"
               label={t("diagnostics.copy")}
-              icon={<Copy size={16} aria-hidden />}
+              icon={<Copy size={iconSize.md} aria-hidden />}
               disabled={disabled}
               onClick={() => void controller?.copyReport()}
               testID="diagnostics-copy"
@@ -122,7 +123,7 @@ export default function DiagnosticsScreen() {
             <Button
               variant="destructive"
               label={t("diagnostics.clear")}
-              icon={<Trash2 size={16} aria-hidden />}
+              icon={<Trash2 size={iconSize.md} aria-hidden />}
               disabled={disabled}
               onClick={() => controller?.askClear()}
               testID="diagnostics-clear"

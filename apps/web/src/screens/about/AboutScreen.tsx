@@ -4,7 +4,7 @@ import { t } from "@ryuunest/i18n";
 import { APP_LINKS, APP_VERSION, THIRD_PARTY_CREDITS } from "@ryuunest/mobile-src/about/appInfo";
 import { ARTISTS, safeLinks, type Artist } from "@ryuunest/mobile-src/about/artists";
 import { SOCIAL_NETWORKS } from "@ryuunest/mobile-src/about/socialIcons";
-import { defaultTheme, markers } from "@ryuunest/ui-tokens";
+import { defaultTheme, markers, iconSize } from "@ryuunest/ui-tokens";
 
 import DragonMarker from "../../components/DragonMarker";
 import SocialIcon from "../../components/SocialIcon";
@@ -68,7 +68,7 @@ export default function AboutScreen({ artists = ARTISTS }: { artists?: readonly 
           aria-label={t("actions.back")}
           data-testid="about-back"
         >
-          <ChevronLeft size={24} aria-hidden />
+          <ChevronLeft size={iconSize.xl} aria-hidden />
         </button>
         <h1 className="t-headline-sm">{t("about.title")}</h1>
       </header>

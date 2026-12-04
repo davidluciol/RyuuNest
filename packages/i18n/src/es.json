@@ -182,6 +182,7 @@
   "gallery.component.folderCard": "tarjeta de carpeta",
   "gallery.component.homeScreen": "pantalla Guarida",
   "gallery.component.libraryCard": "tarjeta de tesoro",
+  "gallery.component.pendingCard": "tarjeta por completar",
   "gallery.component.libraryScreen": "pantalla Tesoros",
 
   "library.search.placeholder": "Buscar en tus tesoros…",
