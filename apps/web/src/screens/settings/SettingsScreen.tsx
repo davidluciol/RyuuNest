@@ -6,6 +6,7 @@ import {
   READER_MODE_OPTIONS,
   installProtectionHintKey,
 } from "@ryuunest/mobile-src/screens/settings/settingsView";
+import { iconSize } from "@ryuunest/ui-tokens";
 
 import Button from "../../components/Button";
 import Chip from "../../components/Chip";
@@ -182,7 +183,7 @@ export default function SettingsScreen() {
                 <span className="t-body-md settings-row-label settings-nav-label">{t("settings.diagnostics.row")}</span>
                 <span className="t-body-sm settings-hint settings-nav-hint">{t("settings.diagnostics.rowHint")}</span>
               </span>
-              <ChevronRight size={20} aria-hidden />
+              <ChevronRight size={iconSize.lg} aria-hidden />
             </button>
           </section>
 
@@ -193,7 +194,7 @@ export default function SettingsScreen() {
                 <span className="t-body-md settings-row-label settings-nav-label">{t("settings.about.row")}</span>
                 <span className="t-body-sm settings-hint settings-nav-hint">{t("settings.about.rowHint")}</span>
               </span>
-              <ChevronRight size={20} aria-hidden />
+              <ChevronRight size={iconSize.lg} aria-hidden />
             </button>
           </section>
         </div>

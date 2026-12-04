@@ -1,4 +1,5 @@
 import { t } from "@ryuunest/i18n";
+import { iconSize } from "@ryuunest/ui-tokens";
 
 import { X } from "../icons";
 import Button from "./Button";
@@ -53,7 +54,7 @@ export default function Banner({
             aria-label={t("actions.close")}
             data-testid={testID === undefined ? undefined : `${testID}-close`}
           >
-            <X size={16} aria-hidden />
+            <X size={iconSize.md} aria-hidden />
           </button>
         )}
       </div>

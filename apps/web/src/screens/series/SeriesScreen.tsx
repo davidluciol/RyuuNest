@@ -14,6 +14,7 @@ import { Heart, HeartOff } from "../../icons";
 import { readerPath } from "../../routes";
 import { useServices } from "../../services/ServicesContext";
 import { blursSeriesCover } from "@ryuunest/mobile-src/screens/series/seriesLogic";
+import { iconSize } from "@ryuunest/ui-tokens";
 import "./series.css";
 import {
   chapterStateOf,
@@ -147,7 +148,7 @@ function SeriesReady({
           <Button
             variant="secondary"
             label={t(data.favorite ? "series.favorited" : "series.favorite")}
-            icon={data.favorite ? <Heart size={16} aria-hidden /> : <HeartOff size={16} aria-hidden />}
+            icon={data.favorite ? <Heart size={iconSize.md} aria-hidden /> : <HeartOff size={iconSize.md} aria-hidden />}
             onClick={onToggleFavorite}
             testID="series-favorite"
           />

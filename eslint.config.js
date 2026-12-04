@@ -39,8 +39,8 @@ export default tseslint.config(
     },
   },
   {
-    // F74 — los iconos de la app móvil usan `iconSize`/`spacing`, no `size={N}`.
-    files: ["apps/mobile/src/**/*.tsx"],
+    // F74 — los iconos de móvil y web usan `iconSize`/`markers`/`spacing`, no `size={N}`.
+    files: ["apps/mobile/src/**/*.tsx", "apps/web/src/**/*.tsx"],
     plugins: { ryuunest },
     rules: { "ryuunest/no-design-literals": ["error", { jsxSize: true }] },
   },

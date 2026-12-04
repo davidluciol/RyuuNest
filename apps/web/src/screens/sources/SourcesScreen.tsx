@@ -15,6 +15,7 @@ import {
 } from "@ryuunest/mobile-src/screens/sources/sourcesView";
 import type { SourcesFlow } from "@ryuunest/mobile-src/screens/sources/sourcesFlow";
 import type { SourcesController } from "@ryuunest/mobile-src/screens/sources/sourcesController";
+import { iconSize } from "@ryuunest/ui-tokens";
 import { Plus, RefreshCw, Trash2, TriangleAlert } from "../../icons";
 
 import Badge from "../../components/Badge";
@@ -162,7 +163,7 @@ function SourcesReady({
         <Button
           variant="primary"
           label={t("actions.addRepository")}
-          icon={<Plus size={18} aria-hidden />}
+          icon={<Plus size={iconSize.lg} aria-hidden />}
           onClick={() => controller.openAddRepo()}
           testID="sources-add-repo"
         />
@@ -182,14 +183,14 @@ function SourcesReady({
                 <Button
                   variant="secondary"
                   label={t("sources.repo.sync")}
-                  icon={<RefreshCw size={16} aria-hidden />}
+                  icon={<RefreshCw size={iconSize.md} aria-hidden />}
                   onClick={() => void controller.syncRepo(repo.id)}
                   testID={`repo-sync-${repo.id}`}
                 />
                 <Button
                   variant="destructive"
                   label={t("sources.repo.remove")}
-                  icon={<Trash2 size={16} aria-hidden />}
+                  icon={<Trash2 size={iconSize.md} aria-hidden />}
                   onClick={() => controller.askRemoveRepo(repo.id)}
                   testID={`repo-remove-${repo.id}`}
                 />
@@ -263,7 +264,7 @@ function ModuleRow({ module, onAction }: { module: SourceModule; onAction: () =>
           <span className="t-body-sm sources-row-permissions" data-testid={`module-${module.id}-permissions`}>
             {modulePermissions(module).map((permission) => (
               <span key={permission} className="sources-permission">
-                <TriangleAlert size={14} aria-hidden />
+                <TriangleAlert size={iconSize.sm} aria-hidden />
                 {t(PERMISSION_LABEL_KEYS[permission])}
               </span>
             ))}

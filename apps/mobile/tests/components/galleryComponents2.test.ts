@@ -37,6 +37,7 @@ describe("galería con componentes base 2 (F07)", () => {
       "gallery.component.folderCard",
       "gallery.component.homeScreen",
       "gallery.component.libraryCard",
+      "gallery.component.pendingCard",
       "gallery.component.libraryScreen",
       "gallery.component.modulePicker",
       "gallery.component.discoverScreen",
