@@ -34,6 +34,7 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
 - **F103 restos (2026-11-28):** «Mandar reporte» en el error por página del lector; versión del módulo instalado añadida sola al reporte (`appReport` la busca en `ModuleRegistry`); «Copiar el reporte» (portapapeles) y «¿Ya está reportado?» (búsqueda de la huella en issues, en el navegador).
 - **Release (2026-11-27):** Acerca de con artistas (móvil y web), raíz ordenada (`docs/`), licencias GPL-3.0 + CC BY-NC-ND 4.0, logo final, iconos de app/web/extensión y APK 1.0.0.
 - **Tareas Baja (2026-11-28):** «Continuar» salta al siguiente si ya está leído y F75 (#197), F74 (#198), splash F101 en código e informe iOS F102 (`docs/ios-distribucion.md`).
+- **Tareas Alta (2026-12-03, rama `feature/alta-lector-tv`):** ZonaTMO preventivo (#236), F22 decidido con lanzador de TV (#235) y F23 lector con D-pad (#237). Sin probar en TV: lista «📺 Solo en TV» en `tasks/todo.md`.
 
 ## 3. Decisiones vigentes (resumen; detalle en el archivo)
 
@@ -97,6 +98,9 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
 - P-225 T45 coste de listas (2026-12-01, Models #38): hitomi 0.2.2 cachea galerías (200, FIFO) y `gg.js` (5 min) por instancia; no reduce la primera carga. `galleryblock` da 404 y `Range` corto no sirve. Tarjetas perezosas descartadas por ahora (cambio de contrato). **Versión de la app 1.1.1** (`pnpm release bump fix`, sin tag, APK, release ni OTA: publicación suspendida).
 - P-226 Cargas perezosas de Hitomi (humano, 2026-12-01): «tarjeta mínima + completar al ver». Medido en el POCO con hitomi 0.2.2: «Ver más» de la misma lista = 1 petición (antes ~25); la primera carga de Aventuras sigue en 77 peticiones y ~20 s. Contrato en SPEC §6.3 (`pending`, `summaries?`).
 - P-227 T45 implementado (2026-12-01): núcleo (`pending`, `summaries?`, `guardApi`), Descubrir móvil (esqueleto, lotes de 6, caché, reintento, carruseles con FlatList) y hitomi 0.3.0 (`minAppVersion` 1.2.0); app 1.2.0 sin publicar. Medido en el POCO: primera carga de Aventuras con Hitomi 77 → 29 peticiones (~7 s por el espaciado de 250 ms del host); «Ver más» de la misma lista sigue en 1 petición. Pendiente: Models PR y probar el reintento de una tarjeta fallida a mano.
+- P-228 F22 (agente por encargo del humano, 2026-12-03): riel TV 240 (`breakpoints.desktopRail`, sin token propio), márgenes 48×32, ×1,25 sin zoom al enfocar (coste en la MiBox, sin animación), ×1,25 solo en shell y lector (Android TV ya da ~960×540 dp; el resto se juzga en la MiBox), detección única `IS_TV` (`src/tv/isTv.ts`) y plugin `withAndroidTv` (`LEANBACK_LAUNCHER`, leanback y táctil opcionales; sin banner). `orientation: portrait` no se toca.
+- P-229 ZonaTMO «se traba al bajar rápido» (2026-12-03): no se reprodujo en Expo Go (ver `tasks/todo.md`). Arreglo preventivo a petición del humano: en Android la compensación de altura la hace `maintainVisibleContentPosition` (`scrollToPreservingMomentum`; un `scrollTo` de JS corta el fling), con cada página hija directa del ScrollView y separador de 1 px solo en nativo; en web sigue el ancla JS. Al cambiar de capítulo o salir, `Image.clearMemoryCache()`.
+- P-230 F23 (2026-12-03): D-pad sin `react-native-tvos`: RN 0.86 emite `onHWKeyEvent` desde `ReactRootView` (también en Fabric). En Android el ScrollView del lector retiene el foco: con las barras visibles en TV deja de ser enfocable (`scrollEnabled`) y el foco pasa a ellas («Cerrar lector» primero). `focus()` imperativo está tras un flag desactivado.
 - P-221 **NSFW apagado = visible y difuminado** (humano, 2026-12-01; reemplaza RF-35/RF-36 y la regla «oculto» de P-172): con el interruptor apagado las obras NSFW salen difuminadas en Inicio, Tesoros, Aventuras (y web); tocarlas abre la ficha, también difuminada; encendido, nítidas. El chip de Tesoros pasa a «Solo NSFW». Por etapas: PR móvil (Inicio, Tesoros, Ver todas) → PR Aventuras y web. Fuera: vista de apps recientes (nativo).
 
 ## 4. Pendientes y preguntas abiertas
@@ -119,10 +123,10 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
   - Issues cerrados por los PR: #181, #182, #183 (RyuuNest); #30, #31 (Models).
 - **Release v1.0.0 (2026-11-28):** APK de EAS (build `88bc7dd8`) publicada en GitHub con su SHA-256 e instalada en el POCO; pruebas de la tanda verificadas (detalle en `tasks/todo.archive.md`). FanFox +18 resuelto.
 - ✅ **Hitomi no montaba** («Code point out of bounds», 2026-11-28): resuelto en los dos lados. Models#36: hitomi 0.2.1 sin pruebas ni fixtures, y regla «nada binario en el `.zip`». #195: `utf8Decode` da U+FFFD por encima de U+10FFFF. Primer OTA publicado (`ac57c8cd`); verificado en el POCO junto con T45 (búsqueda y `Range`). Los OTA en modo no interactivo exigen `--environment preview`.
-- 🐞 **ZonaTMO:** el lector se traba al bajar rápido tras cargar el capítulo (posible rendimiento; más visible en «Es hora de entrenar a las chicas malas» y «¡Nunca me doblegaré!», capítulos largos).
+- 🧍 **ZonaTMO (P-229):** no reproducido en Expo Go; arreglo preventivo sin confirmar con gesto real y APK.
 - 🧍 **FA3:** quizá entre el primer artista el 2026-11-28.
 - 🧍 **Extensión:** probarla en Chrome y Firefox reales, AC-10, origen de producción de la PWA (P-116) y textos `extension.*` (P-120).
-- 🧍 **MiBox 4:** F23, F22 (preguntas del PR #165), F37, AC-6, AC-12.
+- 🧍 **MiBox 4:** F22/F23 en código (P-228, P-230) sin probar en TV: lista «📺 Solo en TV» de `tasks/todo.md`; además F37, AC-6, AC-12.
 - 🧍 **Checkpoints** G, H, P-A, I, P-C, P-D y J sin revisar.
 - 🧍 Tope de imágenes (P-45) y cierre de T05; org npm `@ryuunest` (se crea en la web de npm).
 - VisorManga: republicarlo cuando vuelva `imgvtmo.com`.

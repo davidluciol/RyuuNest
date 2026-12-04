@@ -43,7 +43,8 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 - [ ] **Avisos (#207):** toast de módulos con actualización sobre la barra y que «Ver» abra la hoja (hace falta un módulo con actualización)
 - [ ] **Bienvenida (#210):** revisar los textos `onboarding.*` de `es.json`; añadir un repositorio propio; «reducir movimiento»; texto al 200 % (también F34 en el S25 con `font_scale 2.0`)
 - [ ] **Reportes y enlaces:** mandar un reporte por GitHub y otro por correo y que la Action etiquete o cierre el duplicado (F103); `adb shell am start -d "ryuunest://add-repo?url=https://…"` abre la hoja (G5)
-- [ ] **Rendimiento:** cuadros (`dumpsys gfxinfo`) y memoria en un capítulo de ~100 páginas (R2) y el lector que se traba en ZonaTMO (ver su tarea)
+- [ ] **Rendimiento:** cuadros (`dumpsys gfxinfo`) y memoria en un capítulo de ~100 páginas (R2)
+- [ ] **ZonaTMO (#236):** deslizar rápido con el dedo justo cuando termina de cargar un capítulo largo («¡Nunca me doblegaré!»): no se traba ni salta; leer 8 capítulos seguidos y que no se vuelva lento (`dumpsys meminfo host.exp.exponent` antes y después); en vertical, tocar oculta las barras y mantener las muestra; abrir en la página 0 no salta al final de esa página
 
 **Solo con APK** (esperan a que se levante la suspensión; Expo Go no los cubre):
 - [ ] Icono adaptativo/monocromo y arranque en frío (F73); splash sin destello blanco (F101, cambio nativo: no llega por OTA)
@@ -51,6 +52,15 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 - [ ] «Vaciar caché de imágenes» vacía la caché de disco (R2)
 - [ ] Anti-bot (F100): `adb logcat -s RyuuNestCookie` emite `cf_clearance` en la APK
 - [ ] Toast de APK nueva (solo con un release más nuevo) y primer uso en la APK 1.1.0
+
+**📺 Solo en TV (MiBox 4, APK)** (F22/F23; nada de esto se ha visto en una TV):
+- [ ] La app aparece en la pantalla de inicio de Android TV (plugin `withAndroidTv`, sin banner: usa el icono) y se ve en horizontal pese a `orientation: portrait`; si sale girada o con bandas, abrir tarea
+- [ ] Riel de 240 y márgenes 48×32 sin recorte por overscan; foco inicial visible y anillo 2 px `accent` en cada paso
+- [ ] Recorrer los 5 destinos y todas las pantallas solo con el mando (AC-9), incluidas hojas y el primer uso, que ofrece «Importar respaldo»
+- [ ] Legibilidad a 3 m sin el ×1,25 en el resto de pantallas (solo shell y lector lo llevan, P-228); si se lee pequeño, tarea aparte
+- [ ] Lector vertical: ↑/↓ bajan y suben un 80 % de pantalla; ←/→ página; OK muestra las barras con el foco en «Cerrar lector», el D-pad las recorre y se ocultan solas a los 3 s sin tocar nada; Atrás sale. Ojo: dos OK seguidos cierran el lector
+- [ ] Lector paginado (I→D y D→I): ←/→ y ↑/↓ cambian de página; tarjeta de fin y siguiente capítulo con el mando
+- [ ] Capítulo vertical de 60 imágenes completo sin cierres (AC-6) con `dumpsys meminfo`; y RNF-3: foco sin retrasos perceptibles
 
 
 ---
@@ -120,7 +130,7 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 ### Posible bug · ZonaTMO: el lector se traba al bajar rápido `[FE · Alta · N4]` 🧍
 
-- [ ] Al deslizar rápido hacia abajo justo cuando el capítulo termina de cargar, el lector vertical se vuelve lento y se «traba» (visto en 3 mangas; más en dos largos: «Es hora de entrenar a las chicas malas» y «¡Nunca me doblegaré!»). Medir antes de tocar: cuadros (`dumpsys gfxinfo`), memoria y descargas con APK; comparar con otro módulo para saber si es del lector o de ZonaTMO (tamaño de las imágenes)
+- [x] Medido en el POCO con Expo Go (2026-12-03, 8 capítulos de «¡Es hora de entrenar a las chicas malas!» con `adb input swipe` rápido): tirones 0,4–0,9 %, **0** correcciones de scroll, memoria estable entre capítulos (PSS 711 → 845–955 MB leyendo, ~703 MB al salir). **No se reprodujo.** Arreglo preventivo pedido por el humano (#236, P-229): compensación nativa del scroll sin cortar la inercia y caché de memoria de imágenes vaciada al dejar el capítulo (Native Heap 625 → 355 MB al salir). Falta probarlo con gesto real y APK (ver «📱 Verificación general»)
 
 ### VisorManga fuera del índice `[Ops · Baja · N1]` 🧍
 
@@ -160,8 +170,7 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 Dep: F22 · `apps/mobile/src/screens/reader/tv/*`
 
-- [ ] Todas las acciones del lector solo con control remoto (AC-9); controles grandes; sin animaciones
-- Verif: 🧍 leer un capítulo completo en la MiBox 4 (AC-9, AC-6)
+- [x] Todas las acciones del lector solo con control remoto (RF-25): `readerKeys` + `useReaderKeys` (`onHWKeyEvent` sin `react-native-tvos`), barras ×1,25 y foco que llega a ellas (#237, P-230). Probado en el POCO con `adb keyevent` y en web (`readerTv.cjs`). Verificación en «📺 Solo en TV»
 
 ### R2 Estados por página: restos `[FE · Baja · N2]`
 
@@ -250,8 +259,7 @@ Dep: F22 · `apps/mobile/src/screens/reader/tv/*`
 
 ### F22 Riel lateral TV: preguntas abiertas `[FE · Alta · N4]` 🧍
 
-- [ ] Decidir (PR #165): ancho del riel TV (hoy 240), márgenes seguros (48×32), zoom del enfocado vs escalar tamaños, ×1,25 en el resto de pantallas, `isTvLike()` → `isTvDevice`
-- Verif: 🧍 recorrer los 5 destinos en la MiBox 4
+- [x] Decidido (2026-12-03, #235, P-228): riel 240 (`breakpoints.desktopRail`), márgenes 48×32, ×1,25 sin zoom al enfocar, ×1,25 solo en shell y lector, `IS_TV` único (`src/tv/isTv.ts`) y plugin `withAndroidTv` (lanzador de TV). Verificación en «📺 Solo en TV»
 
 ### F37 / F28 Recorrido y capturas en la MiBox 4 `[FE/QA · Baja · N2]` 🧍
 
