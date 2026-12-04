@@ -89,7 +89,7 @@ También puedes **exportar e importar un respaldo JSON** de tu biblioteca y conf
 
 | Plataforma | Cómo acceder | Estado |
 | :--- | :--- | :--- |
-| **Android** | [Descarga el APK oficial de la última versión](https://github.com/davidluciol/RyuuNest/releases/latest) | **APK v1.0.0 publicado** |
+| **Android** | [Descarga el APK oficial de la última versión](https://github.com/davidluciol/RyuuNest/releases/latest) | **APK v1.2.0 publicado** |
 | **Android TV** | Proyecto con interfaz y navegación para control remoto | Implementado en código; pendiente de verificación en dispositivo |
 | **Web / PWA** | Cliente web con extensión de navegador para las peticiones de red | Implementado en el repositorio; sin URL pública de instalación anunciada |
 | **iPhone / iOS** | Consulta [el estudio de distribución](docs/ios-distribucion.md) | Sin compilación pública ni instalación oficial disponible |
@@ -110,7 +110,7 @@ Toca un título para expandirlo o contraerlo.
    | arm64-v8a (ARM 64 bits) | La mayoría de los teléfonos actuales. |
    | armeabi-v7a (ARM 32 bits) | Equipos antiguos o con Android de 32 bits. |
 
-   Si la versión trae un solo `.apk`, usa ese. No hay APK para Intel/AMD (x86).
+   Si la versión trae un solo `.apk`, usa ese. Para Intel/AMD (x86) usa la universal.
 3. Abre el archivo descargado. Si Android lo pide, permite **instalar apps desconocidas** para el navegador o el gestor de archivos que estás usando (el nombre del ajuste cambia según el fabricante) y vuelve atrás.
 4. Pulsa **Instalar** y abre RyuuNest.
 5. **Para actualizar**, instala la APK nueva encima, sin desinstalar: desinstalar borra tus datos. Exporta antes un respaldo desde Ajustes.

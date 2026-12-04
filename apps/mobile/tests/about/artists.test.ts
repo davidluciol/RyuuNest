@@ -63,9 +63,9 @@ describe("SOCIAL_NETWORKS", () => {
 });
 
 describe("ARTISTS", () => {
-  it("#210: Sweetkllrvane con los enlaces del README y su ilustración empaquetada", () => {
+  it("#210: Sweetkllrvane con los enlaces del README sin ilustración hasta su aceptación escrita", () => {
     const artist = ARTISTS.find((item) => item.id === "sweetkllrvane");
-    expect(artist?.image).toBeDefined();
+    expect(artist?.image).toBeUndefined();
     expect(safeLinks(artist as Artist).map((link) => link.url)).toEqual([
       "https://sweetkllrvane.carrd.co/",
       "https://www.instagram.com/sweetkllrvane/",
