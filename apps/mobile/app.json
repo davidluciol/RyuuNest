@@ -27,6 +27,7 @@
       "expo-sharing",
       "expo-secure-store",
       "./plugins/withOkHttpPing.js",
+      "./plugins/withAndroidTv.js",
       [
         "expo-splash-screen",
         {
