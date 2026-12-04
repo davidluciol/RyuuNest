@@ -1,7 +1,17 @@
 // single-use: barras superior e inferior del lector (RF-22); no tienen sentido fuera de él.
 import { Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { activeColors, radii, spacing, typography } from "@ryuunest/ui-tokens";
+import {
+  activeColors,
+  densities,
+  radii,
+  scaleSize,
+  scaleStyle,
+  spacing,
+  touchTarget,
+  typography,
+  type TypeStyle,
+} from "@ryuunest/ui-tokens";
 
 import { textStyle } from "../../components/textStyle";
 import { ArrowLeft, ChevronDown, ChevronRight, List, Rows3 } from "../../icons";
@@ -10,6 +20,7 @@ import { percentOf } from "../../reader/readerLayout";
 import { readerBarStyle, readerIconButtonStyle } from "./readerStyles";
 import FocusPressable from "../../components/FocusPressable";
 import { themedStyles } from "../../components/themedStyles";
+import { IS_TV } from "../../tv/isTv";
 
 /**
  * F18 — controles mínimos del lector (RF-22): cerrar, título, selector de capítulo y modo de
@@ -18,6 +29,12 @@ import { themedStyles } from "../../components/themedStyles";
  */
 
 const colors = activeColors;
+
+/** F23: en TV, controles grandes (×1,25, SPEC §11.9); en el resto, factor 1. */
+const SCALE = IS_TV ? densities.tv.fontScale : 1;
+const size = (value: number) => scaleSize(value, SCALE);
+const text = (style: TypeStyle) => textStyle(scaleStyle(style, SCALE));
+const ICON_BUTTON = size(touchTarget.min);
 
 export interface ReaderTopBarProps {
   title: string;
@@ -35,6 +52,7 @@ export function ReaderTopBar({
   onOpenChapters,
 }: ReaderTopBarProps) {
   const insets = useSafeAreaInsets();
+
   return (
     <View
       testID="reader-top-bar"
@@ -44,9 +62,12 @@ export function ReaderTopBar({
         accessibilityRole="button"
         accessibilityLabel={t("reader.close")}
         onPress={onClose}
-        style={readerIconButtonStyle()}
+        style={[
+          readerIconButtonStyle(),
+          { width: ICON_BUTTON, height: ICON_BUTTON, borderRadius: ICON_BUTTON / 2 },
+        ]}
       >
-        <ArrowLeft size={spacing.lg} color={colors.textPrimary} />
+        <ArrowLeft size={size(spacing.lg)} color={colors.textPrimary} />
       </FocusPressable>
       <View style={styles.titles}>
         <Text style={styles.title}>{title}</Text>
@@ -61,9 +82,9 @@ export function ReaderTopBar({
         onPress={onOpenChapters}
         style={styles.chapterPill}
       >
-        <List size={spacing.md} color={colors.accent} />
+        <List size={size(spacing.md)} color={colors.accent} />
         <Text style={styles.pillLabel}>{chapterShort}</Text>
-        <ChevronDown size={spacing.md} color={colors.textSecondary} />
+        <ChevronDown size={size(spacing.md)} color={colors.textSecondary} />
       </FocusPressable>
     </View>
   );
@@ -117,7 +138,7 @@ export function ReaderBottomBar({
           onPress={onOpenMode}
           style={styles.modePill}
         >
-          <Rows3 size={spacing.md} color={colors.accent} />
+          <Rows3 size={size(spacing.md)} color={colors.accent} />
           <Text style={styles.modeLabel}>{modeLabel}</Text>
         </FocusPressable>
         {next === null ? null : (
@@ -132,7 +153,7 @@ export function ReaderBottomBar({
                 ? t("reader.nextChapter")
                 : t("reader.chapter.short", { number: next.number })}
             </Text>
-            <ChevronRight size={spacing.md} color={colors.progress} />
+            <ChevronRight size={size(spacing.md)} color={colors.progress} />
           </FocusPressable>
         )}
       </View>
@@ -160,7 +181,7 @@ const styles = themedStyles(() => ({
     paddingTop: spacing.sm,
   },
   titles: { flex: 1, minWidth: 0 },
-  title: { ...textStyle(typography.titleLg), color: colors.textPrimary },
+  title: { ...text(typography.titleLg), color: colors.textPrimary },
   subtitleRow: { flexDirection: "row", alignItems: "center", gap: spacing.xs },
   dot: {
     width: spacing.xs,
@@ -168,19 +189,19 @@ const styles = themedStyles(() => ({
     borderRadius: radii.pill,
     backgroundColor: colors.accent,
   },
-  subtitle: { ...textStyle(typography.labelSm), color: colors.textSecondary },
+  subtitle: { ...text(typography.labelSm), color: colors.textSecondary },
   chapterPill: {
     flexDirection: "row",
     alignItems: "center",
     gap: spacing.xxs,
-    minHeight: spacing["2xl"],
+    minHeight: size(spacing["2xl"]),
     paddingHorizontal: spacing.sm,
     borderRadius: radii.pill,
     backgroundColor: colors.surface,
   },
-  pillLabel: { ...textStyle(typography.labelMd), color: colors.textPrimary },
+  pillLabel: { ...text(typography.labelMd), color: colors.textPrimary },
   progress: { flex: 1, gap: spacing.xxs },
-  pageLabel: { ...textStyle(typography.labelMd), color: colors.textPrimary },
+  pageLabel: { ...text(typography.labelMd), color: colors.textPrimary },
   track: {
     height: spacing.xxs,
     borderRadius: radii.pill,
@@ -198,20 +219,20 @@ const styles = themedStyles(() => ({
     flexDirection: "row",
     alignItems: "center",
     gap: spacing.xs,
-    minHeight: spacing["2xl"],
+    minHeight: size(spacing["2xl"]),
     paddingHorizontal: spacing.md,
     borderRadius: radii.pill,
     backgroundColor: colors.badgeBg,
   },
-  modeLabel: { ...textStyle(typography.labelMd), color: colors.accent },
+  modeLabel: { ...text(typography.labelMd), color: colors.accent },
   nextPill: {
     flexDirection: "row",
     alignItems: "center",
     gap: spacing.xxs,
-    minHeight: spacing["2xl"],
+    minHeight: size(spacing["2xl"]),
     paddingHorizontal: spacing.md,
     borderRadius: radii.pill,
     backgroundColor: colors.surface,
   },
-  nextLabel: { ...textStyle(typography.labelMd), color: colors.progress },
+  nextLabel: { ...text(typography.labelMd), color: colors.progress },
 }));
