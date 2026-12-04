@@ -22,4 +22,4 @@ No comprobado: si México admite alguna vía alternativa más allá de las lista
 2. **Ad hoc con cuenta de pago.** Solo para un círculo cerrado: 99 USD/año y registrar cada dispositivo. No sirve como descarga pública.
 3. **No hacer iOS por ahora.** La distribución web exige UE y requisitos difíciles para un proyecto personal, y la extensión de Safari no tiene vía pública fuera de la App Store.
 
-No se tocó `app.json` (iOS) ni el SPEC: se decide primero la opción.
+**Decisión (humano, 2026-12-03): opción 3, no hacer iOS por ahora.** No se tocó `app.json`.

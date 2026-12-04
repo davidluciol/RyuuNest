@@ -35,6 +35,7 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
 - **Release (2026-11-27):** Acerca de con artistas (móvil y web), raíz ordenada (`docs/`), licencias GPL-3.0 + CC BY-NC-ND 4.0, logo final, iconos de app/web/extensión y APK 1.0.0.
 - **Tareas Baja (2026-11-28):** «Continuar» salta al siguiente si ya está leído y F75 (#197), F74 (#198), splash F101 en código e informe iOS F102 (`docs/ios-distribucion.md`).
 - **Tareas Alta (2026-12-03, rama `feature/alta-lector-tv`):** ZonaTMO preventivo (#236), F22 decidido con lanzador de TV (#235) y F23 lector con D-pad (#237). Sin probar en TV: lista «📺 Solo en TV» en `tasks/todo.md`.
+- **Tareas Baja (2026-12-03):** F74 web, panel T05 en Diagnóstico (solo desarrollo) y `PendingCard` en galería (#241); cierres de F102 y limpieza de `tasks/todo.md`.
 
 ## 3. Decisiones vigentes (resumen; detalle en el archivo)
 
@@ -102,6 +103,8 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
 - P-229 ZonaTMO «se traba al bajar rápido» (2026-12-03): no se reprodujo en Expo Go (ver `tasks/todo.md`). Arreglo preventivo a petición del humano: en Android la compensación de altura la hace `maintainVisibleContentPosition` (`scrollToPreservingMomentum`; un `scrollTo` de JS corta el fling), con cada página hija directa del ScrollView y separador de 1 px solo en nativo; en web sigue el ancla JS. Al cambiar de capítulo o salir, `Image.clearMemoryCache()`.
 - P-230 F23 (2026-12-03): D-pad sin `react-native-tvos`: RN 0.86 emite `onHWKeyEvent` desde `ReactRootView` (también en Fabric). En Android el ScrollView del lector retiene el foco: con las barras visibles en TV deja de ser enfocable (`scrollEnabled`) y el foco pasa a ellas («Cerrar lector» primero). `focus()` imperativo está tras un flag desactivado.
 - P-221 **NSFW apagado = visible y difuminado** (humano, 2026-12-01; reemplaza RF-35/RF-36 y la regla «oculto» de P-172): con el interruptor apagado las obras NSFW salen difuminadas en Inicio, Tesoros, Aventuras (y web); tocarlas abre la ficha, también difuminada; encendido, nítidas. El chip de Tesoros pasa a «Solo NSFW». Por etapas: PR móvil (Inicio, Tesoros, Ver todas) → PR Aventuras y web. Fuera: vista de apps recientes (nativo).
+- P-231 **Sin iOS por ahora** (humano, 2026-12-03): opción 3 de `docs/ios-distribucion.md`; cierra el abierto de P-199.
+- P-232 R2 (2026-12-03): no se implementa la descarga sin decodificar; pasa a Intermedia (detalle en `tasks/todo.md`).
 
 ## 4. Pendientes y preguntas abiertas
 
@@ -112,7 +115,7 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
 - 🧍 #209: en la APK, filtro de M440 sin texto (verificar → «Listo» → carga), también tras reiniciar la app, y `adb logcat -s RyuuNestCookie`.
 
 - ▶️ **Retomar:** sección «Retomar aquí» de `tasks/todo.md` (falta el QA con la APK; PR #197, #198 y el de F101 sin fusionar).
-- 🧍 F102: elegir opción de iOS (`docs/ios-distribucion.md`). 🧍 F101: verlo en la próxima APK y decidir si sube la versión.
+- 🧍 F101: verlo en la próxima APK y decidir si sube la versión.
 - 🐞 `series.cjs` y `library.cjs` fallan en `master` (detalle en `tasks/todo.md`).
 
 - 🧍 **Verificar con el APK 1.0.0** todo lo hecho sin prueba en el teléfono (lista en `tasks/todo.md`).
@@ -129,6 +132,8 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
 - 🧍 **MiBox 4:** F22/F23 en código (P-228, P-230) sin probar en TV: lista «📺 Solo en TV» de `tasks/todo.md`; además F37, AC-6, AC-12.
 - 🧍 **Checkpoints** G, H, P-A, I, P-C, P-D y J sin revisar.
 - 🧍 Tope de imágenes (P-45) y cierre de T05; org npm `@ryuunest` (se crea en la web de npm).
+- 🧍 F103 «Ocurrencias»: aplazado hasta que exista un PAT con permiso de proyectos.
+- ¿Debe ZonaTMO marcar `nsfw` obras como «¡Es hora de entrenar a las chicas malas!»? Hoy salen nítidas con NSFW apagado.
 - VisorManga: republicarlo cuando vuelva `imgvtmo.com`.
 
 ## 5. Avisos operativos

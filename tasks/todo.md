@@ -12,10 +12,11 @@
 PR #213–#217 y #219 fusionados (#207–#211, v1.1.0); #220 (insignia «18+» solo NSFW) abierto. ⛔ Publicación suspendida hasta el permiso escrito de Sweetkllrvane.
 
 **Falta:**
-1. 🧍 La pasada única de «📱 Verificación general con Expo Go» (todas las comprobaciones en el teléfono están ahí, no repartidas).
+1. 🧍 La pasada de «📱 Verificación general con Expo Go» (las comprobaciones en teléfono están ahí).
 2. 🧍 Aceptación escrita de Sweetkllrvane (desbloquea APK, release y OTA).
-3. #212: hecho en Guarida (carpetas), carruseles «Recientes» y de Aventuras con avance parcial (`carouselCardWidth`) y galería; falta solo la verificación en el teléfono.
-4. Código pendiente: web (#211: carpetas en Inicio, NSFW en Tesoros), ilustraciones (F70/F71), iconos web (F74), cookies.
+3. Código pendiente: web (#211: carpetas en Inicio, NSFW en Tesoros), ilustraciones (F70/F71), R2, cookies, icono de «Favoritos» en Guarida y 3 e2e web que fallan.
+
+---
 
 ## Cómo está organizado (Regla 15 de `AGENTS.md`)
 
@@ -23,10 +24,10 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 | Sección | Lote sugerido (una sesión) |
 |---|---|
-| Recursos | F101 → F75 → F74 → F70 → F71 (FA3 y F102 son 🧍) |
+| Recursos | F70 → F71 (FA3 es 🧍) |
 | Portales | bug FanFox → hallazgo ZonaTMO → T45 (decidir) → F100 (cuando Cloudflare bloquee) |
 | Ajustes | cookies |
-| Lector | R2 (restos upstream) |
+| Lector | R2 (descarga sin decodificar) |
 | General | F103 (restos) → G3/T05 |
 
 ---
@@ -45,6 +46,8 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 - [ ] **Reportes y enlaces:** mandar un reporte por GitHub y otro por correo y que la Action etiquete o cierre el duplicado (F103); `adb shell am start -d "ryuunest://add-repo?url=https://…"` abre la hoja (G5)
 - [ ] **Rendimiento:** cuadros (`dumpsys gfxinfo`) y memoria en un capítulo de ~100 páginas (R2)
 - [ ] **ZonaTMO (#236):** deslizar rápido con el dedo justo cuando termina de cargar un capítulo largo («¡Nunca me doblegaré!»): no se traba ni salta; leer 8 capítulos seguidos y que no se vuelva lento (`dumpsys meminfo host.exp.exponent` antes y después); en vertical, tocar oculta las barras y mantener las muestra; abrir en la página 0 no salta al final de esa página
+
+Visto por el agente en el POCO (2026-12-03, Expo Go, rama de #241): NSFW apagado difumina en Guarida las obras marcadas `nsfw`; «¡Es hora de entrenar a las chicas malas!» (ZonaTMO) **no** viene marcada y sale nítida; ojo visto/no visto; la bienvenida abre; en Aventuras la siguiente portada asoma.
 
 **Solo con APK** (esperan a que se levante la suspensión; Expo Go no los cubre):
 - [ ] Icono adaptativo/monocromo y arranque en frío (F73); splash sin destello blanco (F101, cambio nativo: no llega por OTA)
@@ -75,10 +78,6 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 - [ ] 🧍 Aceptación escrita de Sweetkllrvane (`LICENSE-ART.md`)
 - [ ] Cuando haya capturas reales (datos ficticios, WebP < 60 KB), carrusel de una sección por vista en «Conoce tu guarida»
 
-### Web: restos vistos en el #211 `[FE · Intermedia · N3]`
-
-- [x] Desenfoque de portadas NSFW (RF-36, P-221): hecho en Inicio, Tesoros, «Ver todas», Aventuras y la **ficha** (móvil y web). Portales solo lista módulos (sin portadas) y Recomendados es Aventuras: nada más que difuminar
-
 ---
 
 ## 🚪 Portales (Fuentes y módulos)
@@ -94,7 +93,7 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 - [x] Decidido (humano, 2026-12-01): tarjetas perezosas, «tarjeta mínima + completar al ver». Contrato en SPEC §6.3 (aprobado al pedir su implementación)
 - [x] Núcleo: `pending` y `summaries?` en `types.ts`, `guardApi` y pruebas del contrato
 - [x] Móvil (Descubrir): esqueleto de altura fija, lotes de 6 de lo montado, caché por `(moduleId, id)`, reintento; carruseles virtualizados. POCO medido con `[host-timing]`
-- [ ] Web de Descubrir (pantalla propia, módulos de ejemplo sin `pending`): sin cambios; galería del esqueleto `PendingCard` pendiente
+- [x] `PendingCard` en la galería (#241). La Descubrir web no cambia (módulos de ejemplo sin `pending`)
 - [x] Models: hitomi 0.3.0 (rama `feature/hitomi-0.3.0`, `minAppVersion` 1.2.0). POCO: primera carga de Aventuras 77 → 29 peticiones (25 galerías de las tarjetas montadas en una pantalla de 3200 px + 3 listas + `gg.js`); la meta de ~5 no se alcanza porque cada tarjeta montada cuesta una galería
 - [x] Versión de la app 1.2.0 (sin publicar)
 - [ ] 🧍 Medir en el POCO con hitomi 0.2.2 (cuando se fusione Models #38): segunda vista de la misma lista sin tráfico de galerías
@@ -115,19 +114,6 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 - [ ] Priorizar solo cuando el host soporte navegador o cambie el sitio (bloqueos en `todo.archive.md`, T31)
 
-### 🐞 Bug · Hitomi no monta: «Code point out of bounds: 1117921» `[BE · Baja · N2]` (app + `RyuuNest-Models`)
-
-> Visto en el POCO el 2026-11-28 con la APK 1.0.0 nueva: Aventuras → Hitomi falla siempre, antes de pedir nada a la red.
-
-> ✅ Cerrado el 2026-11-28: fusionado, publicado y verificado en el POCO. Archivar en la próxima limpieza.
-
-- [x] Models: hitomi 0.2.1 sin `bin/hitomi.test.js` ni `bin/fixtures/` (12 archivos, 12003 B) y regla «nada binario en el `.zip`» en su AGENTS.md §2.1 → Models#36, fusionado
-- [x] App: `utf8Decode` (`packages/core/src/bytes.ts`) da U+FFFD por encima de U+10FFFF en vez de lanzar; rojo → verde con `[0xF4, 0x90, 0x80, 0x80, 0x61]` → #195, fusionado
-- [x] OTA publicado (EAS Update, canal `preview`, grupo `ac57c8cd`, commit `66208d2`); el POCO lo descargó y lo aplicó al reiniciar
-- [x] 🧍 Con el OTA y **hitomi 0.2.0 aún instalado**, Aventuras → Hitomi monta («Más recientes», «Popular: semana»)
-- [x] 🧍 Portales → «Sincronizar» → «Actualización» → «Actualizar a v0.2.1» → instalado; Hitomi sigue montando
-- [x] 🧍 T45 repetido: ver la sección T45
-
 ### Posible bug · ZonaTMO: el lector se traba al bajar rápido `[FE · Alta · N4]` 🧍
 
 - [x] Medido en el POCO con Expo Go (2026-12-03, 8 capítulos de «¡Es hora de entrenar a las chicas malas!» con `adb input swipe` rápido): tirones 0,4–0,9 %, **0** correcciones de scroll, memoria estable entre capítulos (PSS 711 → 845–955 MB leyendo, ~703 MB al salir). **No se reprodujo.** Arreglo preventivo pedido por el humano (#236, P-229): compensación nativa del scroll sin cortar la inercia y caché de memoria de imágenes vaciada al dejar el capítulo (Native Heap 625 → 355 MB al salir). Falta probarlo con gesto real y APK (ver «📱 Verificación general»)
@@ -135,6 +121,7 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 ### VisorManga fuera del índice `[Ops · Baja · N1]` 🧍
 
 - [ ] Republicarlo (entrada con el `.zip` 0.1.1) cuando vuelva su CDN `imgvtmo.com`
+- 2026-12-03: `imgvtmo.com` sigue fallando en el saludo TLS
 
 ---
 
@@ -147,7 +134,6 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 - **YupManga:** si vuelve `UNSUPPORTED` en el reto, correr el canario y ampliar `miniJs.js`/`boxStyle.js` («Depurar el reto» en `tools/README.md` de Models).
 - **F63:** instalar un módulo **declarativo** y probar el bloqueo de dispositivo con la protección activada.
 - **Diseños sin Stitch:** primer uso, confirmación de instalación y hoja de filtros; validar los textos `state.error.library.*`.
-- **EAS:** añadir `.easignore` (archivo de 156 MB en la subida, P-184).
 
 ---
 
@@ -166,15 +152,10 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 
 ## 📖 Lector y ficha
 
-### F23 Lector para TV (D-pad) `[FE · Alta · N4]`
-
-Dep: F22 · `apps/mobile/src/screens/reader/tv/*`
-
-- [x] Todas las acciones del lector solo con control remoto (RF-25): `readerKeys` + `useReaderKeys` (`onHWKeyEvent` sin `react-native-tvos`), barras ×1,25 y foco que llega a ellas (#237, P-230). Probado en el POCO con `adb keyevent` y en web (`readerTv.cjs`). Verificación en «📺 Solo en TV»
-
-### R2 Estados por página: restos `[FE · Baja · N2]`
+### R2 Estados por página: restos `[FE · Intermedia · N3]`
 
 - [ ] (upstream) `Image.prefetch` de expo-image decodifica cada página a tamaño original solo para dejarla en disco; no hay opción «solo descargar»
+- Investigado (2026-12-03, expo-image 57.0.5): única vía sin decodificar = bajar con `expo-file-system`, sembrar con `Image.writeToCacheAsync(file, cacheKey)` y pintar con ese `cacheKey`. Cambia de cliente HTTP (cabeceras, cookies/anti-bot y espaciado quedan fuera de expo-image), exige separar la web y toca el origen del lector. Medir memoria antes de decidir
 
 ---
 
@@ -211,36 +192,15 @@ Dep: F22 · `apps/mobile/src/screens/reader/tv/*`
 - [ ] `ErrorState` y `LoadingState` con ilustración propia; sin animación en el lector
 - Verif: Playwright + galería
 
-### F74 Auditoría de iconos `[FE · Baja · N2]`
-
-- [x] (#198) Barra inferior y cabecera: un solo juego (`lucide`), tamaños y colores por estado (activo/inactivo/foco) de `ui-tokens`; sustituir por el arte del artista cuando llegue
-- [x] Resto fuera de barra/cabecera (móvil): `iconSize` (sm 14, md 16, lg 20) en `ui-tokens` y lint `jsxSize` que prohíbe `size={N}` en `apps/mobile`
-- [ ] Web: ~27 `size={N}` propios (14–96: iconos de botón, `DragonMarker`); decidir la escala antes de activar `jsxSize` en `apps/web`
-- Verif: Playwright + galería
-
-### F75 Iconos de las carpetas por defecto y del botón «+» `[FE/Arte · Baja · N2]`
-
-- [x] (#197; galería 426/1440 px y Expo Go en el POCO) «Favoritos» (estrella) y «Gemas» (gema) en `FolderCard`, y el «+» verde del botón flotante, con tokens
-- Verif: galería + Playwright
-
-### F101 Pantalla de bienvenida (splash) con el logo `[FE/Arte · Baja · N2]` 🧍
-
-- [x] Código hecho (rama `feature/F101-splash-y-cierre`; `expo-splash-screen` ~57.0.12, logo adaptativo, fondo `dragonNightColors.bg`). La app no configuraba `expo-splash-screen` (posible destello blanco en Android 12+). Splash con el logo con pupila sobre `#0B0E14` (`dragonNightColors.bg`), Android e iPhone; Context7 para el plugin de SDK 57 y **pedir permiso** si hay que instalar el paquete
-- [x] Sin animación ni texto; el color sale del tema
-- Verif: test de `app.json` + 🧍 APK (arranque en frío sin destello blanco)
-
-### F102 Configuración para iPhone (iOS) `[Ops · Baja · N2]` 🧍
-
-> **Decidido (P-199, humano 2026-11-27):** sí habrá iOS, **solo** si se puede instalar fuera de la App Store como un APK (instalación lateral) o como extensión para iOS. Sin App Store.
-
-- [x] (2026-11-28, `docs/ios-distribucion.md`) Investigar (con fuentes, sin suponer) las vías de instalación lateral de un `.ipa` y de una extensión de Safari en iOS fuera de la App Store: requisitos, coste (cuenta de Apple Developer), caducidad de la firma y países donde aplica. Presentar 2–3 opciones al humano
-- [ ] 🧍 Elegir una de las 3 opciones del informe
-- [ ] Si alguna es viable: actualizar SPEC P-3, luego `ios.bundleIdentifier` (propuesta: `io.github.davidluciol.ryuunest`), `supportsTablet` y perfil de EAS para iOS
-- Verif: `eas build -p ios --profile preview` (o `expo prebuild -p ios`) sin errores de configuración
-
 ---
 
 ## 🗂️ General
+
+### Restos vistos el 2026-12-03 `[FE/QA · Baja · N2]`
+
+- [ ] Guarida: la carpeta «Favoritos» muestra el icono genérico y en Tesoros la estrella (F75): `HomeScreen` no pasa `kind` a `FolderCard`
+- [ ] e2e web que fallan igual en `master`: `about.cjs` (espera «sin artistas»), `discover.cjs` y `qaw3.cjs` (no aparece «Popular…»)
+
 
 ### F103 «Mandar reporte»: restos `[FE/Ops · Baja · N2]` 🧍
 
@@ -249,17 +209,14 @@ Dep: F22 · `apps/mobile/src/screens/reader/tv/*`
 - [x] APK (2026-11-29): «Copiar el reporte» desde Diagnóstico y los dos canales abiertos sin enviar; Gmail recibe el texto sin dominios (borrador descartado). GitHub daba error 500: tope del enlace bajado de 8000 a 4000
 - [x] Botón en el error por página del lector y versión del módulo en el reporte (2026-11-28)
 - [x] «Copiar el reporte» y «¿Ya está reportado?» (búsqueda de la huella) (2026-11-28)
-- [ ] GitHub Projects con campo «Ocurrencias» (la Action necesita un token con permiso de proyectos; pedirlo al humano)
+- [ ] (aplazado 2026-12-03: falta el PAT) GitHub Projects con campo «Ocurrencias» (la Action necesita un token con permiso de proyectos; pedirlo al humano)
 - [ ] (después) Bot de Telegram: sin token en el APK; solo si el correo funciona bien
 
 ### G3 / T05 Tope de imágenes y cierre de T05 `[Ops · Baja · N2]` 🧍
 
-- [ ] 🧍 Medir el tope de imágenes (P-45): `ImageCapPanel` no está montado; decidir dónde exponerlo
+- [x] `ImageCapPanel` en Diagnóstico, solo en desarrollo (#241)
+- [ ] 🧍 Medir el tope de imágenes (P-45) con ese panel en Expo Go
 - [ ] 🧍 Confirmar que `ADR-0002` fija versiones Expo/RN/RNTV y el tope medido; marcar T05 ✅
-
-### F22 Riel lateral TV: preguntas abiertas `[FE · Alta · N4]` 🧍
-
-- [x] Decidido (2026-12-03, #235, P-228): riel 240 (`breakpoints.desktopRail`), márgenes 48×32, ×1,25 sin zoom al enfocar, ×1,25 solo en shell y lector, `IS_TV` único (`src/tv/isTv.ts`) y plugin `withAndroidTv` (lanzador de TV). Verificación en «📺 Solo en TV»
 
 ### F37 / F28 Recorrido y capturas en la MiBox 4 `[FE/QA · Baja · N2]` 🧍
 
@@ -278,6 +235,7 @@ Dep: F22 · `apps/mobile/src/screens/reader/tv/*`
 > Avisos de npm al usar `npx eas-cli`: son de `eas-cli`, no de RyuuNest (ninguno está en `pnpm-lock.yaml`). Revisar cuando Expo publique una versión que las actualice.
 
 - [ ] `inflight@1.0.6`, `rimraf@2.4.5`, `glob@6/10`, `http-call@5.3.0`, `uuid@7/8`
+- 2026-12-03: la última sigue siendo `eas-cli@27.11.0`
 - 2026-11-29: `eas-cli@27.11.0` (la última) aún trae `inflight`, `rimraf@2`, `glob@6/10`, `http-call` y `uuid@7/8`. Sigue abierta.
 
 ### 🚩 Checkpoints `[Ops · Baja · N1]` 🧍
