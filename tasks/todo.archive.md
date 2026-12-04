@@ -3449,3 +3449,61 @@ Dep: F32 · S · dispositivos
 
 - [-] *Project references* de TypeScript: no aplica, ningún `tsconfig` usa `paths`
 - [-] `react-native-tvos` contra SDK 57: no se hace; sigue cubierto por P-43
+
+## Archivado el 2026-12-03 (tanda Baja)
+
+> F74 se completó con #241 (web). F102 cerrada sin implementar: no habrá iOS por ahora (P-231).
+
+### Web: restos vistos en el #211 `[FE · Intermedia · N3]`
+
+- [x] Desenfoque de portadas NSFW (RF-36, P-221): hecho en Inicio, Tesoros, «Ver todas», Aventuras y la **ficha** (móvil y web). Portales solo lista módulos (sin portadas) y Recomendados es Aventuras: nada más que difuminar
+
+### 🐞 Bug · Hitomi no monta: «Code point out of bounds: 1117921» `[BE · Baja · N2]` (app + `RyuuNest-Models`)
+
+> Visto en el POCO el 2026-11-28 con la APK 1.0.0 nueva: Aventuras → Hitomi falla siempre, antes de pedir nada a la red.
+
+> ✅ Cerrado el 2026-11-28: fusionado, publicado y verificado en el POCO. Archivar en la próxima limpieza.
+
+- [x] Models: hitomi 0.2.1 sin `bin/hitomi.test.js` ni `bin/fixtures/` (12 archivos, 12003 B) y regla «nada binario en el `.zip`» en su AGENTS.md §2.1 → Models#36, fusionado
+- [x] App: `utf8Decode` (`packages/core/src/bytes.ts`) da U+FFFD por encima de U+10FFFF en vez de lanzar; rojo → verde con `[0xF4, 0x90, 0x80, 0x80, 0x61]` → #195, fusionado
+- [x] OTA publicado (EAS Update, canal `preview`, grupo `ac57c8cd`, commit `66208d2`); el POCO lo descargó y lo aplicó al reiniciar
+- [x] 🧍 Con el OTA y **hitomi 0.2.0 aún instalado**, Aventuras → Hitomi monta («Más recientes», «Popular: semana»)
+- [x] 🧍 Portales → «Sincronizar» → «Actualización» → «Actualizar a v0.2.1» → instalado; Hitomi sigue montando
+- [x] 🧍 T45 repetido: ver la sección T45
+
+### F23 Lector para TV (D-pad) `[FE · Alta · N4]`
+
+Dep: F22 · `apps/mobile/src/screens/reader/tv/*`
+
+- [x] Todas las acciones del lector solo con control remoto (RF-25): `readerKeys` + `useReaderKeys` (`onHWKeyEvent` sin `react-native-tvos`), barras ×1,25 y foco que llega a ellas (#237, P-230). Probado en el POCO con `adb keyevent` y en web (`readerTv.cjs`). Verificación en «📺 Solo en TV»
+
+### F74 Auditoría de iconos `[FE · Baja · N2]`
+
+- [x] (#198) Barra inferior y cabecera: un solo juego (`lucide`), tamaños y colores por estado (activo/inactivo/foco) de `ui-tokens`; sustituir por el arte del artista cuando llegue
+- [x] Resto fuera de barra/cabecera (móvil): `iconSize` (sm 14, md 16, lg 20) en `ui-tokens` y lint `jsxSize` que prohíbe `size={N}` en `apps/mobile`
+- [ ] Web: ~27 `size={N}` propios (14–96: iconos de botón, `DragonMarker`); decidir la escala antes de activar `jsxSize` en `apps/web`
+- Verif: Playwright + galería
+
+### F75 Iconos de las carpetas por defecto y del botón «+» `[FE/Arte · Baja · N2]`
+
+- [x] (#197; galería 426/1440 px y Expo Go en el POCO) «Favoritos» (estrella) y «Gemas» (gema) en `FolderCard`, y el «+» verde del botón flotante, con tokens
+- Verif: galería + Playwright
+
+### F101 Pantalla de bienvenida (splash) con el logo `[FE/Arte · Baja · N2]` 🧍
+
+- [x] Código hecho (rama `feature/F101-splash-y-cierre`; `expo-splash-screen` ~57.0.12, logo adaptativo, fondo `dragonNightColors.bg`). La app no configuraba `expo-splash-screen` (posible destello blanco en Android 12+). Splash con el logo con pupila sobre `#0B0E14` (`dragonNightColors.bg`), Android e iPhone; Context7 para el plugin de SDK 57 y **pedir permiso** si hay que instalar el paquete
+- [x] Sin animación ni texto; el color sale del tema
+- Verif: test de `app.json` + 🧍 APK (arranque en frío sin destello blanco)
+
+### F102 Configuración para iPhone (iOS) `[Ops · Baja · N2]` 🧍
+
+> **Decidido (P-199, humano 2026-11-27):** sí habrá iOS, **solo** si se puede instalar fuera de la App Store como un APK (instalación lateral) o como extensión para iOS. Sin App Store.
+
+- [x] (2026-11-28, `docs/ios-distribucion.md`) Investigar (con fuentes, sin suponer) las vías de instalación lateral de un `.ipa` y de una extensión de Safari en iOS fuera de la App Store: requisitos, coste (cuenta de Apple Developer), caducidad de la firma y países donde aplica. Presentar 2–3 opciones al humano
+- [ ] 🧍 Elegir una de las 3 opciones del informe
+- [ ] Si alguna es viable: actualizar SPEC P-3, luego `ios.bundleIdentifier` (propuesta: `io.github.davidluciol.ryuunest`), `supportsTablet` y perfil de EAS para iOS
+- Verif: `eas build -p ios --profile preview` (o `expo prebuild -p ios`) sin errores de configuración
+
+### F22 Riel lateral TV: preguntas abiertas `[FE · Alta · N4]` 🧍
+
+- [x] Decidido (2026-12-03, #235, P-228): riel 240 (`breakpoints.desktopRail`), márgenes 48×32, ×1,25 sin zoom al enfocar, ×1,25 solo en shell y lector, `IS_TV` único (`src/tv/isTv.ts`) y plugin `withAndroidTv` (lanzador de TV). Verificación en «📺 Solo en TV»

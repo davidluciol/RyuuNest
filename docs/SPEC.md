@@ -858,7 +858,7 @@ Todo estado vacío o de error lleva una acción siguiente (añadir repo, reinten
 - **React Native para TV:** se usa el proyecto React Native TV (`react-native-tvos`) como dependencia `react-native` dentro de Expo, con su plugin de configuración. Su versión debe coincidir con la del SDK de Expo, y se fija en la Fase 0.
 - **Navegación con foco** en TV con una librería de navegación espacial, a elegir en la Fase 0.
 - **Foco y escala en TV:** anillo de 2 px `accent` con separación de 2 px y tipografía a 1,25× (11.9).
-- Sin iOS y sin publicación en tiendas: distribución por APK directo (releases de GitHub) y PWA. La app **no irá a Google Play** (hace scraping; decisión del humano 2026-11-21), así que sus políticas, incluida la de usar un WebView para superar protecciones, no aplican.
+- Sin iOS (confirmado el 2026-12-03, `docs/ios-distribucion.md`) y sin publicación en tiendas: distribución por APK directo (releases de GitHub) y PWA. La app **no irá a Google Play** (hace scraping; decisión del humano 2026-11-21), así que sus políticas, incluida la de usar un WebView para superar protecciones, no aplican.
 
 ---
 
