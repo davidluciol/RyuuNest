@@ -1,4 +1,5 @@
 import { t } from "@ryuunest/i18n";
+import { iconSize } from "@ryuunest/ui-tokens";
 
 import { Eye, EyeOff } from "../icons";
 import "./readToggle.css";
@@ -30,7 +31,7 @@ export default function ReadToggle({
       onClick={() => onToggle(!read)}
       data-testid={testID}
     >
-      <Icon size={20} aria-hidden />
+      <Icon size={iconSize.lg} aria-hidden />
     </button>
   );
 }

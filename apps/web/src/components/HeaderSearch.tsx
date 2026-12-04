@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 
 import { t } from "@ryuunest/i18n";
+import { iconSize } from "@ryuunest/ui-tokens";
 
 import { Search, X } from "../icons";
 import { discoverSearchPath } from "../routes";
@@ -30,7 +31,7 @@ export default function HeaderSearch() {
         data-testid="header-search-open"
         onClick={() => setOpen(true)}
       >
-        <Search size={20} aria-hidden />
+        <Search size={iconSize.lg} aria-hidden />
       </button>
     );
   }
@@ -63,7 +64,7 @@ export default function HeaderSearch() {
         data-testid="header-search-close"
         onClick={close}
       >
-        <X size={20} aria-hidden />
+        <X size={iconSize.lg} aria-hidden />
       </button>
     </form>
   );

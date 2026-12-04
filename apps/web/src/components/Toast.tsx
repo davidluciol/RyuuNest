@@ -5,6 +5,7 @@ import { type ErrorSeverity } from "@ryuunest/mobile-src/components/errorNoticeS
 import { X } from "../icons";
 import "./toast.css";
 import { t } from "@ryuunest/i18n";
+import { iconSize } from "@ryuunest/ui-tokens";
 
 /**
  * F25 — aviso transitorio (P-72): se cierra solo a los 4 s y no bloquea. Para
@@ -32,7 +33,7 @@ export default function Toast({ message, severity = "error", onClose, testID }: 
       <span className="t-body-md toast-message">{message}</span>
       {onClose !== undefined && (
         <button type="button" className="toast-close" onClick={onClose} aria-label={t("toast.close")}>
-          <X size={16} aria-hidden />
+          <X size={iconSize.md} aria-hidden />
         </button>
       )}
     </div>

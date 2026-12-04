@@ -106,7 +106,7 @@ const noDesignLiterals = {
       description:
         "Prohíbe colores y medidas literales en la interfaz: todo sale de @ryuunest/ui-tokens (SPEC §11.11).",
     },
-    // `jsxSize`: marca también `size={N}` (F74); solo apps/mobile lo activa (la web tiene tamaños propios pendientes).
+    // `jsxSize`: marca también `size={N}` (F74); lo activan apps/mobile y apps/web.
     schema: [{ type: "object", properties: { jsxSize: { type: "boolean" } }, additionalProperties: false }],
     messages: {
       color:

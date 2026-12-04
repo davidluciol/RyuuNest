@@ -6,6 +6,7 @@ import { Trash2 } from "../icons";
 import Button from "./Button";
 import "./confirmDialog.css";
 import { t } from "@ryuunest/i18n";
+import { iconSize } from "@ryuunest/ui-tokens";
 
 /**
  * F34.2 — confirmación de una acción con consecuencias (reemplazar el respaldo, desinstalar,
@@ -49,7 +50,7 @@ export default function ConfirmDialog({
   message,
   subject,
   confirmLabel,
-  confirmIcon = <Trash2 size={16} aria-hidden />,
+  confirmIcon = <Trash2 size={iconSize.md} aria-hidden />,
   cancelLabel = t("confirm.cancel"),
   onConfirm,
   onCancel,
