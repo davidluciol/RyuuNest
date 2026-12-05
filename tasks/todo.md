@@ -84,7 +84,7 @@ Visto por el agente en el POCO (2026-12-03, Expo Go, rama de #241): NSFW apagado
 
 ### #207 Avisos `[Ops · Baja · N1]`
 
-- [ ] Publicar cada release con tag `vX.Y.Z` (los avisos de APK lo leen)
+- [ ] Publicar cada release con tag `vX.Y.Z` (los avisos de APK lo leen; `v1.2.0` publicado el 2026-12-04, regla permanente)
 
 ### T45 Hitomi.la: buscador limitado `[BE/Ops · Intermedia · N3]` 🧍
 

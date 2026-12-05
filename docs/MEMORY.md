@@ -105,7 +105,7 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
 - P-221 **NSFW apagado = visible y difuminado** (humano, 2026-12-01; reemplaza RF-35/RF-36 y la regla «oculto» de P-172): con el interruptor apagado las obras NSFW salen difuminadas en Inicio, Tesoros, Aventuras (y web); tocarlas abre la ficha, también difuminada; encendido, nítidas. El chip de Tesoros pasa a «Solo NSFW». Por etapas: PR móvil (Inicio, Tesoros, Ver todas) → PR Aventuras y web. Fuera: vista de apps recientes (nativo).
 - P-231 **Sin iOS por ahora** (humano, 2026-12-03): opción 3 de `docs/ios-distribucion.md`; cierra el abierto de P-199.
 - P-232 R2 (2026-12-03): no se implementa la descarga sin decodificar; pasa a Intermedia (detalle en `tasks/todo.md`).
-- P-233 **Publicación 1.2.0** (humano, 2026-12-04): se levanta la suspensión; sale **sin la foto** de Sweetkllrvane (quedan nombre y enlaces, con el dragón marcador). APK, Release `v1.2.0` y OTA en `preview`. Permiso para que el agente fusione solo los PR de esta publicación. El OTA 1.2.0 no llega a las APK 1.0.x (`runtimeVersion`).
+- P-233 **Publicación 1.2.0** (humano, 2026-12-04): se levanta la suspensión; sale **sin la foto** de Sweetkllrvane (quedan nombre y enlaces, con el dragón marcador). APK, Release `v1.2.0` y OTA en `preview`. Permiso para que el agente fusione solo los PR de esta publicación. El OTA 1.2.0 no llega a las APK 1.0.x (`runtimeVersion`). **Hecho** (2026-12-04): APK universal, arm64 y armv7 desde `2c2788a`; [Release v1.2.0](https://github.com/davidluciol/RyuuNest/releases/tag/v1.2.0); OTA `4fa4bd35` (runtime 1.2.0). armv7 falló al enviarse y se relanzó con EAS directo. APK sin probar en dispositivo.
 
 ## 4. Pendientes y preguntas abiertas
 
