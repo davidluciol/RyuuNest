@@ -95,3 +95,26 @@ export function anchorDelta(change: {
 }): number {
   return change.changedIndex < change.currentPage ? change.nextHeight - change.previousHeight : 0;
 }
+
+/**
+ * Páginas que tocan desde una pantalla por encima hasta dos por debajo de lo visible (SPEC §9). La
+ * ventana del núcleo cuenta páginas; con tiras de 800×15000 eso eran ~280 MB decodificados y la GPU
+ * volvía a subirlos en cada cuadro.
+ */
+export function nearViewport(
+  heights: readonly number[],
+  offset: number,
+  viewport: number,
+): PageWindow | null {
+  let from = -1;
+  let to = -1;
+  let top = 0;
+  heights.forEach((height, index) => {
+    if (height > 0 && top < offset + 3 * viewport && top + height > offset - viewport) {
+      if (from < 0) from = index;
+      to = index;
+    }
+    top += height;
+  });
+  return from < 0 ? null : { from, to };
+}

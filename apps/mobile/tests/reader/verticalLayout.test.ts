@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   anchorDelta,
   createScrollAnchor,
+  nearViewport,
   pageHeightFor,
   pageAtOffset,
   pageHeights,
@@ -79,12 +80,18 @@ describe("shouldMountImage", () => {
 
 describe("anchorDelta", () => {
   it("si una página por encima de la visible cambia de alto, hay que compensar el desplazamiento", () => {
-    expect(anchorDelta({ changedIndex: 1, currentPage: 3, previousHeight: 600, nextHeight: 450 })).toBe(-150);
+    expect(
+      anchorDelta({ changedIndex: 1, currentPage: 3, previousHeight: 600, nextHeight: 450 }),
+    ).toBe(-150);
   });
 
   it("si cambia la visible o una posterior no se compensa nada", () => {
-    expect(anchorDelta({ changedIndex: 3, currentPage: 3, previousHeight: 600, nextHeight: 450 })).toBe(0);
-    expect(anchorDelta({ changedIndex: 5, currentPage: 3, previousHeight: 600, nextHeight: 450 })).toBe(0);
+    expect(
+      anchorDelta({ changedIndex: 3, currentPage: 3, previousHeight: 600, nextHeight: 450 }),
+    ).toBe(0);
+    expect(
+      anchorDelta({ changedIndex: 5, currentPage: 3, previousHeight: 600, nextHeight: 450 }),
+    ).toBe(0);
   });
 });
 
@@ -125,5 +132,26 @@ describe("visiblePage", () => {
   it("sin llegar al fondo, es la página bajo el borde superior", () => {
     expect(visiblePage(heights, 3500, false)).toBe(1);
     expect(visiblePage([], 0, true)).toBeNull();
+  });
+});
+
+describe("nearViewport", () => {
+  const SCREEN = 800;
+
+  it("con tiras largas deja decodificada solo la que se ve, o dos en el cambio", () => {
+    const strips = [20000, 20000, 20000, 20000];
+    expect(nearViewport(strips, 30000, SCREEN)).toEqual({ from: 1, to: 1 });
+    expect(nearViewport(strips, 39000, SCREEN)).toEqual({ from: 1, to: 2 });
+  });
+
+  it("con páginas normales cubre una pantalla arriba y dos abajo", () => {
+    const pages = Array.from({ length: 10 }, () => 600);
+    expect(nearViewport(pages, 3000, SCREEN)).toEqual({ from: 3, to: 8 });
+    expect(nearViewport(pages, 0, SCREEN)).toEqual({ from: 0, to: 3 });
+  });
+
+  it("sin páginas o sin medir todavía, ninguna", () => {
+    expect(nearViewport([], 0, SCREEN)).toBeNull();
+    expect(nearViewport([0, 0], 0, SCREEN)).toBeNull();
   });
 });
