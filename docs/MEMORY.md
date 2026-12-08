@@ -13,6 +13,8 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
 - **Módulos** (repo `RyuuNest-Models`, 8 publicados): ZonaTMO, M440, YupManga, FanFox, E-Hentai, Hitomi, Luscious, Mangation. VisorManga retirado (CDN caído).
 - **Falta:** verificar con el APK, TV en la MiBox 4, extensión en un navegador real, arte de artistas, splash, «Mandar reporte» (`tasks/todo.md`).
 
+- **Versión (2026-12-07):** lógicamente **1.2.1** (fix de tiras largas #245 + barra deslizable y paneo con zoom), publicada por **OTA sobre la APK 1.2.0**. `app.json` sigue en 1.2.0; subirlo a 1.2.1 (o más) en la próxima APK.
+
 ## 2. Hitos importantes
 
 - **Núcleo (oct 2026):** contrato y `ModuleHost` (permisos por dominio, 15 s / 4 / 250 ms), instalación verificada (HTTPS, SHA-256, zip-slip, topes), runtimes declarativo y `script`, SQLite con migraciones (hoy v6), lector headless, respaldo JSON, diagnóstico saneado, resiliencia y CI. ADR-0003 aceptado; T37–T43 cierran la API (Checkpoint I sin revisar).
@@ -38,6 +40,7 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
 - **Tareas Baja (2026-12-03):** F74 web, panel T05 en Diagnóstico (solo desarrollo) y `PendingCard` en galería (#241); cierres de F102 y limpieza de `tasks/todo.md`.
 
 - **Lag del lector vertical con tiras largas (2026-12-07, rama `fix/lector-tiras-largas`):** BONES (M440) trae páginas de ~800×15000; la ventana del núcleo (2 atrás, 4 delante) eran ~280 MB y la GPU los volvía a subir en cada cuadro. Ahora el vertical solo decodifica además lo cercano a lo visible (`nearViewport`). S25 Ultra, Expo Go: 100 % de cuadros atascados (400 ms) → 0,4–2 % (5 ms). Falta OTA para la APK instalada.
+- **Barra deslizable y paneo con zoom (2026-12-07):** la barra del lector se arrastra y salta al soltar (invertida en D→I); con zoom un dedo mueve la imagen y en vertical, al llegar al borde, sigue el capítulo (sin inercia). Visto en el S25 (Expo Go).
 
 ## 3. Decisiones vigentes (resumen; detalle en el archivo)
 

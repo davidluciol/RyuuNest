@@ -89,3 +89,14 @@ export function pinchZoom(
 export function settleZoom(zoom: Zoom): Zoom {
   return zoom.scale < SETTLE_BELOW ? NO_ZOOM : zoom;
 }
+
+/** Un dedo con zoom: mueve la imagen; lo que el borde vertical no admite vuelve como sobrante. */
+export function panZoom(
+  zoom: Zoom,
+  dx: number,
+  dy: number,
+  viewport: Viewport,
+): { zoom: Zoom; overflowY: number } {
+  const next = clampPan({ scale: zoom.scale, x: zoom.x + dx, y: zoom.y + dy }, viewport);
+  return { zoom: next, overflowY: clean(zoom.y + dy - next.y) };
+}

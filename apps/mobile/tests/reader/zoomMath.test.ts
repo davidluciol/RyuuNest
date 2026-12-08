@@ -6,6 +6,7 @@ import {
   clampPan,
   distance,
   midpoint,
+  panZoom,
   pinchZoom,
   settleZoom,
 } from "../../src/reader/zoomMath";
@@ -113,5 +114,23 @@ describe("settleZoom", () => {
     const zoom = { scale: 1.5, x: 20, y: -10 };
 
     expect(settleZoom(zoom)).toEqual(zoom);
+  });
+});
+
+describe("panZoom (un dedo con zoom)", () => {
+  const start = { scale: 2, x: 0, y: 0 };
+
+  it("mueve la imagen ampliada sin sobrante dentro del margen", () => {
+    expect(panZoom(start, 50, -80, VIEWPORT)).toEqual({
+      zoom: { scale: 2, x: 50, y: -80 },
+      overflowY: 0,
+    });
+  });
+
+  it("en el borde se queda y devuelve el sobrante vertical, para seguir leyendo", () => {
+    expect(panZoom(start, 900, -350, VIEWPORT)).toEqual({
+      zoom: { scale: 2, x: 200, y: -300 },
+      overflowY: -50,
+    });
   });
 });

@@ -5,6 +5,7 @@ import {
   SWIPE_MIN_DISTANCE,
   columnWidth,
   isAtScrollEnd,
+  pageAtX,
   percentOf,
   swipeActionFor,
   tapActionFor,
@@ -119,5 +120,24 @@ describe("columnWidth", () => {
     expect(columnWidth(1440)).toBe(READER_MAX_WIDTH);
     expect(READER_MAX_WIDTH).toBeGreaterThan(426);
     expect(READER_MAX_WIDTH).toBeLessThan(1440);
+  });
+});
+
+describe("pageAtX (barra deslizable)", () => {
+  it("reparte la pista entre la primera y la última página", () => {
+    expect(pageAtX(0, 300, 50, false)).toBe(0);
+    expect(pageAtX(150, 300, 50, false)).toBe(25);
+    expect(pageAtX(300, 300, 50, false)).toBe(49);
+  });
+
+  it("recorta fuera de la pista y se invierte en D→I", () => {
+    expect(pageAtX(-40, 300, 50, false)).toBe(0);
+    expect(pageAtX(999, 300, 50, false)).toBe(49);
+    expect(pageAtX(0, 300, 50, true)).toBe(49);
+  });
+
+  it("sin ancho o con una sola página, la primera", () => {
+    expect(pageAtX(10, 0, 50, false)).toBe(0);
+    expect(pageAtX(10, 300, 1, false)).toBe(0);
   });
 });

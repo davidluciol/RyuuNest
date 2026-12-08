@@ -100,3 +100,10 @@ export function percentOf(pageIndex: number, pageTotal: number | null): number |
   if (pageIndex >= pageTotal - 1) return 100;
   return Math.round((pageIndex / pageTotal) * 100);
 }
+
+/** Página bajo la posición `x` de la barra deslizable; en D→I la primera queda a la derecha. */
+export function pageAtX(x: number, width: number, total: number, rtl: boolean): number {
+  if (width <= 0 || total <= 1) return 0;
+  const ratio = Math.max(0, Math.min(1, x / width));
+  return Math.round((rtl ? 1 - ratio : ratio) * (total - 1));
+}
