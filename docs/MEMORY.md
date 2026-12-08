@@ -37,6 +37,8 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
 - **Tareas Alta (2026-12-03, rama `feature/alta-lector-tv`):** ZonaTMO preventivo (#236), F22 decidido con lanzador de TV (#235) y F23 lector con D-pad (#237). Sin probar en TV: lista «📺 Solo en TV» en `tasks/todo.md`.
 - **Tareas Baja (2026-12-03):** F74 web, panel T05 en Diagnóstico (solo desarrollo) y `PendingCard` en galería (#241); cierres de F102 y limpieza de `tasks/todo.md`.
 
+- **Lag del lector vertical con tiras largas (2026-12-07, rama `fix/lector-tiras-largas`):** BONES (M440) trae páginas de ~800×15000; la ventana del núcleo (2 atrás, 4 delante) eran ~280 MB y la GPU los volvía a subir en cada cuadro. Ahora el vertical solo decodifica además lo cercano a lo visible (`nearViewport`). S25 Ultra, Expo Go: 100 % de cuadros atascados (400 ms) → 0,4–2 % (5 ms). Falta OTA para la APK instalada.
+
 ## 3. Decisiones vigentes (resumen; detalle en el archivo)
 
 **Producto y licencias**

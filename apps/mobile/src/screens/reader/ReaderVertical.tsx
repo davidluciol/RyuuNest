@@ -12,6 +12,7 @@ import {
   Platform,
   ScrollView,
   StyleSheet,
+  useWindowDimensions,
   View,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
@@ -22,6 +23,7 @@ import type { PageQueue } from "../../reader/pageQueue";
 import {
   anchorDelta,
   createScrollAnchor,
+  nearViewport,
   visiblePage,
   pageHeightFor,
   pageHeights,
@@ -113,6 +115,17 @@ const ReaderVertical = forwardRef<ReaderVerticalHandle, ReaderVerticalProps>(
     );
     const heightsRef = useRef(heights);
     heightsRef.current = heights;
+    const viewport = useWindowDimensions().height;
+    const [near, setNear] = useState(() =>
+      nearViewport(heights, pageOffset(heights, initialPage), viewport),
+    );
+    const updateNear = useCallback(
+      (y: number) => {
+        const next = nearViewport(heightsRef.current, y, viewport);
+        setNear((prev) => (prev?.from === next?.from && prev?.to === next?.to ? prev : next));
+      },
+      [viewport],
+    );
 
     useImperativeHandle(
       ref,
@@ -143,10 +156,14 @@ const ReaderVertical = forwardRef<ReaderVerticalHandle, ReaderVerticalProps>(
       placeInitialPage();
     }, [placeInitialPage]);
 
+    // Al medir páginas cambian las alturas aunque no haya scroll.
+    useEffect(() => updateNear(offsetY.current), [heights, updateNear]);
+
     const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
       const { contentOffset, layoutMeasurement, contentSize } = event.nativeEvent;
       const y = contentOffset.y;
       offsetY.current = y;
+      updateNear(y);
       const end = isAtScrollEnd(y, layoutMeasurement.height, contentSize.height);
       if (end !== atEnd.current) {
         atEnd.current = end;
@@ -213,7 +230,7 @@ const ReaderVertical = forwardRef<ReaderVerticalHandle, ReaderVerticalProps>(
               image={image}
               index={index}
               queue={queue}
-              decode={shouldMountImage(index, window)}
+              decode={shouldMountImage(index, window) && shouldMountImage(index, near)}
               width={width}
               height={heights[index] ?? 0}
               fit="fill"
