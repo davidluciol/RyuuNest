@@ -52,9 +52,17 @@ Visto por el agente en el POCO (2026-12-03, Expo Go, rama de #241): NSFW apagado
 **Solo con APK** (esperan a que se levante la suspensión; Expo Go no los cubre):
 - [ ] Icono adaptativo/monocromo y arranque en frío (F73); splash sin destello blanco (F101, cambio nativo: no llega por OTA)
 - [ ] «Nueva carpeta» con el teclado abierto y «Enviar por GitHub» con el enlace corto
-- [ ] «Vaciar caché de imágenes» vacía la caché de disco (R2)
+- [x] «Vaciar caché de imágenes» vacía la caché de disco (R2)
 - [ ] Anti-bot (F100): `adb logcat -s RyuuNestCookie` emite `cf_clearance` en la APK
 - [ ] Toast de APK nueva (solo con un release más nuevo) y primer uso en la APK 1.1.0
+
+Visto por el agente en el S25 (2026-12-07, APK 1.2.0 + OTA 1.2.1): caché 288 → 25 MB; splash oscuro sin destello e icono en info de la app (falta el monocromo); en «Nueva carpeta» el campo se ve con teclado (falta probar el botón); «Mandar reporte» abre la hoja, «Enviar por GitHub» sin pulsar; `ryuunest://add-repo` abre la hoja (también en Expo Go); BONES 0,57 % de cuadros lentos; barra deslizable y paneo con zoom bien. Bienvenida al 200 %: pasos 1–3 sin cortes graves (el ejemplo del enlace se recorta).
+
+**Hallazgos (2026-12-07), sin arreglar:**
+- [ ] Ficha: el teclado tapa el buscador de capítulos
+- [ ] «Nueva carpeta»: el título queda bajo la barra de estado
+- [ ] Lector: `reader.image.internal` «Invalid URL host: aHR0cHMl…» (URL de blogspot en base64 sin decodificar; revisar el módulo)
+- [ ] Diagnóstico: `reader.open.parse` «La ficha no trae los datos de la serie» (m440, isshou-senkin)
 
 **📺 Solo en TV (MiBox 4, APK)** (F22/F23; nada de esto se ha visto en una TV):
 - [ ] La app aparece en la pantalla de inicio de Android TV (plugin `withAndroidTv`, sin banner: usa el icono) y se ve en horizontal pese a `orientation: portrait`; si sale girada o con bandas, abrir tarea

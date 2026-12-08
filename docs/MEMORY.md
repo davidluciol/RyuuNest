@@ -14,6 +14,7 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
 - **Falta:** verificar con el APK, TV en la MiBox 4, extensión en un navegador real, arte de artistas, splash, «Mandar reporte» (`tasks/todo.md`).
 
 - **Versión (2026-12-07):** lógicamente **1.2.1** (fix de tiras largas #245 + barra deslizable y paneo con zoom), publicada por **OTA sobre la APK 1.2.0**. `app.json` sigue en 1.2.0; subirlo a 1.2.1 (o más) en la próxima APK.
+- Pruebas S25 (2026-12-07): pasada parcial; lo visto y los hallazgos están en `tasks/todo.md`. Falta casi toda la «Verificación general».
 
 ## 2. Hitos importantes
 
