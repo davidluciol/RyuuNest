@@ -76,6 +76,8 @@ export interface ReaderVerticalProps {
    * `scrollEnabled`): si no, retiene el foco nativo y el D-pad no llega a las barras.
    */
   keyFocusable?: boolean;
+  /** Con zoom, el arrastre lo lleva `ZoomableView`, que desplaza la lista con `scrollBy`. */
+  zoomed?: boolean;
   /** F103: «Mandar reporte» desde el error de una página. */
   onReportPage?: (failure: PageReport) => void;
 }
@@ -98,6 +100,7 @@ const ReaderVertical = forwardRef<ReaderVerticalHandle, ReaderVerticalProps>(
       onLongPress,
       onReportPage,
       keyFocusable = true,
+      zoomed = false,
     },
     ref,
   ) {
@@ -209,7 +212,7 @@ const ReaderVertical = forwardRef<ReaderVerticalHandle, ReaderVerticalProps>(
         onScroll={onScroll}
         onContentSizeChange={placeInitialPage}
         scrollEventThrottle={16}
-        scrollEnabled={keyFocusable}
+        scrollEnabled={keyFocusable && !zoomed}
         // El ancla es la primera hija por debajo del borde superior; el separador de 1 px hace que
         // al abrir en la página 0 el ancla sea ella y no la 1 (si no, la 0 crecería hacia arriba).
         maintainVisibleContentPosition={Platform.OS === "web" ? undefined : MAINTAIN_POSITION}

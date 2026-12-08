@@ -72,6 +72,8 @@ export default function ReaderScreen({
   const [sheet, setSheet] = useState<Sheet>(null);
   /** F23: cada tecla con las barras visibles reinicia su cuenta atrás (se recorren con el foco). */
   const [keyTick, setKeyTick] = useState(0);
+  const [scrubbing, setScrubbing] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
   const [endCard, setEndCard] = useState(false);
   const [verticalAtEnd, setVerticalAtEnd] = useState(false);
   const vertical = useRef<ReaderVerticalHandle>(null);
@@ -99,10 +101,10 @@ export default function ReaderScreen({
 
   // F51: las barras se ocultan solas; pasar de página reinicia la cuenta y una hoja abierta la pausa.
   useEffect(() => {
-    if (!controls || sheet !== null) return;
+    if (!controls || sheet !== null || scrubbing) return;
     const timer = setTimeout(() => setControls(false), CONTROLS_HIDE_MS);
     return () => clearTimeout(timer);
-  }, [controls, sheet, snapshot.pageIndex, keyTick]);
+  }, [controls, sheet, scrubbing, snapshot.pageIndex, keyTick]);
 
   // F51: con la tarjeta de fin a la vista, se abre el siguiente capítulo; alejarse lo cancela.
   // Ref: un callback nuevo en cada render no debe reiniciar la cuenta.
@@ -141,6 +143,12 @@ export default function ReaderScreen({
     }
     if (mode === "vertical") vertical.current?.scrollToPage(snapshot.pageIndex - 1);
     else actions.previous();
+  };
+
+  const seek = (page: number) => {
+    setEndCard(false);
+    if (mode === "vertical") vertical.current?.scrollToPage(page);
+    else actions.goToPage(page);
   };
 
   const onCanvasPress = (pageX: number) => {
@@ -194,6 +202,10 @@ export default function ReaderScreen({
       <ZoomableView
         resetKey={mode === "vertical" ? chapter.id : snapshot.pageIndex}
         onSwipe={mode === "vertical" ? undefined : onSwipe}
+        onZoomChange={setZoomed}
+        onPanOverflow={
+          mode === "vertical" ? (dy) => vertical.current?.scrollBy(-dy) : undefined
+        }
       >
         <FocusPressable
           testID="reader-canvas"
@@ -221,6 +233,7 @@ export default function ReaderScreen({
                 onPress={onCanvasPress}
                 onLongPress={showControls}
                 keyFocusable={!(IS_TV) || !controls}
+                zoomed={zoomed}
                 {...(onReportPage === undefined ? {} : { onReportPage })}
               />
             ) : endCard ? (
@@ -278,6 +291,9 @@ export default function ReaderScreen({
           pageTotal={snapshot.pageTotal}
           modeLabel={modeLabel(mode)}
           next={next === null ? null : { number: next.number }}
+          rtl={mode === "paged-rtl"}
+          onSeek={seek}
+          onScrubbingChange={setScrubbing}
           onOpenMode={() => setSheet("mode")}
           onOpenNextChapter={openNext}
         />

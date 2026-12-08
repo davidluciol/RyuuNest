@@ -66,6 +66,7 @@
   "reader.page.next": "Página siguiente",
   "reader.page.indicator": "Pág. {current} / {total}",
   "reader.page.indicatorOpen": "Pág. {current}",
+  "reader.page.scrubber": "Ir a una página",
   "reader.page.state.idle": "En espera",
   "reader.page.state.queued": "En cola",
   "reader.page.state.loading": "Descargando…",

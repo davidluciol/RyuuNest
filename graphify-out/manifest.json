@@ -2766,9 +2766,9 @@
     "semantic_hash": ""
   },
   "apps/mobile/src/reader/readerLayout.ts": {
-    "mtime": 1795306096.7626896,
-    "seen": 1795319928.559349,
-    "ast_hash": "0e4934706ffd87dfe987b22903cf8541",
+    "mtime": 1796703914.6520433,
+    "seen": 1796704209.2959998,
+    "ast_hash": "9c8b954c5e342f9bf0398f137b752e2a",
     "semantic_hash": ""
   },
   "apps/mobile/src/reader/readingOrder.ts": {
@@ -2778,21 +2778,21 @@
     "semantic_hash": ""
   },
   "apps/mobile/src/reader/verticalLayout.ts": {
-    "mtime": 1796702907.7625885,
-    "seen": 1796703057.0506923,
+    "mtime": 1796703870.3981087,
+    "seen": 1796704209.2960033,
     "ast_hash": "1d548335895f3dd7870e033bd7dccc4c",
     "semantic_hash": ""
   },
   "apps/mobile/src/reader/zoomMath.ts": {
-    "mtime": 1795301817.026627,
-    "seen": 1795319928.5593584,
-    "ast_hash": "7d6e570afb8c545edfdf335b9529d151",
+    "mtime": 1796703915.4185715,
+    "seen": 1796704209.2960045,
+    "ast_hash": "677c7d563661657469a09e837db91f97",
     "semantic_hash": ""
   },
   "apps/mobile/src/screens/reader/ReaderBars.tsx": {
-    "mtime": 1796351897.1701987,
-    "seen": 1796353101.793643,
-    "ast_hash": "9b4dc6ac139623bb7c895aa49be40e33",
+    "mtime": 1796703923.1848657,
+    "seen": 1796704209.2960649,
+    "ast_hash": "52521a760e5d83cc84c6808d350c3612",
     "semantic_hash": ""
   },
   "apps/mobile/src/screens/reader/ReaderEndCard.tsx": {
@@ -2814,9 +2814,9 @@
     "semantic_hash": ""
   },
   "apps/mobile/src/screens/reader/ReaderScreen.tsx": {
-    "mtime": 1796351897.1714773,
-    "seen": 1796353101.793651,
-    "ast_hash": "80dca64ace147787fb16807b1503ddab",
+    "mtime": 1796703925.9855702,
+    "seen": 1796704209.2960722,
+    "ast_hash": "8beaf9abbfd3bef026eeb5f754ee55a6",
     "semantic_hash": ""
   },
   "apps/mobile/src/screens/reader/ReaderSheets.tsx": {
@@ -2826,15 +2826,15 @@
     "semantic_hash": ""
   },
   "apps/mobile/src/screens/reader/ReaderVertical.tsx": {
-    "mtime": 1796702907.7636075,
-    "seen": 1796703057.050768,
-    "ast_hash": "99359a03efd7cd98ca19fcff4ec58fdf",
+    "mtime": 1796703920.5227115,
+    "seen": 1796704209.2960753,
+    "ast_hash": "3b081e97e57ef1a663b06a08da7b421f",
     "semantic_hash": ""
   },
   "apps/mobile/src/screens/reader/ZoomableView.tsx": {
-    "mtime": 1795897795.8117442,
-    "seen": 1795897906.0515914,
-    "ast_hash": "3562f46b5cb31e699a88d4080ca32aeb",
+    "mtime": 1796703919.1129951,
+    "seen": 1796704209.2960768,
+    "ast_hash": "1002d653dda70238980a29c773a0f176",
     "semantic_hash": ""
   },
   "apps/mobile/src/screens/reader/readerModes.ts": {
@@ -2910,9 +2910,9 @@
     "semantic_hash": ""
   },
   "apps/mobile/tests/reader/readerLayout.test.ts": {
-    "mtime": 1795306096.771695,
-    "seen": 1795319928.5598843,
-    "ast_hash": "dfec318bef94b4f7aaf5c2bb3f51cb77",
+    "mtime": 1796703912.3940465,
+    "seen": 1796704209.296352,
+    "ast_hash": "c7f222e13cdce0b4556cbdb48503d024",
     "semantic_hash": ""
   },
   "apps/mobile/tests/reader/readerView.test.ts": {
@@ -2928,15 +2928,15 @@
     "semantic_hash": ""
   },
   "apps/mobile/tests/reader/verticalLayout.test.ts": {
-    "mtime": 1796702530.4096627,
-    "seen": 1796703057.0510762,
-    "ast_hash": "ea29d020405a5909505386167eaede87",
+    "mtime": 1796703870.4001164,
+    "seen": 1796704209.2963562,
+    "ast_hash": "f8ebe9a7f9beab4f6f52e867906451a5",
     "semantic_hash": ""
   },
   "apps/mobile/tests/reader/zoomMath.test.ts": {
-    "mtime": 1795218883.7454178,
-    "seen": 1795319928.5598946,
-    "ast_hash": "ed13ec91f0ced806cb4b7a64b6b66bcb",
+    "mtime": 1796703911.1875947,
+    "seen": 1796704209.2963574,
+    "ast_hash": "7fd7f118369eb84097ecaf5382d655f1",
     "semantic_hash": ""
   },
   "apps/mobile/tests/screens/readerRoute.test.ts": {
@@ -4062,9 +4062,9 @@
     "semantic_hash": ""
   },
   "packages/i18n/src/es.json": {
-    "mtime": 1796404319.012134,
-    "seen": 1796425975.0436127,
-    "ast_hash": "399d3f177d01a87b4a6e741b4aff96b4",
+    "mtime": 1796703926.3713555,
+    "seen": 1796704209.2968357,
+    "ast_hash": "dad0d674071c3fb99424a69a3d5a5805",
     "semantic_hash": ""
   },
   "packages/i18n/src/index.ts": {
@@ -6696,9 +6696,9 @@
     "semantic_hash": ""
   },
   "docs/MEMORY.md": {
-    "mtime": 1796703040.14067,
-    "seen": 1796703057.051832,
-    "ast_hash": "15357cdf2c7f1f53410a36d67ade2e2c",
+    "mtime": 1796704145.0763962,
+    "seen": 1796704209.297069,
+    "ast_hash": "59bad9f1ecb6fe9144b70577468778ae",
     "semantic_hash": ""
   },
   "apps/mobile/src/components/dragonPath.ts": {

@@ -1,5 +1,6 @@
 // single-use: barras superior e inferior del lector (RF-22); no tienen sentido fuera de él.
-import { Text, View } from "react-native";
+import { useRef, useState } from "react";
+import { PanResponder, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   activeColors,
@@ -16,7 +17,7 @@ import {
 import { textStyle } from "../../components/textStyle";
 import { ArrowLeft, ChevronDown, ChevronRight, List, Rows3 } from "../../icons";
 import { t } from "../../i18n";
-import { percentOf } from "../../reader/readerLayout";
+import { pageAtX, percentOf } from "../../reader/readerLayout";
 import { readerBarStyle, readerIconButtonStyle } from "./readerStyles";
 import FocusPressable from "../../components/FocusPressable";
 import { themedStyles } from "../../components/themedStyles";
@@ -96,6 +97,10 @@ export interface ReaderBottomBarProps {
   modeLabel: string;
   /** Número del capítulo siguiente; `undefined` si no tiene número. */
   next: { number: number | undefined } | null;
+  /** En D→I la barra va de derecha a izquierda. */
+  rtl: boolean;
+  onSeek: (page: number) => void;
+  onScrubbingChange: (scrubbing: boolean) => void;
   onOpenMode: () => void;
   onOpenNextChapter: () => void;
 }
@@ -105,11 +110,16 @@ export function ReaderBottomBar({
   pageTotal,
   modeLabel,
   next,
+  rtl,
+  onSeek,
+  onScrubbingChange,
   onOpenMode,
   onOpenNextChapter,
 }: ReaderBottomBarProps) {
   const insets = useSafeAreaInsets();
-  const percent = percentOf(pageIndex, pageTotal);
+  /** Página bajo el dedo mientras se arrastra; el salto ocurre al soltar. */
+  const [target, setTarget] = useState<number | null>(null);
+  const shown = target ?? pageIndex;
   return (
     <View
       testID="reader-bottom-bar"
@@ -124,12 +134,19 @@ export function ReaderBottomBar({
       <View style={styles.progress}>
         <Text style={styles.pageLabel}>
           {pageTotal === null
-            ? t("reader.page.indicatorOpen", { current: pageIndex + 1 })
-            : t("reader.page.indicator", { current: pageIndex + 1, total: pageTotal })}
+            ? t("reader.page.indicatorOpen", { current: shown + 1 })
+            : t("reader.page.indicator", { current: shown + 1, total: pageTotal })}
         </Text>
-        <View style={styles.track}>
-          <View style={[styles.fill, { width: `${percent ?? 0}%` }]} />
-        </View>
+        <PageScrubber
+          page={shown}
+          total={pageTotal}
+          rtl={rtl}
+          onDrag={(page) => {
+            setTarget(page);
+            onScrubbingChange(page !== null);
+          }}
+          onSeek={onSeek}
+        />
       </View>
       <View style={styles.actionRow}>
         <FocusPressable
@@ -156,6 +173,74 @@ export function ReaderBottomBar({
             <ChevronRight size={size(spacing.md)} color={colors.progress} />
           </FocusPressable>
         )}
+      </View>
+    </View>
+  );
+}
+
+interface PageScrubberProps {
+  page: number;
+  total: number | null;
+  rtl: boolean;
+  onDrag: (page: number | null) => void;
+  onSeek: (page: number) => void;
+}
+
+function PageScrubber(props: PageScrubberProps) {
+  // El PanResponder se crea una vez; lee las props vigentes del ref.
+  const latest = useRef(props);
+  latest.current = props;
+  const width = useRef(0);
+  const startX = useRef(0);
+  const [responder] = useState(() => {
+    const pageAt = (x: number) => {
+      const { total, rtl } = latest.current;
+      return pageAtX(x, width.current, total ?? 0, rtl);
+    };
+    return PanResponder.create({
+      onStartShouldSetPanResponder: () => latest.current.total !== null,
+      onPanResponderTerminationRequest: () => false,
+      onPanResponderGrant: (event) => {
+        startX.current = event.nativeEvent.locationX;
+        latest.current.onDrag(pageAt(startX.current));
+      },
+      onPanResponderMove: (_event, state) =>
+        latest.current.onDrag(pageAt(startX.current + state.dx)),
+      onPanResponderRelease: (_event, state) => {
+        latest.current.onDrag(null);
+        latest.current.onSeek(pageAt(startX.current + state.dx));
+      },
+      onPanResponderTerminate: () => latest.current.onDrag(null),
+    });
+  });
+  const { page, total, rtl, onSeek } = props;
+  const percent = percentOf(page, total) ?? 0;
+  const side = rtl ? "right" : "left";
+
+  return (
+    <View
+      testID="reader-scrubber"
+      accessible
+      accessibilityRole="adjustable"
+      accessibilityLabel={t("reader.page.scrubber")}
+      accessibilityValue={{ min: 1, max: total ?? 1, now: page + 1 }}
+      accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
+      onAccessibilityAction={(event) => {
+        const step = event.nativeEvent.actionName === "increment" ? 1 : -1;
+        if (total !== null) onSeek(Math.max(0, Math.min(total - 1, page + step)));
+      }}
+      style={styles.scrubber}
+      onLayout={(event) => {
+        width.current = event.nativeEvent.layout.width;
+      }}
+      {...responder.panHandlers}
+    >
+      {/* Sin eventos propios: `locationX` debe medirse respecto de toda la barra. */}
+      <View pointerEvents="none">
+        <View style={[styles.track, rtl && styles.trackRtl]}>
+          <View style={[styles.fill, { width: `${percent}%` }]} />
+        </View>
+        {total === null ? null : <View style={[styles.thumb, { [side]: `${percent}%` }]} />}
       </View>
     </View>
   );
@@ -207,6 +292,17 @@ const styles = themedStyles(() => ({
     borderRadius: radii.pill,
     backgroundColor: colors.surface,
     overflow: "hidden",
+  },
+  trackRtl: { alignItems: "flex-end" },
+  scrubber: { minHeight: ICON_BUTTON, justifyContent: "center" },
+  thumb: {
+    position: "absolute",
+    top: (spacing.xxs - spacing.md) / 2,
+    width: spacing.md,
+    height: spacing.md,
+    marginHorizontal: -spacing.md / 2,
+    borderRadius: radii.pill,
+    backgroundColor: colors.progress,
   },
   fill: { height: spacing.xxs, backgroundColor: colors.progress },
   actionRow: {
