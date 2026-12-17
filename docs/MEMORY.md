@@ -15,6 +15,7 @@ Memoria del proyecto para cualquier agente: estado, hitos importantes, decisione
 
 - **Versión (2026-12-07):** lógicamente **1.2.1** (fix de tiras largas #245 + barra deslizable y paneo con zoom), publicada por **OTA sobre la APK 1.2.0**. `app.json` sigue en 1.2.0; subirlo a 1.2.1 (o más) en la próxima APK.
 - Pruebas S25 (2026-12-07): pasada parcial; lo visto y los hallazgos están en `tasks/todo.md`. Falta casi toda la «Verificación general».
+- Pruebas S25 (2026-12-08): rendimiento verificado; 3 hallazgos nuevos en `tasks/todo.md` (toque tras instalar, «Crear carpeta» con teclado, texto 200 %). Cambios sin commit.
 
 ## 2. Hitos importantes
 

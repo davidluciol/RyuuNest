@@ -44,10 +44,12 @@ Por sección de la app: **Guarida**, **Tesoros**, **Aventuras**, **Portales**, *
 - [ ] **Avisos (#207):** toast de módulos con actualización sobre la barra y que «Ver» abra la hoja (hace falta un módulo con actualización)
 - [ ] **Bienvenida (#210):** revisar los textos `onboarding.*` de `es.json`; añadir un repositorio propio; «reducir movimiento»; texto al 200 % (también F34 en el S25 con `font_scale 2.0`)
 - [ ] **Reportes y enlaces:** mandar un reporte por GitHub y otro por correo y que la Action etiquete o cierre el duplicado (F103); `adb shell am start -d "ryuunest://add-repo?url=https://…"` abre la hoja (G5)
-- [ ] **Rendimiento:** cuadros (`dumpsys gfxinfo`) y memoria en un capítulo de ~100 páginas (R2)
+- [x] **Rendimiento:** cuadros (`dumpsys gfxinfo`) y memoria en un capítulo de ~100 páginas (R2)
 - [ ] **ZonaTMO (#236):** deslizar rápido con el dedo justo cuando termina de cargar un capítulo largo («¡Nunca me doblegaré!»): no se traba ni salta; leer 8 capítulos seguidos y que no se vuelva lento (`dumpsys meminfo host.exp.exponent` antes y después); en vertical, tocar oculta las barras y mantener las muestra; abrir en la página 0 no salta al final de esa página
 
 Visto por el agente en el POCO (2026-12-03, Expo Go, rama de #241): NSFW apagado difumina en Guarida las obras marcadas `nsfw`; «¡Es hora de entrenar a las chicas malas!» (ZonaTMO) **no** viene marcada y sale nítida; ojo visto/no visto; la bienvenida abre; en Aventuras la siguiente portada asoma.
+
+Visto por el agente en el S25 (2026-12-08, Expo Go, `master` con #246): Guarida y Tesoros sin datos; FanFox de punta a punta (instalar, Aventuras, ficha, lector) y E-Hentai solo instalado; ojo visto/no visto, también en el capítulo en curso; vertical: mantener muestra las barras; carpetas nuevas desde Tesoros y ficha, nombre largo legible al 100 %; rendimiento en One Piece cap. 1–1.2 (61 + 46 pág.): 1,48 % de cuadros lentos, p99 10 ms, PSS 1404 → 1470 MB. Sin ver: NSFW, Luscious, M440 (con NSFW apagado no sale en Aventuras), ZonaTMO, Hitomi, tope de imágenes, rotación, reducir movimiento, reporte por correo.
 
 **Solo con APK** (esperan a que se levante la suspensión; Expo Go no los cubre):
 - [ ] Icono adaptativo/monocromo y arranque en frío (F73); splash sin destello blanco (F101, cambio nativo: no llega por OTA)
@@ -57,6 +59,11 @@ Visto por el agente en el POCO (2026-12-03, Expo Go, rama de #241): NSFW apagado
 - [ ] Toast de APK nueva (solo con un release más nuevo) y primer uso en la APK 1.1.0
 
 Visto por el agente en el S25 (2026-12-07, APK 1.2.0 + OTA 1.2.1): caché 288 → 25 MB; splash oscuro sin destello e icono en info de la app (falta el monocromo); en «Nueva carpeta» el campo se ve con teclado (falta probar el botón); «Mandar reporte» abre la hoja, «Enviar por GitHub» sin pulsar; `ryuunest://add-repo` abre la hoja (también en Expo Go); BONES 0,57 % de cuadros lentos; barra deslizable y paneo con zoom bien. Bienvenida al 200 %: pasos 1–3 sin cortes graves (el ejemplo del enlace se recorta).
+
+**Hallazgos (2026-12-08), sin arreglar:**
+- [ ] Portales: el primer toque tras instalar un módulo se pierde (2 de 2, pestaña «Aventuras»)
+- [ ] Ficha → «Nueva carpeta»: con el teclado abierto, el primer toque en «Crear carpeta» solo cierra el teclado (probable `keyboardShouldPersistTaps` en `NewFolderSheet.tsx`)
+- [ ] Texto al 200 %: «Favoritos» se parte en «Favori/tos» en la Guarida y «gema» sale recortada por abajo
 
 **Hallazgos (2026-12-07), sin arreglar:**
 - [ ] Ficha: el teclado tapa el buscador de capítulos
